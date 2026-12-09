@@ -2,6 +2,7 @@
   "name": "ata-class-schedule",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "ATA student app: class schedule, countdown, academic calendar",
   "scripts": {
     "vendor": "node ci/vendor.mjs",

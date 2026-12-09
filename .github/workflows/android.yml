@@ -42,6 +42,17 @@ jobs:
           sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' android/app/src/main/AndroidManifest.xml
           grep -n "uses-permission" android/app/src/main/AndroidManifest.xml | tee -a cap.log
 
+      - name: Move the background runner's JS engine into the app module
+        run: |
+          AAR=node_modules/@capacitor/background-runner/android/src/main/libs/android-js-engine-release.aar
+          test -f "$AAR"
+          sed -i "s#implementation files('src/main/libs/android-js-engine-release.aar')#compileOnly files('src/main/libs/android-js-engine-release.aar')#" node_modules/@capacitor/background-runner/android/build.gradle
+          grep -n "android-js-engine" node_modules/@capacitor/background-runner/android/build.gradle | tee -a cap.log
+          mkdir -p android/app/libs
+          cp "$AAR" android/app/libs/
+          sed -i "0,/^dependencies {/s//dependencies {\n    implementation files('libs\/android-js-engine-release.aar')/" android/app/build.gradle
+          grep -n "android-js-engine" android/app/build.gradle | tee -a cap.log
+
       - name: Use the fixed signing key (so updates install over the old app)
         run: |
           mkdir -p ~/.android
