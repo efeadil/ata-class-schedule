@@ -1,0 +1,19 @@
+{
+  "appId": "com.efeadil.ataplan",
+  "appName": "ATA Plan",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover" },
+    "CapacitorHttp": { "enabled": false },
+    "LocalNotifications": { "iconColor": "#2347D9" },
+    "BackgroundRunner": {
+      "label": "com.efeadil.ataplan.check",
+      "src": "runners/check.js",
+      "event": "checkSchedule",
+      "repeat": true,
+      "interval": 60,
+      "autoStart": true
+    }
+  }
+}

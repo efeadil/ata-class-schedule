@@ -1,0 +1,19 @@
+{
+  "name": "ata-class-schedule",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ATA student app: class schedule, countdown, academic calendar",
+  "scripts": {
+    "vendor": "node ci/vendor.mjs",
+    "test:parse": "node ci/parse-test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/background-runner": "^4.1.0",
+    "@capacitor/browser": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "pdfjs-dist": "^6.5.0"
+  }
+}

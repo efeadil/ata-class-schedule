@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATA Plan</title>
+<meta name="claude:search" content="Kişisel öğrenci paneli: bugünkü dersler, canlı geri sayım (dersin bitimine ya da başlamasına kaç dakika kaldı), Zoom bağlantısı ya da salon ve kampüs bilgisi. Haftalık ders planı, akademik takvim, kişisel sınav ve teslim etkinlikleri, notlar ve asistan. Telefon uygulaması gibi alt sekme çubuğu olan bir ders programı uygulaması.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+:root{
+  color-scheme:light;
+  --bg:#ECEFF3; --bg-glass:rgba(236,239,243,.86); --surface:#FFFFFF; --surface-2:#F4F6F9;
+  --ink:#131B26; --muted:#586372; --line:#D6DCE4;
+  --accent:#2347D9; --accent-ink:#FFFFFF; --accent-soft:#DCE4FC;
+  --c-lec:#2347D9; --c-aud:#0A7F71; --c-lab:#A86400; --c-prj:#6E36C4;
+  --k-exam:#C4234B; --k-col:#A86400; --k-due:#6E36C4; --k-other:#586372;
+  --a-exam:#FBE0E7; --a-resit:#FBEBD3; --a-break:#D9F0EC;
+  --g-top:#0A7F71; --g-mid:#2347D9; --g-low:#A86400; --g-fail:#C4234B;
+  --zoom:#0B5CFF; --sun:#C97A00;
+  --tab-h:64px;
+  --display:"Bricolage Grotesque",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0D1218; --bg-glass:rgba(13,18,24,.86); --surface:#151C25; --surface-2:#1B2430;
+    --ink:#E6EBF1; --muted:#97A2B0; --line:#29333F;
+    --accent:#7F9BFF; --accent-ink:#0D1218; --accent-soft:#1E2947;
+    --c-lec:#7F9BFF; --c-aud:#3CC4B1; --c-lab:#EBA640; --c-prj:#B391F2;
+    --k-exam:#FF6E8E; --k-col:#EBA640; --k-due:#B391F2; --k-other:#97A2B0;
+    --a-exam:#3A1B27; --a-resit:#392A15; --a-break:#12302B;
+    --g-top:#3CC4B1; --g-mid:#7F9BFF; --g-low:#EBA640; --g-fail:#FF6E8E;
+    --zoom:#6F9BFF; --sun:#F2B33D;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D1218; --bg-glass:rgba(13,18,24,.86); --surface:#151C25; --surface-2:#1B2430;
+  --ink:#E6EBF1; --muted:#97A2B0; --line:#29333F;
+  --accent:#7F9BFF; --accent-ink:#0D1218; --accent-soft:#1E2947;
+  --c-lec:#7F9BFF; --c-aud:#3CC4B1; --c-lab:#EBA640; --c-prj:#B391F2;
+  --k-exam:#FF6E8E; --k-col:#EBA640; --k-due:#B391F2; --k-other:#97A2B0;
+  --a-exam:#3A1B27; --a-resit:#392A15; --a-break:#12302B;
+  --g-top:#3CC4B1; --g-mid:#7F9BFF; --g-low:#EBA640; --g-fail:#FF6E8E;
+  --zoom:#6F9BFF; --sun:#F2B33D;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding-bottom:calc(var(--tab-h) + 28px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg-glass)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg-glass);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px)}
+.top-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:12px}
+.top-title{min-width:0}
+.top-date{margin:0;color:var(--muted);font-size:.875rem}
+h1{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1.1;letter-spacing:-.015em;margin:2px 0 0}
+.top-actions{display:flex;align-items:center;gap:10px;flex:none}
+.avatar{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:34px;padding:0 12px;font-size:.8125rem;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+h2{font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.2;letter-spacing:-.01em;margin:0}
+.sec{margin-top:28px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.small{font-size:.875rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.box{padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.9375rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:.875rem}
+.btn.zoom{background:var(--zoom);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:18px;height:18px}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;font-size:.9375rem;cursor:pointer;padding:6px 0;text-decoration:none}
+.notice{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);font-size:.875rem;line-height:1.45;display:flex;gap:12px;align-items:flex-start}
+.notice p{margin:0;flex:1}
+.notice button{flex:none;border:0;background:transparent;color:var(--accent);font-weight:600;cursor:pointer}
+
+/* Now card: the countdown */
+.now{margin-top:16px;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:inset 4px 0 0 var(--tc,var(--accent))}
+.now-state{margin:0;font-size:.875rem;font-weight:600;color:var(--tc,var(--accent))}
+.now-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}
+.now-big b{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,12vw,3.4rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.now-big span{font-size:1.0625rem;color:var(--muted)}
+.now h3{margin:12px 0 2px;font-size:1.125rem;line-height:1.3}
+.now .meta{margin:0;color:var(--muted);font-size:.9375rem}
+.now .bar{height:6px;border-radius:999px;background:var(--surface-2);margin:14px 0 4px;overflow:hidden}
+.now .bar i{display:block;height:100%;background:var(--tc,var(--accent));border-radius:inherit}
+.place{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.place-room{display:flex;flex-direction:column}
+.place-room b{font-family:var(--display);font-size:1.4rem;line-height:1.1}
+.place-room span{font-size:.875rem;color:var(--muted)}
+.now-next{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem}
+.now-next b{font-weight:600}
+.lead{margin:16px 0 0;font-size:1.0625rem;line-height:1.45}
+
+/* Weather */
+.wx{display:flex;align-items:center;gap:14px;margin-top:14px}
+.wx-ic{flex:none;width:42px;height:42px;color:var(--accent)}
+.wx-ic svg{width:100%;height:100%;display:block}
+.wx[data-k="clear"] .wx-ic,.wx[data-k="partly"] .wx-ic{color:var(--sun)}
+.wx.off .wx-ic{color:var(--muted)}
+.wx-temp{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1}
+.wx-body{flex:1;min-width:0}
+.wx-body p{margin:0}
+.wx-cond{font-weight:600}
+.wx-sub{font-size:.875rem;color:var(--muted);line-height:1.4}
+
+/* Change alert */
+.alert{margin-top:14px;border:1.5px solid var(--accent)}
+.alert h2{font-size:1.0625rem}
+.chs{list-style:none;margin:8px 0 12px;padding:0}
+.chs li{padding:9px 0;border-top:1px solid var(--line)}
+.chs p{margin:0}
+.chs .ck{font-size:.8125rem;font-weight:600;color:var(--kc)}
+.chs .cn{font-weight:600;line-height:1.3}
+.chs .cd{font-size:.875rem;color:var(--muted)}
+.ch-room,.ch-time,.ch-dates{--kc:var(--k-col)} .ch-cancelled{--kc:var(--k-exam)} .ch-added{--kc:var(--c-aud)}
+
+/* Rail */
+.rail{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:52px 14px minmax(0,1fr);column-gap:12px}
+.stop .time{padding-top:13px;text-align:right;font-variant-numeric:tabular-nums;line-height:1.25}
+.stop .time b{display:block;font-family:var(--display);font-weight:700;font-size:1.0625rem}
+.stop .time span{font-size:.8125rem;color:var(--muted)}
+.stop .node{position:relative}
+.stop .node::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:var(--line)}
+.stop:first-child .node::before{top:22px}
+.stop:last-child .node::before{bottom:auto;height:22px}
+.stop:only-child .node::before{display:none}
+.stop .node::after{content:"";position:absolute;left:50%;top:16px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);background:var(--bg);border:3px solid var(--tc)}
+.stop.is-now .node::after{background:var(--tc);box-shadow:0 0 0 5px color-mix(in srgb,var(--tc) 22%,transparent)}
+.stop.is-past .time,.stop.is-past .card{opacity:.5}
+.stop.other{opacity:.62}
+.stop.other .node::after{border-style:dotted}
+.card{display:block;width:100%;text-align:left;margin:6px 0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.stop.is-now .card{border-color:var(--tc);box-shadow:inset 3px 0 0 var(--tc)}
+.stop.other .card,.stop.cancelled .card{background:transparent;border-style:dashed}
+.stop.cancelled .card h3,.stop.cancelled .time b{text-decoration:line-through}
+.stop.cancelled .node::after{border-color:var(--k-exam);border-style:dashed}
+.stop.changed .card{border-color:var(--k-col)}
+.ctype{margin:0;font-size:.8125rem;font-weight:600;color:var(--tc)}
+.card h3{margin:2px 0;font-size:1rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.cmeta{margin:0;color:var(--muted);font-size:.875rem}
+.cwas{margin:2px 0 0;font-size:.8125rem;font-weight:500;color:var(--k-col)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--tc);color:var(--surface)}
+.pill.soft{background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--tc)}
+.pill.plain{background:var(--surface-2);color:var(--muted)}
+.pill.warn{background:color-mix(in srgb,var(--k-col) 18%,transparent);color:var(--k-col)}
+.pill.bad{background:color-mix(in srgb,var(--k-exam) 16%,transparent);color:var(--k-exam)}
+.pill.new{background:color-mix(in srgb,var(--c-aud) 16%,transparent);color:var(--c-aud)}
+.pill.zoom{background:color-mix(in srgb,var(--zoom) 16%,transparent);color:var(--zoom)}
+.t-L{--tc:var(--c-lec)} .t-a{--tc:var(--c-aud)} .t-lab{--tc:var(--c-lab)} .t-p{--tc:var(--c-prj)}
+.empty{padding:12px 0;color:var(--muted);margin:0}
+
+/* Semester */
+.term-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.term-top b{font-weight:600}
+.tbar{height:6px;border-radius:999px;background:var(--surface-2);margin:8px 0 4px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.term-now{margin:10px 0 0;font-weight:600}
+.miles{list-style:none;margin:10px 0 0;padding:0}
+.miles li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.miles b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Assistant */
+.ai-form{display:flex;gap:8px}
+.ai-form input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:16px}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sug{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:.8125rem;cursor:pointer}
+.sug:disabled{opacity:.5;cursor:default}
+.ai-out{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ai-q{margin:0;font-size:.875rem;color:var(--muted)}
+.ai-a{margin:4px 0 0;white-space:pre-wrap}
+.ai-note{margin:10px 0 0}
+
+/* Event list */
+.evs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev.past{opacity:.5}
+.ev-lead{text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
+.ev-lead b{display:block;font-family:var(--display);font-weight:700;font-size:1.3rem}
+.ev-lead b.t{font-size:1rem}
+.ev-lead span{font-size:.75rem;color:var(--muted)}
+.ev p{margin:0}
+.ev-kind{font-size:.8125rem;font-weight:600;color:var(--kc)}
+.ev-title{margin-top:1px !important;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ev-note{margin-top:2px !important;font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
+.del{border:0;background:transparent;color:var(--muted);width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.del:hover{color:var(--k-exam);background:var(--surface-2)}
+.del svg{width:18px;height:18px}
+.k-exam{--kc:var(--k-exam)} .k-col{--kc:var(--k-col)} .k-due{--kc:var(--k-due)} .k-other{--kc:var(--k-other)}
+.a-exam{--kc:var(--k-exam)} .a-resit{--kc:var(--k-col)} .a-break{--kc:var(--c-aud)} .a-hol{--kc:var(--k-exam)} .a-mark{--kc:var(--accent)}
+
+/* Plan */
+.wk{display:flex;align-items:center;gap:8px;margin-top:16px}
+.wk h2{flex:1;font-size:1.0625rem}
+.icon-btn{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.icon-btn svg{width:18px;height:18px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.chip{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.chip b{font-weight:600}
+.chip i{font-style:normal;font-size:.8125rem;font-variant-numeric:tabular-nums}
+.chip span{font-size:.75rem;color:var(--muted)}
+.chip.today{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed="true"] span{color:inherit;opacity:.75}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .18s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .18s}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(18px)}
+.groups{display:grid;grid-template-columns:auto 1fr;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.groups dt,.groups dd{margin:0;padding:11px 14px;border-top:1px solid var(--line)}
+.groups dt:first-of-type,.groups dd:first-of-type{border-top:0}
+.groups dt{color:var(--muted);font-size:.9375rem}
+.groups dd{font-weight:600;text-align:right}
+.src p{margin:0}
+.src .row{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:.9375rem;margin-top:4px}
+.src .row:first-child{margin-top:0}
+
+/* Calendar */
+.cal-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.cal-head{display:flex;align-items:center;gap:8px;margin-top:16px}
+.cal-head h2{flex:1}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:12px}
+.cal-wd{text-align:center;font-size:.75rem;color:var(--muted);padding:4px 0}
+.day{position:relative;min-height:52px;border:0;border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;cursor:pointer;font-variant-numeric:tabular-nums}
+.day .num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:.9375rem}
+.day.out{opacity:.38}
+.day.ta-exam{background:var(--a-exam)} .day.ta-resit{background:var(--a-resit)} .day.ta-break{background:var(--a-break)}
+.day.holiday .num{color:var(--k-exam);font-weight:600}
+.day.mark::after{content:"";position:absolute;top:6px;right:7px;width:6px;height:6px;background:var(--accent);transform:rotate(45deg)}
+.day.today .num{background:var(--ink);color:var(--bg);font-weight:600}
+.day.sel{box-shadow:inset 0 0 0 2px var(--accent)}
+.dots{display:flex;gap:3px;height:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--kc)}
+.dot.cls{width:4px;height:4px;margin-top:1px;background:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.8125rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kc)}
+.legend i.sq{width:12px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--line)}
+.legend i.sq-exam{background:var(--a-exam)} .legend i.sq-resit{background:var(--a-resit)} .legend i.sq-break{background:var(--a-break)}
+.legend i.dia{width:7px;height:7px;border-radius:0;background:var(--accent);transform:rotate(45deg)}
+.legend i.hol{width:auto;height:auto;background:none;color:var(--k-exam);font-style:normal;font-weight:600}
+.day-panel{margin-top:20px}
+.day-panel .evs{border-top:0}
+.day-panel .ev:last-child{border-bottom:0}
+.cal-list h3{font-family:var(--display);font-weight:700;font-size:1.0625rem;margin:24px 0 6px}
+.today-line{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:.8125rem;font-weight:600;padding:10px 0;list-style:none}
+.today-line::after{content:"";flex:1;height:1.5px;background:var(--accent)}
+.sync{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.8125rem;color:var(--muted)}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.sync[data-s="cloud"] i{background:var(--g-top)}
+.sync[data-s="slow"] i{background:var(--g-low)}
+
+/* Grades, mail */
+.status{margin-top:16px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);font-size:.875rem;color:var(--muted);line-height:1.45}
+.avg{display:flex;align-items:baseline;gap:12px;margin-top:20px}
+.avg b{font-family:var(--display);font-weight:700;font-size:2.75rem;line-height:1}
+.grades,.mails{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.grades li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.grades .gl{flex:1;min-width:0}
+.grades .gl p{margin:0}
+.grades .gl p:first-child{font-weight:600;line-height:1.3}
+.g{flex:none;min-width:48px;text-align:center;font-family:var(--display);font-weight:700;font-size:1.0625rem;padding:5px 10px;border-radius:10px;background:color-mix(in srgb,var(--gc) 15%,transparent);color:var(--gc)}
+.g.none{--gc:var(--muted);font-family:var(--body);font-weight:500;font-size:.8125rem}
+.mails li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line)}
+.mails .ud{width:8px;height:8px;border-radius:50%;margin-top:8px;background:var(--accent)}
+.mails .rd{background:transparent}
+.mails p{margin:0}
+.mails .from{font-weight:600}
+.mails .subj{color:var(--muted);font-size:.9375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mails time{font-size:.8125rem;color:var(--muted);white-space:nowrap}
+
+/* Tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg-glass);-webkit-backdrop-filter:saturate(1.3) blur(16px);backdrop-filter:saturate(1.3) blur(16px);border-top:1px solid var(--line)}
+.tabbar ul{max-width:560px;height:var(--tab-h);margin:0 auto;padding:0 6px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;color:var(--muted);text-decoration:none;font-size:.6875rem;font-weight:500}
+.tab svg{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--accent);font-weight:600}
+.badge{position:absolute;top:9px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--k-exam);box-shadow:0 0 0 2px var(--bg)}
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 32px);padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:.9375rem;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.toast button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:600;cursor:pointer;padding:0}
+
+/* Dialogs */
+dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(8,12,18,.48)}
+@media (min-width:640px){dialog{margin:auto;border-radius:22px}}
+.sheet{padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin-bottom:14px}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:.875rem;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:16px}
+.field textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.err{color:var(--k-exam);font-size:.875rem;margin:0 0 10px}
+.cd-title{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.2;margin:2px 0 14px;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 16px}
+.facts dt{color:var(--muted);font-size:.9375rem}
+.facts dd{margin:0;font-weight:500}
+.dlist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px;padding:0;list-style:none}
+.dlist li{font-size:.8125rem;padding:3px 9px;border-radius:999px;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.dlist li.past{opacity:.45}
+.dlist li.next{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.prof-name{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.15;margin:0}
+.prof-meta{margin:6px 0 18px;color:var(--muted)}
+.steps{list-style:none;margin:10px 0 18px;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font-size:.8125rem;font-weight:600}
+.steps li.done::before{background:var(--g-top);color:var(--surface)}
+.steps p{margin:0;line-height:1.3}
+.steps .s2{font-size:.8125rem;color:var(--muted)}
+.steps em{font-style:normal;font-size:.8125rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="top-title">
+      <p class="top-date" id="topDate"></p>
+      <h1 id="viewTitle"></h1>
+    </div>
+    <div class="top-actions">
+      <div class="seg" role="group" id="langSeg" data-i18n-aria="langAria">
+        <button type="button" data-lang="tr">TR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="avatar" id="profileBtn" type="button" data-i18n-aria="profileAria">AE</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" id="demoNote" hidden>
+    <p data-i18n="demoNote"></p>
+    <button type="button" id="demoClose" data-i18n="gotIt"></button>
+  </div>
+
+  <section id="v-bugun">
+    <div class="now" id="nowCard" aria-live="polite"></div>
+    <div class="alert box" id="changeAlert" hidden>
+      <h2 data-i18n="changesTitle"></h2>
+      <p class="small" id="changeSub"></p>
+      <ul class="chs" id="changeListToday"></ul>
+      <button class="btn sm" type="button" id="changeSeen" data-i18n="seen"></button>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><h2 data-i18n="todayClasses"></h2><a class="linkbtn" href="#plan" data-i18n="weeklyPlan"></a></div>
+      <ol class="rail" id="todayRail"></ol>
+      <p class="empty" id="todayEmpty" hidden></p>
+    </div>
+    <div class="wx box" id="weather"></div>
+    <div class="sec">
+      <div class="sec-head"><h2 data-i18n="upcoming"></h2><button class="btn sm" type="button" data-add data-i18n="addEvent"></button></div>
+      <ul class="evs" id="upcoming"></ul>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><h2 data-i18n="semester"></h2><a class="linkbtn" href="#takvim" data-i18n="fullCalendar"></a></div>
+      <div class="box" id="termCard"></div>
+    </div>
+    <div class="sec" id="aiSec">
+      <div class="sec-head"><h2 data-i18n="assistant"></h2></div>
+      <div class="box">
+        <form class="ai-form" id="aiForm">
+          <input id="aiInput" type="text" maxlength="300" autocomplete="off" data-i18n-ph="aiPh" data-i18n-aria="aiPh">
+          <button class="btn sm" type="submit" id="aiSend" data-i18n="ask"></button>
+        </form>
+        <div class="sugs" id="aiSugs"></div>
+        <div class="ai-out" id="aiOut" hidden>
+          <p class="ai-q" id="aiQ"></p>
+          <p class="ai-a" id="aiA"></p>
+          <button class="linkbtn" type="button" id="aiStop" data-i18n="stop" hidden></button>
+        </div>
+        <p class="small ai-note" id="aiNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-plan" hidden>
+    <div class="wk">
+      <h2 id="weekTitle"></h2>
+      <button class="icon-btn" type="button" id="wkPrev" data-i18n-aria="prevWeek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="icon-btn" type="button" id="wkNext" data-i18n-aria="nextWeek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="chips" id="dayChips" role="group"></div>
+    <label class="switch"><span data-i18n="onlyMine"></span><input type="checkbox" id="onlyMine" role="switch" checked></label>
+    <div class="sec">
+      <div class="sec-head"><h2 id="planDayTitle"></h2></div>
+      <p class="small" id="planDayNote" hidden></p>
+      <ol class="rail" id="planRail"></ol>
+      <p class="empty" id="planEmpty" hidden></p>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><h2 data-i18n="yourGroups"></h2></div>
+      <dl class="groups" id="groupList"></dl>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><h2 data-i18n="sourceTitle"></h2></div>
+      <div class="box src" id="planStatus"></div>
+    </div>
+  </section>
+
+  <section id="v-takvim" hidden>
+    <div class="cal-bar">
+      <div class="seg" role="group" id="calSeg">
+        <button type="button" data-mode="month" data-i18n="month"></button>
+        <button type="button" data-mode="list" data-i18n="list"></button>
+      </div>
+      <button class="btn sm" type="button" id="addForDay" data-i18n="addEvent"></button>
+    </div>
+    <div id="calMonthView">
+      <div class="cal-head">
+        <h2 id="calTitle"></h2>
+        <button class="icon-btn" type="button" id="calPrev" data-i18n-aria="prevMonth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="icon-btn" type="button" id="calNext" data-i18n-aria="nextMonth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="cal-grid" id="calGrid" role="grid"></div>
+      <div class="legend">
+        <span class="k-exam"><i></i><span data-i18n="k_sinav"></span></span>
+        <span class="k-col"><i></i><span data-i18n="k_ara"></span></span>
+        <span class="k-due"><i></i><span data-i18n="k_teslim"></span></span>
+        <span class="k-other"><i></i><span data-i18n="k_diger"></span></span>
+      </div>
+      <div class="legend">
+        <span><i class="sq sq-exam"></i><span data-i18n="a_exam"></span></span>
+        <span><i class="sq sq-resit"></i><span data-i18n="a_resit"></span></span>
+        <span><i class="sq sq-break"></i><span data-i18n="a_break"></span></span>
+        <span><i class="hol">12</i><span data-i18n="lgHoliday"></span></span>
+        <span><i class="dia"></i><span data-i18n="lgKey"></span></span>
+      </div>
+      <div class="day-panel box">
+        <div class="sec-head"><h2 id="dayTitle"></h2></div>
+        <ul class="evs" id="dayList"></ul>
+      </div>
+    </div>
+    <div id="calListView" class="cal-list" hidden>
+      <div class="cal-head"><h2 data-i18n="yearTitle"></h2></div>
+      <div id="calList"></div>
+    </div>
+    <p class="sync" id="sync" data-s="local"><i></i><span id="syncText"></span></p>
+  </section>
+
+  <section id="v-notlar" hidden>
+    <p class="status" data-i18n="gradesStatus"></p>
+    <div class="avg"><b id="avgVal"></b><span class="muted" data-i18n="avg"></span></div>
+    <div id="gradeGroups"></div>
+  </section>
+
+  <section id="v-posta" hidden>
+    <p class="status" data-i18n="mailStatus"></p>
+    <div class="sec">
+      <div class="sec-head"><h2 data-i18n="inbox"></h2><a class="btn sm ghost" href="https://outlook.office.com/mail/" target="_blank" rel="noopener" data-i18n="openOutlook"></a></div>
+      <ul class="mails" id="mailList"></ul>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <ul>
+    <li><a class="tab" href="#bugun" data-v="bugun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span data-i18n="tab_bugun"></span></a></li>
+    <li><a class="tab" href="#plan" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span data-i18n="tab_plan"></span><i class="badge" id="planBadge" hidden></i></a></li>
+    <li><a class="tab" href="#takvim" data-v="takvim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="tab_takvim"></span></a></li>
+    <li><a class="tab" href="#notlar" data-v="notlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9.5 14l2 2 4-4.5"/></svg><span data-i18n="tab_notlar"></span></a></li>
+    <li><a class="tab" href="#posta" data-v="posta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span data-i18n="tab_posta"></span></a></li>
+  </ul>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button type="button" id="toastAct" hidden></button></div>
+
+<dialog id="classDlg" aria-labelledby="cdTitle">
+  <div class="sheet">
+    <p class="ctype" id="cdType"></p>
+    <p class="cd-title" id="cdTitle"></p>
+    <dl class="facts" id="cdFacts"></dl>
+    <div id="cdPlace"></div>
+    <h2 style="margin-top:18px;font-size:1.0625rem" data-i18n="allDates"></h2>
+    <ul class="dlist" id="cdDates"></ul>
+    <div class="actions"><button class="btn ghost" type="button" data-close data-i18n="close"></button></div>
+  </div>
+</dialog>
+
+<dialog id="eventDlg" aria-labelledby="evDlgTitle">
+  <form class="sheet" id="evForm" novalidate>
+    <h2 id="evDlgTitle" data-i18n="addEvent"></h2>
+    <p class="err" id="evErr" hidden></p>
+    <label class="field"><span data-i18n="f_title"></span><input id="evTitle" type="text" maxlength="120" autocomplete="off" data-i18n-ph="f_titlePh"></label>
+    <div class="row2">
+      <label class="field"><span data-i18n="f_date"></span><input id="evDate" type="date"></label>
+      <label class="field"><span data-i18n="f_time"></span><input id="evTime" type="time"></label>
+    </div>
+    <label class="field"><span data-i18n="f_kind"></span>
+      <select id="evKind">
+        <option value="sinav" data-i18n="k_sinav"></option>
+        <option value="ara" data-i18n="k_ara"></option>
+        <option value="teslim" data-i18n="k_teslim"></option>
+        <option value="diger" data-i18n="k_diger"></option>
+      </select>
+    </label>
+    <label class="field"><span data-i18n="f_note"></span><textarea id="evNote" maxlength="500" data-i18n-ph="f_notePh"></textarea></label>
+    <div class="actions">
+      <button class="btn ghost" type="button" data-close data-i18n="cancel"></button>
+      <button class="btn" type="submit" data-i18n="save"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="profileDlg" aria-labelledby="profName">
+  <div class="sheet">
+    <p class="prof-name" id="profName">Adil Efe Begen</p>
+    <p class="prof-meta" id="profMeta"></p>
+    <h2 data-i18n="yourGroups"></h2>
+    <dl class="groups" id="groupList2" style="margin-top:10px"></dl>
+    <h2 style="margin-top:22px" data-i18n="connections"></h2>
+    <ol class="steps" id="steps"></ol>
+    <div class="actions"><button class="btn" type="button" data-close data-i18n="close"></button></div>
+  </div>
+</dialog>
+
+<script>
+{
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; n.append(c instanceof Node ? c : document.createTextNode(String(c))); }
+  return n;
+}
+
+/* =====================================================================
+   GERÇEK VERİ: AI V.pdf (chmurka.wseiz.pl, Schedules of classes_winter semester 2026_2027 / Computer Engineering)
+   Satır: [gün 1-5, başlangıç, bitiş, grup, ders adı (dosyadaki gibi), tür, tarihler, hoca, salon, zoom]
+   Tarihler: liste "5.10,12.10" | W bütün dönem | F dönemin ilk yarısı | S dönemin ikinci yarısı
+   ===================================================================== */
+const SOURCE = { file: 'AI V.pdf', folder: 'Schedules of classes_winter semester 2026_2027 / Computer Engineering', modified: '2026-11-26T10:36:13Z', etag: '33a91d1259cfcb2ec061cdf51b66d61d', read: '2026-12-09T00:55:00+01:00' };
+const Z = id => 'https://zoom.us/j/' + id;
+const KIS = 'dr inż. T. Kisielewicz', STR = 'dr inż. K. Struniawski', KLI = 'mgr inż. A. Klimek', NOW_ = 'dr inż. R Nowicki', WOC = 'mgr inż. A. Wocial', FIG = 'mgr inż. K. Figurski', PAP = 'dr hab. M. Paprzycki';
+const AR6 = '8.10,15.10,22.10,29.10,5.11,19.11';
+const RAW = [
+  [1,'08:00','09:40','AI V','AUTOMATION AND ROBOTIZATION','L','26.10,9.11',NOW_,'',Z('98028050820?pwd=JNlqT41X1sGuLGn9tO3bYUbLdLUXLw.1')],
+  [1,'09:50','11:30','AI V','AUTOMATION AND ROBOTIZATION','L','5.10,12.10,19.10,26.10,9.11',NOW_,'',Z('98028050820?pwd=JNlqT41X1sGuLGn9tO3bYUbLdLUXLw.1')],
+  [1,'11:40','13:20','AI V','COMPUTER NETWORKS II','L','S',FIG,'',Z('93747850188?pwd=jTJHM0zT8Jidsk38mkewDwIH4mgxmP.1')],
+  [1,'15:20','17:00','AI V CYB.','INFORMATION PROCECTION IN COMPUTER NETWORKS II','L','5.10,12.10,19.10,26.10,9.11,16.11',KIS,'',Z('96632833785?pwd=RG2GE16u0bcBJOODBYbyaRVMDq4Otd.1')],
+  [1,'17:10','18:50','AI V','SOFTWARE ENGINEERING','L','5.10,12.10,19.10,26.10,9.11,30.11,7.12,14.12,21.12,11.01,18.01,25.01',PAP,'',Z('98021296795?pwd=AqmITCWOuFJ2qUl9RmOFBEkPWr4aSD.1')],
+  [1,'08:00','11:30','AI V','SOFTWARE ENGINEERING','L','30.11',PAP,'',Z('91010097985?pwd=TMSkOdwxabKW7aeCJi9LxaC5ZOc3II.1')],
+  [1,'19:00','20:55','AI V','COMPUTER GRAPHICS','L','5.10,12.10,19.10,26.10,9.11,16.11,7.12,14.12,21.12,11.01,18.01,25.01',KLI,'',Z('95972519395?pwd=RRRgejesZVaO415ofQZtu6m7gx9IyH.1')],
+  [2,'08:00','09:40','AI V','SYSTEM AND NETWORK SECURITY','L','W',KIS,'',Z('92716849614?pwd=QSuMZo6DJcY9kuLRQRsaFA5Qr0am3P.1')],
+  [2,'11:30','13:20','AI V CYB.','INFORMATION PROCECTION IN COMPUTER NETWORKS II','L','13.10,20.10,27.10,10.11,17.11',KIS,'',Z('94546835773?pwd=k1AoD9JyagVW1SeKj418SMiU55UaiP.1')],
+  [2,'13:30','15:10','AI V','ELECTRICAL ENGINEERNG AND ELECTRONICS','L','S',KIS,'',Z('91902376664?pwd=biPa6AFbxUpMDTyFXX1A6qRGalXNVq.1')],
+  [2,'15:20','17:05','AI V','BASICS OF ARTIFICIAL INTELLIGANCE','L','6.10,13.10,20.10,27.10,10.11,17.11,1.12,8.12,15.12,22.12,12.01,19.01,26.01',KIS,'',Z('94212938961?pwd=4Knn2iewMxQLu6wPlfaq3ZA7jAlthd.1')],
+  [2,'17:10','18:50','AI V CYB.','INFORMATION PROCECTION IN COMPUTER NETWORKS II','L','1.12,8.12',KIS,'',Z('95268326420?pwd=1EyUD8gXb4BsVJ1oyLg6mpr9XxDapt.1')],
+  [2,'17:10','18:50','AI V AP','DESTKOP APPLICATION PROGRAMMING I','L','W',STR,'',Z('98244112020?pwd=jxCxNI36JkzhdgrKY2Gu1hM5HlFx2Q.1')],
+  [2,'19:00','20:40','AI V AP','MOBILE APPLICATION PROGRAMMING II','L','W',STR,'',Z('92395820039?pwd=d4xj3hxb5abH0aXmkwYXmkX5yNXEMk.1')],
+  [3,'15:20','17:00','AI V C','Computer Graphics','lab','7.10,21.10,28.10,4.11,18.11',KLI,'R 32'],
+  [3,'17:10','18:50','AI V A','Computer Graphics','lab','7.10,21.10,28.10,4.11,18.11',KLI,'R 32'],
+  [3,'13:30','15:10','AI V A','System and Network Security','lab','F',KIS,'R 14 B'],
+  [3,'15:20','17:00','AI V B','System and Network Security','lab','F',KIS,'R 41'],
+  [3,'17:10','18:50','AI V C','System and Network Security','lab','F',KIS,'R 41'],
+  [3,'17:10','18:50','AI V B','Software Engineering','lab','F',STR,'R 15'],
+  [3,'11:20','13:20','AI V 01','Electrical Engineering and Electronics','a','14.10,21.10,28.10,4.11,18.11',KIS,'R 23'],
+  [3,'11:40','13:20','AI V 02','Electrical Engineering and Electronics','a','S',KIS,'R 23'],
+  [3,'13:30','15:10','AI V 01','Basics of Artificial Intelligence','a','S',KIS,'R 32'],
+  [3,'17:10','19:10','AI V 01','Electrical Engineering and Electronics','a','23.12',KIS,'R 23'],
+  [3,'15:20','17:05','AI V 02','Basics of Artificial Intelligence','a','S',KIS,'R 14 B'],
+  [3,'17:10','20:40','AI V B','Computer Graphics','lab','2.12',KLI,'R 14 B'],
+  [3,'17:10','20:40','AI V C','Computer Graphics','lab','9.12',KLI,'R 14 B'],
+  [3,'17:10','20:40','AI V A','Computer Graphics','lab','16.12',KLI,'R 14 B'],
+  [4,'08:00','09:40','AI V B','Databases II','lab','5.11',WOC,'R 41'],
+  [4,'09:50','11:30','AI V A','Automation and Robotization','lab',AR6,NOW_,'O 22'],
+  [4,'11:40','13:20','AI V A','Databases II','lab','F',WOC,'R 14 B'],
+  [4,'13:30','15:10','AI V B','Automation and Robotization','lab',AR6,NOW_,'O 22'],
+  [4,'11:40','13:20','AI V C','Automation and Robotization','lab',AR6,NOW_,'O 22'],
+  [4,'08:15','09:40','AI V B','Automation and Robotization','lab','29.10',NOW_,'O 22'],
+  [4,'18:50','20:15','AI V C','Automation and Robotization','lab','29.10',NOW_,'O 22'],
+  [4,'09:50','11:30','AI V B','Databases II','lab','8.10,15.10,29.10,5.12,12.12,19.12',WOC,'R 14 B'],
+  [4,'13:30','15:10','AI V C','Databases II','lab','F',WOC,'R 14 B'],
+  [4,'15:20','18:40','AI V B','Computer Graphics','lab','22.10,29.10',KLI,'R 33'],
+  [4,'15:20','17:10','AI V B','Computer Graphics','lab','5.11',KLI,'R 33'],
+  [4,'13:30','15:10','AI V A','Computer Networks II','lab','S',FIG,'O 21'],
+  [4,'15:20','17:05','AI V A','Electrical Engineering and Electronics','lab','S',KIS,'R 23'],
+  [4,'17:10','18:50','AI V B','Electrical Engineering and Electronics','lab','S',KIS,'R 23'],
+  [4,'11:40','13:20','AI V C','Electrical Engineering and Electronics','lab','S',KIS,'R 41'],
+  [4,'13:30','15:10','AI V CYB.','Information Protection in Computer Networks II','p','S',KIS,'R 41'],
+  [4,'15:20','17:00','AI V B','Computer Networks II','lab','S',FIG,'O 21'],
+  [4,'17:10','18:50','AI V C','Computer Networks II','lab','S',FIG,'O 21'],
+  [5,'09:50','11:30','AI V A','Automation and Robotization','lab','6.11',NOW_,'O 21'],
+  [5,'09:50','11:30','AI V A','Software Engineering','lab','F',STR,'R 14 B'],
+  [5,'11:40','13:20','AI V','DATABASES II','L','F',WOC,'R 14 A'],
+  [5,'15:20','17:00','AI V C','Software Engineering','lab','F',STR,'R 15'],
+  [5,'17:10','18:50','AI V CYB.','INTERNET OF THINGS AND MOBILE DEVICE SECURITY I','L','F',KIS,'R 15'],
+  [5,'19:00','20:40','AI V CYB.','INTERNET OF THINGS AND MOBILE DEVICE SECURITY I','L','F',KIS,'R 15'],
+  [5,'09:50','11:30','AI V AP D','Mobile Application Programming II','p','S',STR,'R 41'],
+  [5,'11:40','13:20','AI V AP E','Mobile Application Programming II','p','S',STR,'R 41'],
+  [5,'13:30','15:10','AI V AP D','Desktop Application Programming I','lab','S',STR,'R 41'],
+  [5,'15:20','17:00','AI V AP E','Desktop Application Programming I','lab','S',STR,'R 41'],
+  [5,'17:10','18:50','AI V CYB.','Internet of Things and Mobile Device Security I','lab','S',KIS,'R 15'],
+  [5,'19:00','20:30','AI V','BASICS OF ARTIFICIAL INTELLIGANCE','L','27.11',KIS,'R 25']
+];
+/* Dosyada sınavlı (E) işaretli dersler */
+const EXAM_COURSES = new Set(['AUTOMATION AND ROBOTIZATION', 'COMPUTER NETWORKS II', 'SOFTWARE ENGINEERING', 'ELECTRICAL ENGINEERNG AND ELECTRONICS', 'DATABASES II']);
+/* Dosyadaki "Abbreviations": ilk/ikinci yarı tarih aralıkları gün gün */
+const HALF = { 1: ['2026-10-05','2026-11-23','2026-11-30','2027-01-25'], 2: ['2026-10-06','2026-11-24','2026-12-01','2027-01-26'], 3: ['2026-10-07','2026-11-25','2026-12-02','2027-01-27'], 4: ['2026-10-08','2026-11-19','2026-11-26','2027-01-28'], 5: ['2026-10-09','2026-11-20','2026-11-27','2027-01-29'] };
+const CAMPUS = { R: { tr: 'Rejtana 16', en: 'Rejtana 16' }, O: { tr: 'Olszewska 12', en: 'Olszewska 12' } };
+
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const hhmm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const daysBetween = (a, b) => Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
+const fileDate = s => { const [d, m] = s.split('.').map(Number); return `${m >= 8 ? 2026 : 2027}-${pad(m)}-${pad(d)}`; };
+function mkClass(r, i) {
+  const [day, start, end, group, name, type, dates, teacher, room, zoom, examFlag] = r;
+  const spec = ['W', 'F', 'S'].includes(dates) ? dates : dates.split(',').map(s => fileDate(s.trim()));
+  return { id: 'c' + i, day, start, end, group, name, type, spec, teacher, room: room || '', zoom: zoom || '', exam: typeof examFlag === 'boolean' ? examFlag : (type === 'L' && EXAM_COURSES.has(name)) };
+}
+/* Android: en son okunan plan cihazda saklanır */
+const LS_SCHED = 'ata-sched-v1', LS_META = 'ata-meta-v1';
+const STORED = (() => { try { const x = JSON.parse(localStorage.getItem(LS_SCHED) || 'null'); return x && Array.isArray(x.rows) && x.rows.length > 10 ? x : null; } catch (e) { return null; } })();
+const META = (() => { try { return JSON.parse(localStorage.getItem(LS_META) || 'null') || {}; } catch (e) { return {}; } })();
+const SRC = { etag: META.etag || SOURCE.etag, modified: META.modified || SOURCE.modified, checkedAt: META.checkedAt || null, status: META.status || '' };
+const saveMeta = () => { try { localStorage.setItem(LS_META, JSON.stringify({ etag: SRC.etag, modified: SRC.modified, checkedAt: SRC.checkedAt, status: SRC.status })); } catch (e) {} };
+const CLASSES_V1 = (STORED ? STORED.rows : RAW).map(mkClass);
+
+/* Gruplar: GROUP_AI_V_2.pdf, satır 7 */
+const GROUPS = [
+  { key: 'lecture', value: 'AI V + AI V AP', codes: ['AI V', 'AI V AP'] },
+  { key: 'auditory', value: 'AI V 01', codes: ['AI V 01'] },
+  { key: 'lab', value: 'AI V A', codes: ['AI V A'] },
+  { key: 'project', value: 'AI V AP D', codes: ['AI V AP D'] },
+  { key: 'language', value: 'English (E)', codes: ['English (E)'] }
+];
+const MY_GROUPS = new Set(GROUPS.flatMap(g => g.codes));
+
+/* Akademik takvim 2026/2027, tam zamanlı (uczelnia.akademiata.pl + AI V.pdf) */
+const T = (tr, en) => ({ tr, en });
+const ACADEMIC = [
+  { start: '2026-10-02', end: '2026-10-02', kind: 'noclass', title: T('Akademik yıl açılışı (inauguracja), ders yok', 'Inauguration of the academic year, no classes') },
+  { start: '2026-10-05', end: '2026-10-05', kind: 'term', title: T('Kış dönemi dersleri başlıyor', 'Winter semester classes begin') },
+  { start: '2026-10-31', end: '2026-10-31', kind: 'noclass', title: T('Ek boş gün', 'Additional day off') },
+  { start: '2026-11-01', end: '2026-11-01', kind: 'holiday', title: T('Azizler Günü', 'All Saints’ Day') },
+  { start: '2026-11-02', end: '2026-11-03', kind: 'noclass', title: T('Ek boş günler, ders yok', 'Additional days off, no classes') },
+  { start: '2026-11-11', end: '2026-11-11', kind: 'holiday', title: T('Bağımsızlık Günü', 'Independence Day') },
+  { start: '2026-12-24', end: '2027-01-08', kind: 'break', title: T('Kış tatili', 'Winter holidays') },
+  { start: '2026-12-24', end: '2026-12-26', kind: 'holiday', title: T('Noel', 'Christmas') },
+  { start: '2027-01-01', end: '2027-01-01', kind: 'holiday', title: T('Yılbaşı', 'New Year’s Day') },
+  { start: '2027-01-06', end: '2027-01-06', kind: 'holiday', title: T('Epifani (Trzech Króli)', 'Epiphany') },
+  { start: '2027-01-29', end: '2027-01-29', kind: 'classesEnd', title: T('Kış dönemi derslerinin son günü', 'Last day of winter classes') },
+  { start: '2027-02-01', end: '2027-02-05', kind: 'exam', title: T('Kış sınav dönemi', 'Winter exam session') },
+  { start: '2027-02-08', end: '2027-02-19', kind: 'break', title: T('Dönem arası tatil', 'Inter-semester break') },
+  { start: '2027-02-22', end: '2027-02-26', kind: 'resit', title: T('Kış bütünleme dönemi', 'Winter resit session') },
+  { start: '2027-03-01', end: '2027-03-01', kind: 'term', title: T('Yaz dönemi dersleri başlıyor', 'Summer semester classes begin') },
+  { start: '2027-03-14', end: '2027-03-14', kind: 'deadline', title: T('Kış döneminin son kapanış günü (rozliczenie)', 'Final settlement of the winter semester') },
+  { start: '2027-03-27', end: '2027-03-31', kind: 'break', title: T('Bahar tatili', 'Spring holidays') },
+  { start: '2027-03-28', end: '2027-03-29', kind: 'holiday', title: T('Paskalya', 'Easter') },
+  { start: '2027-03-31', end: '2027-03-31', kind: 'deadline', title: T('Kış dönemi sonrası bitirme tezi teslimi için son gün', 'Last day to submit diploma theses after the winter semester') },
+  { start: '2027-05-01', end: '2027-05-01', kind: 'holiday', title: T('İşçi Bayramı', 'Labour Day') },
+  { start: '2027-05-02', end: '2027-05-02', kind: 'noclass', title: T('Ek boş gün', 'Additional day off') },
+  { start: '2027-05-03', end: '2027-05-03', kind: 'holiday', title: T('Anayasa Günü', 'Constitution Day') },
+  { start: '2027-05-28', end: '2027-05-28', kind: 'noclass', title: T('Ders yok', 'No classes') },
+  { start: '2027-06-14', end: '2027-06-14', kind: 'classesEnd', title: T('Yaz dönemi derslerinin son günü', 'Last day of summer classes') },
+  { start: '2027-06-15', end: '2027-06-21', kind: 'exam', title: T('Yaz sınav dönemi', 'Summer exam session') },
+  { start: '2027-06-22', end: '2027-09-10', kind: 'break', title: T('Yaz tatili', 'Summer holidays') },
+  { start: '2027-09-13', end: '2027-09-17', kind: 'resit', title: T('Yaz bütünleme dönemi', 'Summer resit session') },
+  { start: '2027-09-30', end: '2027-09-30', kind: 'deadline', title: T('Yaz döneminin kapanışı ve tez teslimi için son gün', 'Final settlement of the summer semester and diploma thesis deadline') }
+];
+const ACAD_CLS = { term: 'a-mark', classesEnd: 'a-mark', deadline: 'a-mark', exam: 'a-exam', resit: 'a-resit', break: 'a-break', holiday: 'a-hol', noclass: 'a-hol' };
+const BLOCKING = new Set(['holiday', 'noclass', 'break', 'exam', 'resit']);
+const TEACH = ['2026-10-05', '2027-01-29'];
+
+const GRADES = [
+  { sem: T('5. dönem, kış 2026/2027', 'Semester V, winter 2026/2027'), items: [['SOFTWARE ENGINEERING', 'midterm', 4.0], ['MOBILE APPLICATION PROGRAMMING II', 'lab', null], ['Desktop Application Programming I', 'project', null]] },
+  { sem: T('4. dönem, yaz 2025/2026', 'Semester IV, summer 2025/2026'), items: [['Databases', 'exam', 4.5], ['Databases', 'lab', 5.0], ['Operating Systems', 'exam', 4.0], ['Computer Networks I', 'auditory', 3.5]] }
+];
+const MAILS = [
+  ['Dean’s Office', 'Winter exam session 2026/2027: timetable', 0, '09:12', true],
+  ['Career Office', 'Student internships for the summer semester', 1, '16:40', true],
+  ['IT Center', 'Password change for your student account', 4, '08:30', false]
+];
+const KIND_CLS = { sinav: 'k-exam', ara: 'k-col', teslim: 'k-due', diger: 'k-other' };
+
+/* =====================================================================
+   DİL / LANGUAGE
+   ===================================================================== */
+const I18N = {
+  tr: {
+    tab_bugun: 'Bugün', tab_plan: 'Plan', tab_takvim: 'Takvim', tab_notlar: 'Notlar', tab_posta: 'Posta',
+    view_bugun: 'Bugün', view_plan: 'Ders planı', view_takvim: 'Takvim', view_notlar: 'Notlar', view_posta: 'Posta',
+    profileAria: 'Profil ve bağlantılar', langAria: 'Dil',
+    demoNote: 'Ders planın (AI V.pdf) ve akademik takvim gerçek, okulun sitesinden alınıyor. Notlar ve postalar şimdilik örnek.',
+    gotIt: 'Tamam', todayClasses: 'Bugünkü dersler', weeklyPlan: 'Haftalık plan', upcoming: 'Yaklaşanlar', addEvent: 'Etkinlik ekle',
+    semester: 'Dönem', fullCalendar: 'Akademik takvim', assistant: 'Asistan',
+    endsIn: 'bitimine', startsIn: 'sonra başlıyor', st_now: 'Şu an derstesin', st_next: 'Sıradaki ders', st_break: 'Teneffüs',
+    st_done: 'Bugünkü derslerin bitti', st_free: 'Bugün ders yok', st_nextDay: 'Sıradaki ders günü',
+    fmtDur: (h, m) => h ? `${h} sa ${m} dk` : `${m} dk`, fmtDays: n => `${n} gün`,
+    nextAfter: (n, t, p) => `Sonra: ${n}, ${t}, ${p}`,
+    noClassBecause: s => `Bugün ders yok: ${s}.`, outsideTerm: 'Ders dönemi dışında; yaz dönemi planı henüz yayınlanmadı.',
+    zoomJoin: 'Zoom’a katıl', online: 'Çevrim içi (Zoom)', inClass: 'Yüz yüze',
+    nowPill: 'Şu an', nextPill: 'Sıradaki', otherPill: 'Başka grup', changedPill: 'Değişti', newPill: 'Yeni', cancelledPill: 'İptal', examPill: 'Sınavlı (E)',
+    grp: 'grup', was: 'önceden',
+    ty_L: 'Teori', ty_a: 'Uygulama', ty_lab: 'Laboratuvar', ty_p: 'Proje',
+    g_lecture: 'Teori dersleri', g_auditory: 'Uygulama', g_lab: 'Laboratuvar', g_project: 'Proje', g_language: 'Dil grubu',
+    warsaw: 'Varşova', weatherLoading: 'Hava durumu yükleniyor…',
+    weatherOff: 'Canlı hava durumu bu önizlemede açılmıyor; uygulama kendi adresinde yayınlanınca otomatik gelir.',
+    hiLo: (h, l) => `En yüksek ${h}°, en düşük ${l}°`, rainChance: p => `yağış olasılığı %${p}`, umbrella: 'Şemsiyeni al.', warm: 'Sıkı giyin.',
+    wx_clear: 'Açık', wx_partly: 'Parçalı bulutlu', wx_cloudy: 'Kapalı', wx_fog: 'Sisli', wx_drizzle: 'Çiseleme', wx_rain: 'Yağmurlu', wx_snow: 'Karlı', wx_showers: 'Sağanak', wx_storm: 'Fırtına',
+    weekOf: (w, n) => `Ders haftası ${w} / ${n}`, half1: 'dönemin ilk yarısı', half2: 'dönemin ikinci yarısı',
+    nowRange: (s, e) => `Şu an: ${s} (bitiş ${e})`, inDays: n => n === 0 ? 'bugün' : n === 1 ? 'yarın' : `${n} gün`,
+    examCourses: 'Sınavlı dersler (dosyada E işaretli)',
+    changesTitle: 'Ders planın güncellendi', changesSub: n => `${n} değişiklik bulundu`, seen: 'Gördüm',
+    ch_room: 'Salon değişti', ch_time: 'Saat değişti', ch_dates: 'Tarihler değişti', ch_cancelled: 'Kaldırıldı', ch_added: 'Yeni ders',
+    datesAdded: 'eklenen', datesRemoved: 'çıkarılan',
+    sourceTitle: 'Plan kaynağı', srcFile: 'Dosya', srcModified: 'Dosyanın son değişikliği', srcRead: 'Okunma',
+    autoNote: 'Her açılışta plan bu dosyadan gelir. Dosya değiştiğinde neyin değiştiği burada ve Bugün sayfasında görünür.',
+    checkNow: 'Şimdi kontrol et', checking: 'Kontrol ediliyor…', checkFailed: 'Kontrol edilemedi; internet bağlantını kontrol et.', noChange: 'Plan güncel, değişiklik yok.', lastChecked: 'Son kontrol', statusError: 'Son kontrol başarısız oldu.', autoNoteNative: 'Uygulama dosyayı her saat kontrol eder. Dosya değişirse bildirim gelir, plan kendini günceller ve neyin değiştiği burada görünür.', remTitle: n => `10 dk sonra: ${n}`, remBody: (s, p) => `Saat ${s}, ${p}`, notifChanged: 'AI V.pdf değişti, plan güncellendi.', runTest: 'Değişiklik testini çalıştır', resetPlan: 'Gerçek plana dön',
+    updatedToast: n => `Ders planın güncellendi: ${n} değişiklik`, resetToast: 'Gerçek plana dönüldü',
+    onlyMine: 'Yalnızca benim gruplarım', yourGroups: 'Grupların', thisWeek: 'Bu hafta',
+    noClassesDay: 'Bu gün dersin yok.', nClasses: n => `${n} ders`, langNote: 'Dil dersi (English) bu dosyada yok; ayrı bir plandan gelecek.',
+    prevWeek: 'Önceki hafta', nextWeek: 'Sonraki hafta', month: 'Ay', list: 'Liste', prevMonth: 'Önceki ay', nextMonth: 'Sonraki ay',
+    k_sinav: 'Sınav', k_ara: 'Ara sınav', k_teslim: 'Teslim', k_diger: 'Diğer',
+    a_term: 'Dönem', a_classesEnd: 'Derslerin sonu', a_exam: 'Sınav dönemi', a_resit: 'Bütünleme', a_break: 'Tatil', a_holiday: 'Resmi tatil', a_noclass: 'Ders yok', a_deadline: 'Son tarih',
+    lgHoliday: 'Tatil, ders yok', lgKey: 'Önemli gün', allDay: 'Tüm gün', at: t => `Saat ${t}`,
+    emptyDay: 'Bu gün boş. Sınav ya da teslim eklemek için “Etkinlik ekle”ye dokun.',
+    emptyUpcoming: 'Yaklaşan etkinlik yok.', todayMarker: 'Bugün', yearTitle: 'Akademik yıl 2026/2027',
+    records: n => `${n} kayıt`, del: s => `“${s}” etkinliğini sil`,
+    sync_local: 'Etkinliklerin bu cihazda saklanıyor.', sync_connecting: 'Hesabına bağlanıyor…', sync_cloud: 'Etkinliklerin hesabında saklanıyor; her cihazda görünür.', sync_slow: 'Hesaba ulaşılamadı; değişiklikler bu cihazda tutuluyor.',
+    f_title: 'Başlık', f_titlePh: 'Örneğin: SOFTWARE ENGINEERING exam', f_date: 'Tarih', f_time: 'Saat (isteğe bağlı)', f_kind: 'Tür', f_note: 'Not (isteğe bağlı)', f_notePh: 'Salon, konular…',
+    cancel: 'Vazgeç', save: 'Kaydet', close: 'Kapat', errTitle: 'Bir başlık yaz.', errDate: 'Bir tarih seç.',
+    savedToast: 'Etkinlik kaydedildi', deletedToast: 'Etkinlik silindi', undo: 'Geri al',
+    allDates: 'Tüm tarihler', f_time2: 'Saat', f_teacher: 'Hoca', f_group: 'Grup', f_type: 'Tür', f_hours: 'Toplam',
+    hoursN: n => `${n} oturum`,
+    gradesStatus: 'Wirtualna Uczelnia henüz bağlı değil; aşağıdaki notlar örnek.', avg: 'genel ortalama', pending: 'Bekleniyor',
+    fm_exam: 'Sınav', fm_midterm: 'Ara sınav', fm_lab: 'Laboratuvar', fm_project: 'Proje', fm_auditory: 'Uygulama',
+    mailStatus: 'Okul Outlook hesabın henüz bağlı değil; aşağıdaki postalar örnek.', inbox: 'Gelen kutusu', openOutlook: 'Outlook’u aç', yesterday: 'Dün',
+    aiPh: 'Planın ya da takvimin hakkında sor', ask: 'Sor', stop: 'Durdur', thinking: 'Düşünüyor…',
+    aiNote: 'Asistan gerçek ders planın, akademik takvim ve etkinliklerinle yanıt verir.', aiOff: 'Asistan bu ortamda kullanılamıyor.',
+    aiBusy: 'Şu an çok fazla istek var; biraz sonra dene.', aiLimit: 'Kullanım sınırına ulaşıldı.', aiSession: 'Oturumun sona erdi; yeniden gir.', aiRefused: 'Bu soru yanıtlanamadı; farklı sor.', aiError: 'Yanıt yarıda kesildi; tekrar dene.',
+    sugs: ['Yarın ilk dersim kaçta ve nerede?', 'Sınav dönemine kaç gün var?', 'Bu hafta hangi dersler Zoom’da?'],
+    connections: 'Bağlantılar',
+    profMeta: ['Öğrenci no 35480', 'Computer Engineering, lisans, tam zamanlı', '5. dönem, kış 2026/2027', 'Application Programming'],
+    steps: [['Uygulama, gruplar, iki dil', 'GROUP AI V.pdf', 'Hazır', true], ['Gerçek ders planı ve akademik takvim', 'AI V.pdf, uczelnia.akademiata.pl', 'Hazır', true], ['Saatlik otomatik kontrol', 'chmurka.wseiz.pl (giriş gerekmez)', 'Sırada', false], ['Notlar', 'wu.akademiata.pl', 'Bekliyor', false], ['Posta', 'Outlook', 'Bekliyor', false]]
+  },
+  en: {
+    tab_bugun: 'Today', tab_plan: 'Plan', tab_takvim: 'Calendar', tab_notlar: 'Grades', tab_posta: 'Mail',
+    view_bugun: 'Today', view_plan: 'Timetable', view_takvim: 'Calendar', view_notlar: 'Grades', view_posta: 'Mail',
+    profileAria: 'Profile and connections', langAria: 'Language',
+    demoNote: 'Your timetable (AI V.pdf) and the academic calendar are real, taken from the university’s site. Grades and mail are samples for now.',
+    gotIt: 'Got it', todayClasses: 'Today’s classes', weeklyPlan: 'Weekly plan', upcoming: 'Coming up', addEvent: 'Add event',
+    semester: 'Semester', fullCalendar: 'Academic calendar', assistant: 'Assistant',
+    endsIn: 'until it ends', startsIn: 'until it starts', st_now: 'In class now', st_next: 'Next class', st_break: 'Break',
+    st_done: 'You’re done for today', st_free: 'No classes today', st_nextDay: 'Next class day',
+    fmtDur: (h, m) => h ? `${h} h ${m} min` : `${m} min`, fmtDays: n => `${n} days`,
+    nextAfter: (n, t, p) => `Then: ${n}, ${t}, ${p}`,
+    noClassBecause: s => `No classes today: ${s}.`, outsideTerm: 'Outside the teaching period; the summer timetable isn’t published yet.',
+    zoomJoin: 'Join Zoom', online: 'Online (Zoom)', inClass: 'In person',
+    nowPill: 'Now', nextPill: 'Next', otherPill: 'Other group', changedPill: 'Changed', newPill: 'New', cancelledPill: 'Cancelled', examPill: 'Exam (E)',
+    grp: 'group', was: 'was',
+    ty_L: 'Lecture', ty_a: 'Auditory exercises', ty_lab: 'Laboratory', ty_p: 'Project exercises',
+    g_lecture: 'Lecture group', g_auditory: 'Auditory exercises group', g_lab: 'Laboratory group', g_project: 'Project exercises group', g_language: 'Language group',
+    warsaw: 'Warsaw', weatherLoading: 'Loading the weather…',
+    weatherOff: 'Live weather doesn’t load in this preview; it will once the app runs on its own address.',
+    hiLo: (h, l) => `High ${h}°, low ${l}°`, rainChance: p => `${p}% chance of rain`, umbrella: 'Take an umbrella.', warm: 'Dress warmly.',
+    wx_clear: 'Clear', wx_partly: 'Partly cloudy', wx_cloudy: 'Overcast', wx_fog: 'Fog', wx_drizzle: 'Drizzle', wx_rain: 'Rain', wx_snow: 'Snow', wx_showers: 'Showers', wx_storm: 'Thunderstorm',
+    weekOf: (w, n) => `Teaching week ${w} of ${n}`, half1: 'first half of the semester', half2: 'second half of the semester',
+    nowRange: (s, e) => `Now: ${s} (ends ${e})`, inDays: n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`,
+    examCourses: 'Exam courses (marked E in the file)',
+    changesTitle: 'Your timetable was updated', changesSub: n => `${n} ${n === 1 ? 'change' : 'changes'} found`, seen: 'Got it',
+    ch_room: 'Room changed', ch_time: 'Time changed', ch_dates: 'Dates changed', ch_cancelled: 'Removed', ch_added: 'New class',
+    datesAdded: 'added', datesRemoved: 'removed',
+    sourceTitle: 'Timetable source', srcFile: 'File', srcModified: 'File last changed', srcRead: 'Read',
+    autoNote: 'The timetable comes from this file. When the file changes, what changed shows up here and on Today.',
+    checkNow: 'Check now', checking: 'Checking…', checkFailed: 'Couldn’t check; check your internet connection.', noChange: 'Timetable is up to date.', lastChecked: 'Last checked', statusError: 'The last check failed.', autoNoteNative: 'The app checks the file every hour. If it changes, you get a notification, the timetable updates itself and the changes show here.', remTitle: n => `In 10 min: ${n}`, remBody: (s, p) => `At ${s}, ${p}`, notifChanged: 'AI V.pdf changed, timetable updated.', runTest: 'Run a change test', resetPlan: 'Back to the real timetable',
+    updatedToast: n => `Timetable updated: ${n} ${n === 1 ? 'change' : 'changes'}`, resetToast: 'Real timetable restored',
+    onlyMine: 'Only my groups', yourGroups: 'Your groups', thisWeek: 'This week',
+    noClassesDay: 'No classes for you on this day.', nClasses: n => `${n} ${n === 1 ? 'class' : 'classes'}`, langNote: 'The English class isn’t in this file; it will come from a separate timetable.',
+    prevWeek: 'Previous week', nextWeek: 'Next week', month: 'Month', list: 'List', prevMonth: 'Previous month', nextMonth: 'Next month',
+    k_sinav: 'Exam', k_ara: 'Midterm', k_teslim: 'Deadline', k_diger: 'Other',
+    a_term: 'Semester', a_classesEnd: 'End of classes', a_exam: 'Exam session', a_resit: 'Resit session', a_break: 'Break', a_holiday: 'Public holiday', a_noclass: 'No classes', a_deadline: 'Deadline',
+    lgHoliday: 'Holiday, no classes', lgKey: 'Key date', allDay: 'All day', at: t => `At ${t}`,
+    emptyDay: 'Nothing on this day. Tap “Add event” to add an exam or deadline.',
+    emptyUpcoming: 'Nothing coming up.', todayMarker: 'Today', yearTitle: 'Academic year 2026/2027',
+    records: n => `${n} ${n === 1 ? 'item' : 'items'}`, del: s => `Delete “${s}”`,
+    sync_local: 'Your events are saved on this device.', sync_connecting: 'Connecting to your account…', sync_cloud: 'Your events are saved to your account and show on every device.', sync_slow: 'Can’t reach your account; changes stay on this device.',
+    f_title: 'Title', f_titlePh: 'For example: SOFTWARE ENGINEERING exam', f_date: 'Date', f_time: 'Time (optional)', f_kind: 'Type', f_note: 'Note (optional)', f_notePh: 'Room, topics…',
+    cancel: 'Cancel', save: 'Save', close: 'Close', errTitle: 'Enter a title.', errDate: 'Pick a date.',
+    savedToast: 'Event saved', deletedToast: 'Event deleted', undo: 'Undo',
+    allDates: 'All dates', f_time2: 'Time', f_teacher: 'Teacher', f_group: 'Group', f_type: 'Type', f_hours: 'Total',
+    hoursN: n => `${n} ${n === 1 ? 'session' : 'sessions'}`,
+    gradesStatus: 'Wirtualna Uczelnia isn’t connected yet; the grades below are samples.', avg: 'overall average', pending: 'Pending',
+    fm_exam: 'Exam', fm_midterm: 'Midterm', fm_lab: 'Laboratory', fm_project: 'Project', fm_auditory: 'Exercises',
+    mailStatus: 'Your university Outlook isn’t connected yet; the messages below are samples.', inbox: 'Inbox', openOutlook: 'Open Outlook', yesterday: 'Yesterday',
+    aiPh: 'Ask about your timetable or calendar', ask: 'Ask', stop: 'Stop', thinking: 'Thinking…',
+    aiNote: 'The assistant answers from your real timetable, the academic calendar and your events.', aiOff: 'The assistant isn’t available here.',
+    aiBusy: 'Too many requests right now; try again soon.', aiLimit: 'Usage limit reached.', aiSession: 'Your session expired; sign in again.', aiRefused: 'That couldn’t be answered; ask differently.', aiError: 'The answer was cut off; try again.',
+    sugs: ['When and where is my first class tomorrow?', 'How many days until the exam session?', 'Which classes are on Zoom this week?'],
+    connections: 'Connections',
+    profMeta: ['Student no. 35480', 'Computer Engineering, first cycle, full-time', 'Semester V, winter 2026/2027', 'Application Programming'],
+    steps: [['App, groups, two languages', 'GROUP AI V.pdf', 'Ready', true], ['Real timetable and academic calendar', 'AI V.pdf, uczelnia.akademiata.pl', 'Ready', true], ['Hourly automatic check', 'chmurka.wseiz.pl (no login needed)', 'Next', false], ['Grades', 'wu.akademiata.pl', 'Waiting', false], ['Mail', 'Outlook', 'Waiting', false]]
+  }
+};
+const DAYS = { tr: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+const DAYS_S = { tr: ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
+const MONTHS = { tr: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+const MONTHS_S = { tr: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
+
+let lang = 'tr';
+try { const l = localStorage.getItem('ata-panel-lang'); if (l === 'tr' || l === 'en') lang = l; } catch (e) {}
+const tl = (L, k, ...a) => { const v = I18N[L][k]; return typeof v === 'function' ? v(...a) : (v ?? k); };
+const t = (k, ...a) => tl(lang, k, ...a);
+const Dn = (i, L = lang) => DAYS[L][i];
+const longDate = d => `${Dn(d.getDay())}, ${d.getDate()} ${MONTHS[lang][d.getMonth()]} ${d.getFullYear()}`;
+const dayTitle = d => lang === 'tr' ? `${d.getDate()} ${MONTHS.tr[d.getMonth()]} ${Dn(d.getDay())}` : `${Dn(d.getDay())}, ${d.getDate()} ${MONTHS.en[d.getMonth()]}`;
+const shortDate = s => { const d = parseYmd(s); return `${d.getDate()} ${MONTHS_S[lang][d.getMonth()]}`; };
+const fmtNum = (x, dp) => { const s = x.toFixed(dp); return lang === 'tr' ? s.replace('.', ',') : s; };
+const fmtDur = mins => { mins = Math.max(0, Math.ceil(mins)); return t('fmtDur', Math.floor(mins / 60), mins % 60); };
+const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const validEvent = e => e && typeof e.id === 'string' && typeof e.title === 'string' && typeof e.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && !!KIND_CLS[e.kind];
+
+/* =====================================================================
+   DERS PLANI MANTIĞI
+   ===================================================================== */
+const sched = { version: 1, classes: CLASSES_V1, prev: null };
+let changes = [], changeMap = new Map(), changesUnseen = false;
+const isMine = c => MY_GROUPS.has(c.group);
+const byTime = (a, b) => toMin(a.start) - toMin(b.start) || (isMine(b) - isMine(a));
+function blockOn(ds) { return ACADEMIC.find(a => BLOCKING.has(a.kind) && (a.kind === 'holiday' || a.kind === 'noclass') && a.start <= ds && ds <= a.end) || ACADEMIC.find(a => BLOCKING.has(a.kind) && a.start <= ds && ds <= a.end); }
+function occurs(c, ds) {
+  if (Array.isArray(c.spec)) return c.spec.includes(ds);
+  if (parseYmd(ds).getDay() !== c.day || blockOn(ds)) return false;
+  const h = HALF[c.day];
+  if (c.spec === 'W') return ds >= h[0] && ds <= h[3];
+  if (c.spec === 'F') return ds >= h[0] && ds <= h[1];
+  return ds >= h[2] && ds <= h[3];
+}
+const classesOn = (ds, onlyMine = true, list = sched.classes) => list.filter(c => (!onlyMine || isMine(c)) && occurs(c, ds)).sort(byTime);
+function allDates(c) {
+  if (Array.isArray(c.spec)) return c.spec.slice().sort();
+  const out = []; for (let d = parseYmd(TEACH[0]); ymd(d) <= TEACH[1]; d = addDays(d, 1)) { const s = ymd(d); if (occurs(c, s)) out.push(s); }
+  return out;
+}
+function railFor(ds, onlyMine) {
+  const items = classesOn(ds, onlyMine).map(c => ({ c, cancelled: false }));
+  if (sched.prev) {
+    const key = c => [c.name, c.type, c.group, c.start].join('|');
+    const nowKeys = new Set(items.map(i => key(i.c)));
+    classesOn(ds, onlyMine, sched.prev).forEach(c => { if (!nowKeys.has(key(c))) items.push({ c, cancelled: true }); });
+  }
+  return items.sort((a, b) => byTime(a.c, b.c));
+}
+function diffSchedules(oldList, newList) {
+  const o = oldList.filter(isMine), n = newList.filter(isMine);
+  const ident = c => [c.day, c.start, c.type, c.group, c.name].join('|');
+  const nMap = new Map(n.map(c => [ident(c), c])), seen = new Set(), out = [];
+  for (const c of o) {
+    const m = nMap.get(ident(c));
+    if (!m) { out.push({ kind: 'cancelled', was: c }); continue; }
+    seen.add(m);
+    if (m.room !== c.room) out.push({ kind: 'room', now: m, was: c });
+    if (m.end !== c.end) out.push({ kind: 'time', now: m, was: c });
+    const a = allDates(c), b = allDates(m);
+    const added = b.filter(x => !a.includes(x)), removed = a.filter(x => !b.includes(x));
+    if (added.length || removed.length) out.push({ kind: 'dates', now: m, was: c, added, removed });
+  }
+  n.filter(c => !seen.has(c)).forEach(c => out.push({ kind: 'added', now: c }));
+  return out;
+}
+function applySchedule(next) {
+  const prev = sched.classes, ch = diffSchedules(prev, next);
+  sched.prev = prev; sched.classes = next; sched.version += 1;
+  changes = ch; changeMap = new Map(ch.filter(x => x.now).map(x => [x.now, x])); changesUnseen = ch.length > 0;
+  return ch;
+}
+function runChangeTest() {
+  const next = CLASSES_V1.map(c => {
+    if (c.name === 'Computer Networks II' && c.group === 'AI V A') return { ...c, room: 'R 41' };
+    if (c.name === 'SOFTWARE ENGINEERING' && c.start === '17:10') return { ...c, spec: c.spec.filter(d => d !== '2026-12-14') };
+    return c;
+  }).concat([{ id: 'test1', day: 5, start: '15:20', end: '17:00', group: 'AI V A', name: 'Computer Networks II', type: 'lab', spec: ['2026-12-18'], teacher: FIG, room: 'O 21', zoom: '', exam: false }]);
+  const ch = applySchedule(next);
+  renderAll(); toast(t('updatedToast', ch.length));
+}
+function resetPlan() { sched.classes = CLASSES_V1; sched.prev = null; sched.version = 1; changes = []; changeMap = new Map(); changesUnseen = false; renderAll(); toast(t('resetToast')); }
+function changeDetail(ch, L = lang) {
+  const c = ch.now || ch.was, D = i => Dn(i, L);
+  const sd = s => { const d = parseYmd(s); return `${d.getDate()}.${pad(d.getMonth() + 1)}`; };
+  switch (ch.kind) {
+    case 'room': return `${D(c.day)} ${c.start}: ${ch.now.room} (${tl(L, 'was')} ${ch.was.room})`;
+    case 'time': return `${D(c.day)} ${c.start}–${ch.now.end} (${tl(L, 'was')} ${ch.was.start}–${ch.was.end})`;
+    case 'dates': return [ch.added.length ? `${tl(L, 'datesAdded')}: ${ch.added.map(sd).join(', ')}` : '', ch.removed.length ? `${tl(L, 'datesRemoved')}: ${ch.removed.map(sd).join(', ')}` : ''].filter(Boolean).join('; ');
+    default: return `${D(c.day)} ${c.start}–${c.end}, ${c.room || 'Zoom'}`;
+  }
+}
+const changeRow = ch => { const c = ch.now || ch.was; return el('li', { class: 'ch-' + ch.kind }, el('p', { class: 'ck', text: t('ch_' + ch.kind) }), el('p', { class: 'cn', text: `${c.name} (${t('ty_' + c.type)})` }), el('p', { class: 'cd', text: changeDetail(ch) })); };
+
+const campusOf = room => CAMPUS[(room || '').trim().charAt(0)] ? CAMPUS[room.trim().charAt(0)][lang] : '';
+const placeText = c => c.zoom && !c.room ? t('online') : `${c.room}${campusOf(c.room) ? ', ' + campusOf(c.room) : ''}`;
+const ZOOM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>';
+function zoomBtn(c, small) { const a = el('a', { class: 'btn zoom' + (small ? ' sm' : ''), href: c.zoom, target: '_blank', rel: 'noopener' }); a.innerHTML = ZOOM_SVG; a.append(t('zoomJoin')); return a; }
+
+/* =====================================================================
+   KAYIT (etkinlikler hesapta; yoksa cihazda)
+   ===================================================================== */
+const state = { view: 'bugun', week: null, planDate: null, onlyMine: true, calMonth: null, calSel: ymd(new Date()), calMode: 'month', personal: [] };
+const LS_EVENTS = 'ata-panel-events-v1', LS_DEMO = 'ata-panel-demo2';
+function loadLocal() { try { const a = JSON.parse(localStorage.getItem(LS_EVENTS) || '[]'); return Array.isArray(a) ? a.filter(validEvent) : []; } catch (e) { return []; } }
+function saveLocal() { try { localStorage.setItem(LS_EVENTS, JSON.stringify(state.personal)); } catch (e) {} }
+let ref = null, writeChain = Promise.resolve(), definitive = false, syncState = 'local';
+function setSync(s) { syncState = s; $('#sync').dataset.s = s; $('#syncText').textContent = t('sync_' + s); }
+function pushCloud() {
+  if (!ref) return;
+  const r = ref, body = { events: state.personal.map(e => ({ ...e })) };
+  writeChain = writeChain.then(() => r.set(body)).catch(err => { if (err && err.code === 'invalid_argument') ref = null; setSync('local'); });
+}
+function commit() { saveLocal(); pushCloud(); }
+async function connectCloud() {
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') { setSync('local'); return; }
+  setSync('connecting');
+  let db = null, user = null, uid = null;
+  try { [db, user] = await Promise.all([c.use('db'), c.use('user')]); } catch (e) {}
+  if (db && user) { try { uid = await user.id(); } catch (e) {} }
+  if (!db || !uid) { setSync('local'); return; }
+  try { ref = db.doc('data/users/' + uid + '/calendar'); } catch (e) { ref = null; setSync('local'); return; }
+  const timer = setTimeout(() => { if (!definitive) setSync('slow'); }, 10000);
+  ref.onSnapshot(snap => {
+    if (snap.metadata.hasPendingWrites) return;
+    if (!snap.exists) { if (snap.metadata.fromCache) return; if (!definitive) { definitive = true; clearTimeout(timer); setSync('cloud'); if (state.personal.length) pushCloud(); } return; }
+    const raw = snap.data().events;
+    state.personal = Array.isArray(raw) ? raw.filter(validEvent).map(e => ({ ...e })) : [];
+    saveLocal(); renderAll();
+    if (!snap.metadata.fromCache && !definitive) { definitive = true; clearTimeout(timer); setSync('cloud'); }
+  }, () => { clearTimeout(timer); ref = null; setSync('local'); });
+}
+
+/* =====================================================================
+   BİLEŞENLER
+   ===================================================================== */
+function classRow(c, opts = {}) {
+  const mine = isMine(c), ch = opts.cancelled ? null : changeMap.get(c);
+  const pills = [];
+  if (opts.cancelled) pills.push(el('span', { class: 'pill bad', text: t('cancelledPill') }));
+  if (opts.st === 'now') pills.push(el('span', { class: 'pill', text: t('nowPill') }));
+  if (opts.upNext) pills.push(el('span', { class: 'pill soft', text: t('nextPill') }));
+  if (ch) pills.push(el('span', { class: ch.kind === 'added' ? 'pill new' : 'pill warn', text: t(ch.kind === 'added' ? 'newPill' : 'changedPill') }));
+  if (c.zoom && !c.room) pills.push(el('span', { class: 'pill zoom', text: 'Zoom' }));
+  if (c.exam) pills.push(el('span', { class: 'pill plain', text: t('examPill') }));
+  if (!mine) pills.push(el('span', { class: 'pill plain', text: t('otherPill') }));
+  const wasLine = ch && ch.kind === 'room' ? `${t('was')}: ${ch.was.room}` : ch && ch.kind === 'time' ? `${t('was')}: ${ch.was.start}–${ch.was.end}` : null;
+  const cls = ['stop', 't-' + c.type];
+  if (opts.st) cls.push('is-' + opts.st);
+  if (!mine) cls.push('other');
+  if (opts.cancelled) cls.push('cancelled');
+  if (ch && ch.kind !== 'added') cls.push('changed');
+  return el('li', { class: cls.join(' ') },
+    el('div', { class: 'time' }, el('b', { text: c.start }), el('span', { text: c.end })),
+    el('div', { class: 'node', 'aria-hidden': 'true' }),
+    el('button', { class: 'card', type: 'button', onclick: () => openClass(c) },
+      el('p', { class: 'ctype', text: `${t('ty_' + c.type)}, ${t('grp')} ${c.group}` }),
+      el('h3', { text: c.name }),
+      el('p', { class: 'cmeta', text: placeText(c) }),
+      wasLine ? el('p', { class: 'cwas', text: wasLine }) : null,
+      pills.length ? el('div', { class: 'pills' }, pills) : null));
+}
+const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+function eventRow(it, lead, extra = '') {
+  let kc, label, title, note = '';
+  if (it.personal) { kc = KIND_CLS[it.kind]; label = t('k_' + it.kind); title = it.title; note = [it.time ? t('at', it.time) : '', it.note || ''].filter(Boolean).join('. '); }
+  else { kc = ACAD_CLS[it.kind]; label = t('a_' + it.kind); title = it.title[lang]; if (it.start !== it.end) note = `${shortDate(it.start)} – ${shortDate(it.end)}`; }
+  let side = el('span');
+  if (it.personal) { side = el('button', { class: 'del', type: 'button', 'aria-label': t('del', it.title), onclick: () => removeEvent(it.id) }); side.innerHTML = TRASH; }
+  return el('li', { class: `ev ${kc} ${extra}`.trim() }, lead,
+    el('div', {}, el('p', { class: 'ev-kind', text: label }), el('p', { class: 'ev-title', text: title }), note ? el('p', { class: 'ev-note', text: note }) : null), side);
+}
+const dateLead = ds => { const d = parseYmd(ds); return el('div', { class: 'ev-lead' }, el('b', { text: String(d.getDate()) }), el('span', { text: MONTHS_S[lang][d.getMonth()] })); };
+const timeLead = tm => el('div', { class: 'ev-lead' }, tm ? el('b', { class: 't', text: tm }) : el('span', { text: t('allDay') }));
+
+function openClass(c) {
+  $('#cdType').textContent = t('ty_' + c.type); $('#cdType').className = 'ctype t-' + c.type;
+  $('#cdTitle').textContent = c.name;
+  const dates = allDates(c), td = ymd(new Date());
+  const facts = [[t('f_time2'), `${Dn(c.day)}, ${c.start}–${c.end}`], [t('f_teacher'), c.teacher], [t('f_group'), c.group], [t('f_hours'), t('hoursN', dates.length)]];
+  if (c.exam) facts.push([t('f_type'), t('examPill')]);
+  $('#cdFacts').replaceChildren(...facts.flatMap(([a, b]) => [el('dt', { text: a }), el('dd', { text: b })]));
+  const pl = $('#cdPlace'); pl.replaceChildren();
+  if (c.zoom && !c.room) pl.append(zoomBtn(c));
+  else pl.append(el('div', { class: 'place-room' }, el('b', { text: c.room }), el('span', { text: campusOf(c.room) })));
+  const nextD = dates.find(d => d >= td);
+  $('#cdDates').replaceChildren(...dates.map(d => el('li', { class: d < td ? 'past' : d === nextD ? 'next' : '', text: shortDate(d) })));
+  openDlg($('#classDlg'));
+}
+
+/* =====================================================================
+   BUGÜN: geri sayım
+   ===================================================================== */
+function nextClassDay(from) {
+  for (let i = 1; i <= 120; i++) { const d = addDays(from, i), l = classesOn(ymd(d)); if (l.length) return { d, first: l[0] }; }
+  return null;
+}
+function renderNow() {
+  const now = new Date(), ds = ymd(now), nm = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+  const list = classesOn(ds), box = $('#nowCard');
+  box.replaceChildren();
+  const cur = list.find(c => nm >= toMin(c.start) && nm < toMin(c.end));
+  const nxt = list.find(c => toMin(c.start) > nm);
+  const place = c => c.zoom && !c.room ? zoomBtn(c) : el('div', { class: 'place-room' }, el('b', { text: c.room }), el('span', { text: campusOf(c.room) }));
+  if (cur || nxt) {
+    const c = cur || nxt;
+    box.style.setProperty('--tc', `var(--c-${({ L: 'lec', a: 'aud', lab: 'lab', p: 'prj' })[c.type]})`);
+    const prevEnd = list.filter(x => toMin(x.end) <= nm).map(x => toMin(x.end));
+    const state_ = cur ? t('st_now') : (prevEnd.length ? t('st_break') + ', ' + t('st_next').toLocaleLowerCase(lang) : t('st_next'));
+    box.append(
+      el('p', { class: 'now-state', text: state_ }),
+      el('div', { class: 'now-big' }, el('b', { text: fmtDur(cur ? toMin(c.end) - nm : toMin(c.start) - nm) }), el('span', { text: cur ? t('endsIn') : t('startsIn') })),
+      el('h3', { text: c.name }),
+      el('p', { class: 'meta', text: `${t('ty_' + c.type)}, ${c.start}–${c.end}, ${c.teacher}` }));
+    if (cur) { const p = (nm - toMin(c.start)) / (toMin(c.end) - toMin(c.start)); box.append(el('div', { class: 'bar' }, el('i', { style: `width:${Math.round(p * 100)}%` }))); }
+    box.append(el('div', { class: 'place' }, place(c)));
+    const after = list.find(x => toMin(x.start) >= toMin(c.end) && x !== c);
+    if (cur && after) box.append(el('p', { class: 'now-next', text: t('nextAfter', after.name, after.start, after.zoom && !after.room ? 'Zoom' : after.room) }));
+  } else {
+    box.style.removeProperty('--tc');
+    const blk = blockOn(ds), nd = nextClassDay(now);
+    const msg = list.length ? t('st_done') : blk ? t('noClassBecause', blk.title[lang]) : (ds < TEACH[0] || ds > TEACH[1]) ? t('outsideTerm') : t('st_free');
+    box.append(el('p', { class: 'now-state', text: msg }));
+    if (nd) {
+      const c = nd.first, start = new Date(nd.d.getFullYear(), nd.d.getMonth(), nd.d.getDate(), ...c.start.split(':').map(Number));
+      const mins = (start - now) / 60000;
+      box.append(
+        el('div', { class: 'now-big' }, el('b', { text: mins < 24 * 60 ? fmtDur(mins) : t('fmtDays', daysBetween(now, nd.d)) }), el('span', { text: t('startsIn') })),
+        el('h3', { text: c.name }),
+        el('p', { class: 'meta', text: `${t('st_nextDay')}: ${dayTitle(nd.d)}, ${c.start}` }),
+        el('div', { class: 'place' }, place(c)));
+    }
+  }
+}
+function renderToday() {
+  renderNow();
+  const now = new Date(), ds = ymd(now), nm = now.getHours() * 60 + now.getMinutes();
+  const items = railFor(ds, true), active = items.filter(i => !i.cancelled).map(i => i.c);
+  const cur = active.find(c => nm >= toMin(c.start) && nm < toMin(c.end)), nxt = active.find(c => toMin(c.start) > nm);
+  $('#todayRail').replaceChildren(...items.map(i => i.cancelled ? classRow(i.c, { cancelled: true }) : classRow(i.c, { st: nm >= toMin(i.c.end) ? 'past' : nm >= toMin(i.c.start) ? 'now' : 'next', upNext: !cur && i.c === nxt })));
+  $('#todayRail').hidden = !items.length;
+  $('#todayEmpty').hidden = !!items.length; $('#todayEmpty').textContent = t('noClassesDay');
+  const box = $('#changeAlert'); box.hidden = !(changesUnseen && changes.length);
+  if (!box.hidden) { $('#changeSub').textContent = t('changesSub', changes.length); $('#changeListToday').replaceChildren(...changes.map(changeRow)); }
+  renderUpcoming(); renderTerm();
+}
+function renderUpcoming() {
+  const td = ymd(new Date());
+  const items = [
+    ...state.personal.filter(e => e.date >= td).map(e => ({ ...e, personal: true, key: e.date + (e.time || '99:99') })),
+    ...ACADEMIC.filter(a => a.end >= td).map(a => { const d = a.start >= td ? a.start : td; return { ...a, date: d, key: d + '00:00' }; })
+  ].sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0).slice(0, 5);
+  $('#upcoming').replaceChildren(...(items.length ? items.map(it => eventRow(it, dateLead(it.date))) : [el('li', { class: 'empty', text: t('emptyUpcoming') })]));
+}
+function teachingWeeks() {
+  const out = [];
+  for (let m = parseYmd(TEACH[0]); ymd(m) <= TEACH[1]; m = addDays(m, 7)) { let any = false; for (let i = 0; i < 5; i++) if (!blockOn(ymd(addDays(m, i)))) any = true; if (any) out.push(ymd(m)); }
+  return out;
+}
+function mondayOf(d) { return addDays(d, -((d.getDay() + 6) % 7)); }
+function renderTerm() {
+  const box = $('#termCard'), now = new Date(), ds = ymd(now);
+  box.replaceChildren();
+  if (ds >= TEACH[0] && ds <= TEACH[1]) {
+    const weeks = teachingWeeks(), mon = ymd(mondayOf(now)), w = weeks.filter(x => x <= mon).length;
+    const half = ds <= HALF[5][1] ? t('half1') : ds >= HALF[4][2] ? t('half2') : '';
+    box.append(el('div', { class: 'term-top' }, el('b', { text: t('weekOf', Math.max(1, w), weeks.length) }), el('span', { class: 'small', text: half })),
+      el('div', { class: 'tbar' }, el('i', { style: `width:${Math.round(Math.max(1, w) / weeks.length * 100)}%` })));
+  }
+  const cur = ACADEMIC.find(a => ['exam', 'resit', 'break'].includes(a.kind) && a.start <= ds && ds <= a.end);
+  if (cur) box.append(el('p', { class: 'term-now', text: t('nowRange', cur.title[lang], shortDate(cur.end)) }));
+  const next = ACADEMIC.filter(a => ['classesEnd', 'exam', 'resit', 'break', 'term'].includes(a.kind) && a.start > ds).sort((a, b) => a.start < b.start ? -1 : 1).slice(0, 4);
+  box.append(el('ul', { class: 'miles' }, next.map(a => el('li', {}, el('span', { text: `${a.title[lang]}, ${shortDate(a.start)}` }), el('b', { text: t('inDays', daysBetween(now, parseYmd(a.start))) })))));
+  const ex = [...new Set(sched.classes.filter(c => isMine(c) && c.exam).map(c => c.name))];
+  box.append(el('p', { class: 'small', style: 'margin:12px 0 0', text: `${t('examCourses')}: ${ex.join(', ')}` }));
+}
+
+/* =====================================================================
+   PLAN: hafta hafta
+   ===================================================================== */
+function initWeek() {
+  const now = new Date(); let mon = mondayOf(now);
+  if (now.getDay() === 6 || now.getDay() === 0) mon = addDays(mon, 7);
+  state.week = ymd(mon);
+  const dow = now.getDay();
+  state.planDate = ymd(dow >= 1 && dow <= 5 ? now : mon);
+}
+function renderPlan() {
+  const mon = parseYmd(state.week), fri = addDays(mon, 4), td = ymd(new Date());
+  const cw = ymd(mondayOf(new Date()));
+  $('#weekTitle').textContent = (state.week === cw ? t('thisWeek') + ', ' : '') + `${shortDate(state.week)} – ${shortDate(ymd(fri))}`;
+  $('#dayChips').setAttribute('aria-label', t('view_plan'));
+  $('#dayChips').replaceChildren(...[0, 1, 2, 3, 4].map(i => {
+    const d = addDays(mon, i), ds = ymd(d), n = classesOn(ds).length;
+    return el('button', { class: 'chip' + (ds === td ? ' today' : ''), type: 'button', 'aria-pressed': String(state.planDate === ds), onclick: () => { state.planDate = ds; renderPlan(); } },
+      el('b', { text: DAYS_S[lang][d.getDay()] }), el('i', { text: String(d.getDate()) }), el('span', { text: blockOn(ds) ? '—' : t('nClasses', n) }));
+  }));
+  const d = parseYmd(state.planDate), blk = blockOn(state.planDate), list = railFor(state.planDate, state.onlyMine);
+  $('#planDayTitle').textContent = dayTitle(d);
+  $('#planDayNote').hidden = !blk; if (blk) $('#planDayNote').textContent = blk.title[lang];
+  $('#planRail').replaceChildren(...list.map(i => classRow(i.c, { cancelled: i.cancelled })));
+  $('#planEmpty').hidden = !!list.length; $('#planEmpty').textContent = t('noClassesDay');
+  renderPlanStatus();
+}
+function renderPlanStatus() {
+  const fmt = d => `${d.getDate()} ${MONTHS_S[lang][d.getMonth()]} ${d.getFullYear()}, ${hhmm(d)}`;
+  const box = $('#planStatus');
+  box.replaceChildren(
+    el('p', { class: 'row' }, el('span', { class: 'muted', text: t('srcFile') + ':' }), `${SOURCE.folder} / ${SOURCE.file}`),
+    el('p', { class: 'row' }, el('span', { class: 'muted', text: t('srcModified') + ':' }), fmt(new Date(SRC.modified))),
+    el('p', { class: 'row' }, el('span', { class: 'muted', text: t('lastChecked') + ':' }), SRC.checkedAt ? fmt(new Date(SRC.checkedAt)) : '—'),
+    SRC.status === 'error' ? el('p', { class: 'small', style: 'margin-top:6px;color:var(--k-exam)', text: t('statusError') }) : null,
+    el('p', { class: 'small', style: 'margin-top:8px', text: t(IS_NATIVE ? 'autoNoteNative' : 'autoNote') }),
+    el('p', { class: 'small', style: 'margin-top:4px', text: t('langNote') }));
+  if (changes.length) box.append(el('ul', { class: 'chs' }, changes.map(changeRow)));
+  let btn;
+  if (IS_NATIVE) btn = el('button', { class: 'btn sm', type: 'button', disabled: checking, onclick: () => checkSchedule(true) }, t(checking ? 'checking' : 'checkNow'));
+  else btn = sched.version > 1 ? el('button', { class: 'btn sm ghost', type: 'button', onclick: resetPlan }, t('resetPlan')) : el('button', { class: 'btn sm ghost', type: 'button', onclick: runChangeTest }, t('runTest'));
+  box.append(el('div', { style: 'margin-top:12px' }, btn));
+}
+function renderGroups(target) {
+  $(target).replaceChildren(...GROUPS.flatMap(g => [el('dt', { text: t('g_' + g.key) }), el('dd', { text: g.value })]));
+}
+
+/* =====================================================================
+   TAKVİM
+   ===================================================================== */
+function eventsOn(ds) {
+  return { acad: ACADEMIC.filter(a => a.start <= ds && ds <= a.end), mine: state.personal.filter(e => e.date === ds).map(e => ({ ...e, personal: true })).sort((a, b) => (a.time || '99') < (b.time || '99') ? -1 : 1) };
+}
+function renderCalendar() {
+  $$('#calSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.calMode)));
+  $('#calMonthView').hidden = state.calMode !== 'month'; $('#calListView').hidden = state.calMode !== 'list';
+  if (state.calMode === 'list') { renderCalList(); return; }
+  const m = state.calMonth, y = m.getFullYear(), mo = m.getMonth();
+  $('#calTitle').textContent = `${MONTHS[lang][mo]} ${y}`;
+  const grid = $('#calGrid'); grid.setAttribute('aria-label', `${MONTHS[lang][mo]} ${y}`); grid.replaceChildren();
+  [1, 2, 3, 4, 5, 6, 0].forEach(i => grid.append(el('div', { class: 'cal-wd', role: 'columnheader', text: DAYS_S[lang][i] })));
+  const off = (new Date(y, mo, 1).getDay() + 6) % 7, td = ymd(new Date());
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(y, mo, 1 - off + i), ds = ymd(d), { acad, mine } = eventsOn(ds), kinds = new Set(acad.map(a => a.kind));
+    const cls = ['day'];
+    if (d.getMonth() !== mo) cls.push('out');
+    if (kinds.has('exam')) cls.push('ta-exam'); else if (kinds.has('resit')) cls.push('ta-resit'); else if (kinds.has('break')) cls.push('ta-break');
+    if (kinds.has('holiday') || kinds.has('noclass')) cls.push('holiday');
+    if (['term', 'classesEnd', 'deadline'].some(k => kinds.has(k))) cls.push('mark');
+    if (ds === td) cls.push('today');
+    if (ds === state.calSel) cls.push('sel');
+    const nCls = classesOn(ds).length;
+    grid.append(el('button', { class: cls.join(' '), type: 'button', role: 'gridcell', 'aria-label': longDate(d) + (acad.length + mine.length ? ', ' + t('records', acad.length + mine.length) : '') + (nCls ? ', ' + t('nClasses', nCls) : ''), 'aria-selected': String(ds === state.calSel),
+      onclick: () => { state.calSel = ds; if (d.getMonth() !== mo) state.calMonth = new Date(d.getFullYear(), d.getMonth(), 1); renderCalendar(); } },
+      el('span', { class: 'num', text: String(d.getDate()) }),
+      el('span', { class: 'dots', 'aria-hidden': 'true' }, mine.slice(0, 3).map(e => el('span', { class: 'dot ' + KIND_CLS[e.kind] })), nCls && !mine.length ? el('span', { class: 'dot cls' }) : null)));
+  }
+  renderDayPanel();
+}
+function renderDayPanel() {
+  const ds = state.calSel, { acad, mine } = eventsOn(ds), box = $('#dayList');
+  $('#dayTitle').textContent = dayTitle(parseYmd(ds));
+  box.replaceChildren();
+  classesOn(ds).forEach(c => {
+    const li = el('li', { class: 'ev t-' + c.type, style: '--kc:var(--tc)' }, timeLead(c.start),
+      el('div', {}, el('p', { class: 'ev-kind', text: `${t('ty_' + c.type)}, ${c.start}–${c.end}` }), el('p', { class: 'ev-title', text: c.name }), el('p', { class: 'ev-note', text: placeText(c) })),
+      el('button', { class: 'linkbtn', type: 'button', onclick: () => openClass(c) }, '›'));
+    box.append(li);
+  });
+  acad.forEach(a => box.append(eventRow(a, timeLead(''))));
+  mine.forEach(e => box.append(eventRow(e, timeLead(e.time))));
+  if (!box.children.length) box.append(el('li', { class: 'empty', text: t('emptyDay') }));
+}
+function renderCalList() {
+  const host = $('#calList'), td = ymd(new Date());
+  const items = [...ACADEMIC.map(a => ({ ...a, date: a.start, key: a.start + '00' })), ...state.personal.map(e => ({ ...e, personal: true, key: e.date + (e.time || '99') }))].sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+  host.replaceChildren();
+  let cm = '', ul = null, mk = false;
+  for (const it of items) {
+    if (it.date.slice(0, 7) !== cm) { cm = it.date.slice(0, 7); const d = parseYmd(it.date); ul = el('ul', { class: 'evs' }); host.append(el('h3', { text: `${MONTHS[lang][d.getMonth()]} ${d.getFullYear()}` }), ul); }
+    if (!mk && it.date >= td) { ul.append(el('li', { class: 'today-line', text: t('todayMarker') })); mk = true; }
+    ul.append(eventRow(it, dateLead(it.date), (it.personal ? it.date : it.end) < td ? 'past' : ''));
+  }
+}
+
+/* ---------- Notlar, posta (örnek) ---------- */
+function renderGrades() {
+  const all = GRADES.flatMap(s => s.items).filter(i => i[2] != null);
+  $('#avgVal').textContent = all.length ? fmtNum(all.reduce((s, i) => s + i[2], 0) / all.length, 2) : '—';
+  const color = g => g >= 4.5 ? 'var(--g-top)' : g >= 3.5 ? 'var(--g-mid)' : g >= 3 ? 'var(--g-low)' : 'var(--g-fail)';
+  $('#gradeGroups').replaceChildren(...GRADES.map(s => el('div', { class: 'sec' }, el('div', { class: 'sec-head' }, el('h2', { text: s.sem[lang] })),
+    el('ul', { class: 'grades' }, s.items.map(([course, form, g]) => { const b = el('span', { class: 'g' + (g == null ? ' none' : ''), text: g == null ? t('pending') : fmtNum(g, 1) }); if (g != null) b.style.setProperty('--gc', color(g)); return el('li', {}, el('div', { class: 'gl' }, el('p', { text: course }), el('p', { class: 'small', text: t('fm_' + form) })), b); })))));
+}
+function renderMail() {
+  const now = new Date();
+  $('#mailList').replaceChildren(...MAILS.map(([from, subj, ago, time, unread]) => { const d = addDays(now, -ago); return el('li', {}, el('span', { class: 'ud' + (unread ? '' : ' rd') }), el('div', {}, el('p', { class: 'from', text: from }), el('p', { class: 'subj', text: subj })), el('time', { text: ago === 0 ? time : ago === 1 ? t('yesterday') : `${d.getDate()} ${MONTHS_S[lang][d.getMonth()]}` })); }));
+}
+function renderProfile() {
+  const meta = $('#profMeta'); meta.replaceChildren();
+  t('profMeta').forEach((line, i) => { if (i) meta.append(el('br')); meta.append(line); });
+  renderGroups('#groupList2');
+  $('#steps').replaceChildren(...t('steps').map(([a, b, c, done]) => el('li', { class: done ? 'done' : '' }, el('div', {}, el('p', { text: a }), el('p', { class: 's2', text: b })), el('em', { text: c }))));
+}
+function renderAll() { renderToday(); renderPlan(); renderCalendar(); $('#planBadge').hidden = !changesUnseen; }
+
+/* ---------- Hava durumu (Varşova) ---------- */
+const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=52.2297&longitude=21.0122&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FWarsaw&forecast_days=1';
+let wx = null, wxState = 'loading';
+const WX_GROUPS = [[[0], 'clear'], [[1, 2], 'partly'], [[3], 'cloudy'], [[45, 48], 'fog'], [[51, 53, 55, 56, 57], 'drizzle'], [[61, 63, 65, 66, 67], 'rain'], [[71, 73, 75, 77, 85, 86], 'snow'], [[80, 81, 82], 'showers'], [[95, 96, 99], 'storm']];
+const wxKind = code => { for (const [c, k] of WX_GROUPS) if (c.includes(code)) return k; return 'cloudy'; };
+const CLOUD = 'M14 33a7 7 0 0 1 0-14a10 10 0 0 1 19-3a8 8 0 0 1 1 17z';
+const WX_ICON = { clear: '<circle cx="24" cy="24" r="8"/><path d="M24 7v4M24 37v4M7 24h4M37 24h4M12 12l3 3M33 33l3 3M12 36l3-3M33 15l3-3"/>', partly: '<circle cx="17" cy="16" r="6"/><path d="' + CLOUD + '" transform="translate(2 4)"/>', cloudy: '<path d="' + CLOUD + '" transform="translate(0 2)"/>', fog: '<path d="M9 18h30M7 25h34M11 32h26"/>', drizzle: '<path d="' + CLOUD + '" transform="translate(0 -4)"/><path d="M19 35v3M27 35v3"/>', rain: '<path d="' + CLOUD + '" transform="translate(0 -4)"/><path d="M18 35l-2 5M25 35l-2 5M32 35l-2 5"/>', showers: '<path d="' + CLOUD + '" transform="translate(0 -4)"/><path d="M17 34l-2 6M24 34l-2 6M31 34l-2 6"/>', snow: '<path d="' + CLOUD + '" transform="translate(0 -4)"/><path d="M17 37h.01M24 40h.01M31 37h.01" stroke-width="4"/>', storm: '<path d="' + CLOUD + '" transform="translate(0 -4)"/><path d="M25 32l-4 6h5l-3 6"/>' };
+async function loadWeather() {
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(WEATHER_URL, { signal: ctl.signal }); clearTimeout(tm);
+    if (!r.ok) throw 0;
+    const j = await r.json(), c = j.current, d = j.daily;
+    const v = { temp: Number(c.temperature_2m), code: Number(c.weather_code), max: Number(d.temperature_2m_max[0]), min: Number(d.temperature_2m_min[0]), pop: Number(d.precipitation_probability_max[0]) };
+    if (!Number.isFinite(v.temp)) throw 0;
+    wx = v; wxState = 'ok';
+  } catch (e) { if (!wx) wxState = 'off'; }
+  renderWeather();
+}
+function renderWeather() {
+  const box = $('#weather'); box.replaceChildren(); box.classList.toggle('off', wxState !== 'ok');
+  const k = wxState === 'ok' ? wxKind(wx.code) : 'cloudy'; box.dataset.k = k;
+  const ic = el('span', { class: 'wx-ic', 'aria-hidden': 'true' }); ic.innerHTML = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${WX_ICON[k]}</svg>`;
+  if (wxState === 'ok') {
+    const tips = []; if (wx.pop >= 50 || ['rain', 'showers', 'drizzle', 'storm'].includes(k)) tips.push(t('umbrella')); if (wx.temp <= 2) tips.push(t('warm'));
+    box.append(ic, el('div', { class: 'wx-temp', text: `${Math.round(wx.temp)}°` }), el('div', { class: 'wx-body' }, el('p', { class: 'wx-cond', text: `${t('wx_' + k)}, ${t('warsaw')}` }), el('p', { class: 'wx-sub', text: `${t('hiLo', Math.round(wx.max), Math.round(wx.min))}, ${t('rainChance', Math.round(wx.pop))}` }), tips.length ? el('p', { class: 'wx-sub', text: tips.join(' ') }) : null));
+  } else box.append(ic, el('div', { class: 'wx-body' }, el('p', { class: 'wx-cond', text: t('warsaw') }), el('p', { class: 'wx-sub', text: t(wxState === 'loading' ? 'weatherLoading' : 'weatherOff') })));
+}
+
+/* ---------- Asistan ---------- */
+let sampleFn = null, aiState = 'loading', aiCtl = null, aiTurns = [], aiBusy = false;
+async function initAi() {
+  const c = window.claude;
+  if (c && typeof c.use === 'function') { try { sampleFn = await c.use('sample'); } catch (e) { sampleFn = null; } }
+  aiState = sampleFn ? 'ready' : 'off'; renderAiState();
+}
+function renderAiState() {
+  const off = aiState === 'off';
+  $('#aiInput').disabled = off; $('#aiSend').disabled = off || aiBusy;
+  $$('#aiSugs .sug').forEach(b => { b.disabled = off || aiBusy; });
+  $('#aiNote').textContent = off ? t('aiOff') : t('aiNote');
+}
+function renderSugs() { $('#aiSugs').replaceChildren(...t('sugs').map(s => el('button', { class: 'sug', type: 'button', onclick: () => ask(s) }, s))); renderAiState(); }
+function buildContext() {
+  const now = new Date();
+  const lines = [
+    'You are the assistant in the student app of Adil Efe Begen (student no. 35480), Computer Engineering, full-time first cycle, semester V (winter 2026/2027), major Application Programming, ATA in Warsaw.',
+    `Reply in ${lang === 'tr' ? 'Turkish' : 'English'}. Short and plain, no Markdown. Write course names exactly as in the data; never translate them.`,
+    'Use only the data below. Places: rooms starting with R are at Rejtana 16, rooms starting with O at Olszewska 12; classes without a room are online on Zoom.',
+    `Now: ${DAYS.en[now.getDay()]} ${ymd(now)} ${hhmm(now)} (Warsaw).`, '', 'Classes for the next 21 days (his groups only):'
+  ];
+  for (let i = 0; i < 21; i++) {
+    const d = addDays(now, i), ds = ymd(d), blk = blockOn(ds), l = classesOn(ds);
+    lines.push(`${ds} ${DAYS.en[d.getDay()]}: ` + (l.length ? l.map(c => `${c.start}-${c.end} ${c.name} (${I18N.en['ty_' + c.type]}, ${c.room || 'Zoom'}, ${c.teacher}${c.exam ? ', exam course' : ''})`).join('; ') : blk ? `no classes (${blk.title.en})` : 'no classes'));
+  }
+  lines.push('', 'Academic calendar 2026/2027:');
+  ACADEMIC.forEach(a => lines.push(`${a.start}${a.end !== a.start ? ' to ' + a.end : ''}: ${a.title.en}`));
+  lines.push('', 'Personal events:');
+  if (state.personal.length) state.personal.forEach(e => lines.push(`${e.date}${e.time ? ' ' + e.time : ''}: ${e.title} [${I18N.en['k_' + e.kind]}]${e.note ? '. ' + e.note : ''}`)); else lines.push('none');
+  if (changes.length) { lines.push('', 'Timetable changes found:'); changes.forEach(ch => lines.push(`${I18N.en['ch_' + ch.kind]}: ${(ch.now || ch.was).name}, ${changeDetail(ch, 'en')}`)); }
+  return lines.join('\n');
+}
+async function ask(q) {
+  q = (q || '').trim();
+  if (!q || aiBusy || aiState !== 'ready') return;
+  $('#aiInput').value = ''; aiBusy = true; renderAiState();
+  aiCtl = new AbortController();
+  const a = $('#aiA'); $('#aiOut').hidden = false; $('#aiQ').textContent = q; a.textContent = t('thinking'); $('#aiStop').hidden = false;
+  aiTurns.push({ role: 'user', content: q });
+  try {
+    const res = await sampleFn([{ role: 'user', content: buildContext() }, ...aiTurns], { signal: aiCtl.signal, cache: false, modelTier: 'quick', onText: ({ text }) => { a.textContent = text; } });
+    a.textContent = res.text; aiTurns.push({ role: 'assistant', content: res.text }); if (aiTurns.length > 6) aiTurns = aiTurns.slice(-6);
+  } catch (e) {
+    aiTurns.pop();
+    const code = e && e.code;
+    if (code === 'cancelled') a.textContent = (e && e.text) || '';
+    else if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(code)) { aiState = 'off'; a.textContent = t('aiOff'); }
+    else if (code === 'rate_limited') a.textContent = t(e.reason === 'usage_limit' ? 'aiLimit' : 'aiBusy');
+    else if (code === 'session_expired') a.textContent = t('aiSession');
+    else if (code === 'refused') a.textContent = t('aiRefused');
+    else a.textContent = ((e && e.text) ? e.text + '\n\n' : '') + t('aiError');
+  } finally { aiBusy = false; aiCtl = null; $('#aiStop').hidden = true; renderAiState(); }
+}
+$('#aiForm').addEventListener('submit', e => { e.preventDefault(); ask($('#aiInput').value); });
+$('#aiStop').addEventListener('click', () => { if (aiCtl) aiCtl.abort(); });
+
+/* ---------- Etkinlikler, diyaloglar ---------- */
+let toastTimer = null;
+function toast(text, actLabel, act) {
+  const box = $('#toast'), b = $('#toastAct');
+  $('#toastText').textContent = text;
+  if (actLabel) { b.textContent = actLabel; b.hidden = false; b.onclick = () => { act(); box.hidden = true; }; } else { b.hidden = true; b.onclick = null; }
+  box.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { box.hidden = true; }, 4500);
+}
+function removeEvent(id) {
+  const ev = state.personal.find(e => e.id === id); if (!ev) return;
+  state.personal = state.personal.filter(e => e.id !== id); commit(); renderAll();
+  toast(t('deletedToast'), t('undo'), () => { state.personal.push(ev); commit(); renderAll(); });
+}
+const openDlg = d => { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); };
+const closeDlg = d => { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); };
+function openAdd(ds) { $('#evForm').reset(); $('#evErr').hidden = true; $('#evDate').value = ds || ymd(new Date()); openDlg($('#eventDlg')); setTimeout(() => $('#evTitle').focus(), 40); }
+$('#evForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const title = $('#evTitle').value.trim(), date = $('#evDate').value, err = $('#evErr');
+  if (!title) { err.textContent = t('errTitle'); err.hidden = false; return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { err.textContent = t('errDate'); err.hidden = false; return; }
+  const kind = KIND_CLS[$('#evKind').value] ? $('#evKind').value : 'diger', time = /^\d{2}:\d{2}$/.test($('#evTime').value) ? $('#evTime').value : '';
+  state.personal.push({ id: newId(), title: title.slice(0, 120), date, time, kind, note: $('#evNote').value.trim().slice(0, 500) });
+  commit(); state.calSel = date; const d = parseYmd(date); state.calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+  closeDlg($('#eventDlg')); renderAll(); toast(t('savedToast'));
+});
+$$('[data-add]').forEach(b => b.addEventListener('click', () => openAdd()));
+$('#addForDay').addEventListener('click', () => openAdd(state.calSel));
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) closeDlg(d); }));
+$('#profileBtn').addEventListener('click', () => { renderProfile(); openDlg($('#profileDlg')); });
+$('#calPrev').addEventListener('click', () => { const m = state.calMonth; state.calMonth = new Date(m.getFullYear(), m.getMonth() - 1, 1); renderCalendar(); });
+$('#calNext').addEventListener('click', () => { const m = state.calMonth; state.calMonth = new Date(m.getFullYear(), m.getMonth() + 1, 1); renderCalendar(); });
+$('#wkPrev').addEventListener('click', () => { state.week = ymd(addDays(parseYmd(state.week), -7)); state.planDate = state.week; renderPlan(); });
+$('#wkNext').addEventListener('click', () => { state.week = ymd(addDays(parseYmd(state.week), 7)); state.planDate = state.week; renderPlan(); });
+$$('#calSeg button').forEach(b => b.addEventListener('click', () => { state.calMode = b.dataset.mode; renderCalendar(); }));
+$('#onlyMine').addEventListener('change', e => { state.onlyMine = e.target.checked; renderPlan(); });
+$('#changeSeen').addEventListener('click', () => { changesUnseen = false; renderAll(); });
+let demoDismissed = false; try { demoDismissed = localStorage.getItem(LS_DEMO) === '1'; } catch (e) {}
+$('#demoNote').hidden = demoDismissed;
+$('#demoClose').addEventListener('click', () => { $('#demoNote').hidden = true; try { localStorage.setItem(LS_DEMO, '1'); } catch (e) {} });
+
+/* ---------- Dil, sekmeler ---------- */
+function applyStatic() {
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(n => n.setAttribute('placeholder', t(n.dataset.i18nPh)));
+  $$('[data-i18n-aria]').forEach(n => n.setAttribute('aria-label', t(n.dataset.i18nAria)));
+  $$('#langSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('#tabbar').setAttribute('aria-label', lang === 'tr' ? 'Bölümler' : 'Sections');
+  $('#topDate').textContent = longDate(new Date());
+  $('#viewTitle').textContent = t('view_' + state.view);
+}
+function setLang(l) {
+  if (l === lang) return; lang = l;
+  try { localStorage.setItem('ata-panel-lang', l); } catch (e) {}
+  applyStatic(); renderGroups('#groupList'); renderAll(); renderGrades(); renderMail(); renderWeather(); renderSugs(); setSync(syncState);
+  if ($('#profileDlg').open) renderProfile();
+}
+$$('#langSeg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+const VIEWS = ['bugun', 'plan', 'takvim', 'notlar', 'posta'];
+function show(v) {
+  if (!VIEWS.includes(v)) v = 'bugun';
+  state.view = v;
+  VIEWS.forEach(k => { $('#v-' + k).hidden = k !== v; });
+  $$('.tab').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#viewTitle').textContent = t('view_' + v);
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+/* =====================================================================
+   ANDROID: saatlik kontrol, PDF okuma, ders hatırlatmaları
+   ===================================================================== */
+const CAP = window.Capacitor;
+const IS_NATIVE = !!(CAP && typeof CAP.isNativePlatform === 'function' && CAP.isNativePlatform());
+const plug = name => (IS_NATIVE && CAP.Plugins) ? CAP.Plugins[name] || null : null;
+const SHARE_DAV = 'https://chmurka.wseiz.pl/public.php/dav/files/DSkTIyJODIu7OJi/';
+const PDF_PATH = ['Schedules of classes_winter semester 2026_2027', 'Computer Engineering', 'AI V.pdf'];
+const PDF_URLS = [
+  SHARE_DAV + PDF_PATH.map(encodeURIComponent).join('/'),
+  'https://chmurka.wseiz.pl/index.php/s/DSkTIyJODIu7OJi/download?path=' + encodeURIComponent('/' + PDF_PATH.slice(0, 2).join('/')) + '&files=' + encodeURIComponent(PDF_PATH[2])
+];
+const RUNNER_LABEL = 'com.efeadil.ataplan.check';
+let checking = false;
+const hdr = (h, k) => { if (!h) return ''; for (const key of Object.keys(h)) if (key.toLowerCase() === k) return String(h[key]); return ''; };
+function toBytes(data) {
+  if (data instanceof ArrayBuffer) return new Uint8Array(data);
+  if (typeof data === 'string') { const bin = atob(data.replace(/^data:[^,]*,/, '')); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  throw new Error('data');
+}
+async function httpReq(method, responseType) {
+  const Http = plug('CapacitorHttp');
+  let last = null;
+  for (const url of PDF_URLS) {
+    try {
+      const res = await Http.request({ method, url, responseType, headers: { 'Cache-Control': 'no-cache' }, connectTimeout: 15000, readTimeout: 30000 });
+      if (res.status >= 200 && res.status < 300) return res;
+      last = new Error('http ' + res.status);
+    } catch (e) { last = e; }
+  }
+  throw last || new Error('http');
+}
+async function checkSchedule(manual) {
+  if (!plug('CapacitorHttp') || checking) return;
+  checking = true; renderPlanStatus();
+  try {
+    let etag = '';
+    try { const h = await httpReq('HEAD', 'text'); etag = (hdr(h.headers, 'etag') || hdr(h.headers, 'last-modified')).replace(/"/g, ''); } catch (e) { etag = ''; }
+    SRC.checkedAt = new Date().toISOString();
+    if (etag && etag === SRC.etag) { SRC.status = 'ok'; saveMeta(); if (manual) toast(t('noChange')); return; }
+    const res = await httpReq('GET', 'arraybuffer');
+    const tag2 = (hdr(res.headers, 'etag') || hdr(res.headers, 'last-modified')).replace(/"/g, '') || etag;
+    if (tag2 && tag2 === SRC.etag) { SRC.status = 'ok'; saveMeta(); if (manual) toast(t('noChange')); return; }
+    const pdfjs = await import('./vendor/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
+    const parser = await import('./parser.js');
+    const rows = parser.parsePages(await parser.extractPages(pdfjs, toBytes(res.data)));
+    if (rows.length < 10 || !rows.some(r => MY_GROUPS.has(r[3]))) throw new Error('parse');
+    const ch = applySchedule(rows.map(mkClass));
+    const lm = hdr(res.headers, 'last-modified');
+    SRC.etag = tag2; SRC.modified = lm && !isNaN(new Date(lm)) ? new Date(lm).toISOString() : SRC.modified; SRC.status = 'ok';
+    try { localStorage.setItem(LS_SCHED, JSON.stringify({ rows })); } catch (e) {}
+    saveMeta();
+    try { const BR = plug('BackgroundRunner'); if (BR && SRC.etag) await BR.dispatchEvent({ label: RUNNER_LABEL, event: 'setEtag', details: { etag: SRC.etag } }); } catch (e) {}
+    renderAll(); scheduleReminders();
+    if (ch.length) {
+      toast(t('updatedToast', ch.length));
+      notifyNow(t('changesTitle'), ch.slice(0, 4).map(c => `${(c.now || c.was).name}: ${t('ch_' + c.kind)}`).join('\n'));
+    } else if (manual) toast(t('noChange'));
+  } catch (e) {
+    SRC.status = 'error'; saveMeta();
+    if (manual) toast(t('checkFailed'));
+  } finally { checking = false; renderPlanStatus(); }
+}
+async function ensureNotifPermission() {
+  const LN = plug('LocalNotifications'); if (!LN) return false;
+  try { let p = await LN.checkPermissions(); if (p.display !== 'granted') p = await LN.requestPermissions(); return p.display === 'granted'; } catch (e) { return false; }
+}
+async function notifyNow(title, body) {
+  const LN = plug('LocalNotifications'); if (!LN) return;
+  try { await LN.schedule({ notifications: [{ id: 900000 + Math.floor(Math.random() * 9999), title, body, schedule: { at: new Date(Date.now() + 1500), allowWhileIdle: true } }] }); } catch (e) {}
+}
+async function scheduleReminders() {
+  const LN = plug('LocalNotifications'); if (!LN || !(await ensureNotifPermission())) return;
+  try {
+    const pend = await LN.getPending();
+    const old = (pend.notifications || []).filter(n => n.id < 900000);
+    if (old.length) await LN.cancel({ notifications: old.map(n => ({ id: n.id })) });
+    const now = new Date(), list = [];
+    for (let i = 0; i < 14 && list.length < 60; i++) {
+      const d = addDays(now, i);
+      for (const c of classesOn(ymd(d))) {
+        const [h, m] = c.start.split(':').map(Number);
+        const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m - 10);
+        if (at > now) list.push({ id: list.length + 1, title: t('remTitle', c.name), body: t('remBody', c.start, c.zoom && !c.room ? 'Zoom' : placeText(c)), schedule: { at, allowWhileIdle: true } });
+      }
+    }
+    if (list.length) await LN.schedule({ notifications: list });
+  } catch (e) {}
+}
+async function nativeInit() {
+  if (!IS_NATIVE) return;
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="http"]');
+    const B = plug('Browser');
+    if (!a || !B) return;
+    e.preventDefault(); B.open({ url: a.href }).catch(() => {});
+  });
+  await ensureNotifPermission();
+  try { const BR = plug('BackgroundRunner'); if (BR) await BR.requestPermissions({ apis: ['notifications'] }); } catch (e) {}
+  scheduleReminders();
+  checkSchedule(false);
+  setInterval(() => checkSchedule(false), 60 * 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (!SRC.checkedAt || Date.now() - new Date(SRC.checkedAt) > 30 * 60000) checkSchedule(false);
+  });
+}
+
+/* ---------- Başlat ---------- */
+const start = new Date();
+state.calMonth = new Date(start.getFullYear(), start.getMonth(), 1);
+initWeek();
+state.personal = loadLocal();
+applyStatic(); renderGroups('#groupList'); renderAll(); renderGrades(); renderMail(); renderWeather(); renderSugs(); setSync('local');
+show(location.hash.slice(1));
+if (!window.claude) $('#aiSec').hidden = true;
+connectCloud(); initAi(); loadWeather(); nativeInit();
+let lastDay = ymd(start);
+setInterval(() => {
+  const d = ymd(new Date());
+  if (d !== lastDay) { lastDay = d; $('#topDate').textContent = longDate(new Date()); renderAll(); }
+  else if (state.view === 'bugun') renderToday();
+}, 20000);
+}
+</script>
+</body>
+</html>
