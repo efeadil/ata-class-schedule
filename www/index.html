@@ -1215,6 +1215,9 @@ function renderCalList() {
 function renderGrades() {
   if (IS_NATIVE) { renderRealGrades(); return; }
   $('#v-notlar .avg').hidden = false;
+  const st = $('#v-notlar .status');
+  st.replaceChildren(el('p', { style: 'margin:0 0 10px', text: gt('webOnly') }),
+    el('button', { class: 'btn sm', type: 'button', onclick: () => toast(gt('phoneOnly')) }, gt('connect')));
   const all = GRADES.flatMap(s => s.items).filter(i => i[2] != null);
   $('#avgVal').textContent = all.length ? fmtNum(all.reduce((s, i) => s + i[2], 0) / all.length, 2) : '—';
   const color = g => g >= 4.5 ? 'var(--g-top)' : g >= 3.5 ? 'var(--g-mid)' : g >= 3 ? 'var(--g-low)' : 'var(--g-fail)';
@@ -1721,7 +1724,7 @@ const G_T = {
     failed: 'Notlar alınamadı; internet bağlantını kontrol et.', parseFail: 'Notlar sayfası okunamadı; site değişmiş olabilir.',
     connected: 'Notlar bağlandı', disconnected: 'Bağlantı kesildi; kayıtlı notlar silindi.', loginHint: 'Giriş yapınca bu pencere kendiliğinden kapanır.',
     avgAll: 'not ortalaması (tüm notlar)', ects: n => `${n} ECTS`, passed: 'Geçti', d2: 'Bütünleme', imp: 'Yükseltme', none: 'Henüz not yok',
-    newGrade: 'Yeni not', newGradeBody: (s, f, g) => `${s}, ${f}: ${g}`, webOnly: 'Wirtualna Uczelnia bağlantısı yalnızca telefondaki uygulamada çalışır; aşağıdaki notlar örnek.'
+    newGrade: 'Yeni not', newGradeBody: (s, f, g) => `${s}, ${f}: ${g}`, webOnly: 'Bağla’ya basınca okulun giriş sayfası açılır ve gerçek notların buraya gelir. Bu bağlantı yalnızca telefondaki uygulamada çalışır; aşağıdaki notlar örnek.', phoneOnly: 'Bağla yalnızca telefondaki uygulamada çalışır.'
   },
   en: {
     intro: 'Tap Connect to bring your grades into the app. The university’s own sign-in page opens inside the app; you type your password there and the app never sees it. Grades are stored only on this phone.',
@@ -1730,7 +1733,7 @@ const G_T = {
     failed: 'Couldn’t get your grades; check your internet connection.', parseFail: 'Couldn’t read the grades page; the site may have changed.',
     connected: 'Grades connected', disconnected: 'Disconnected; saved grades removed.', loginHint: 'This window closes by itself once you are signed in.',
     avgAll: 'grade average (all grades)', ects: n => `${n} ECTS`, passed: 'Passed', d2: 'Resit', imp: 'Improvement', none: 'No grades yet',
-    newGrade: 'New grade', newGradeBody: (s, f, g) => `${s}, ${f}: ${g}`, webOnly: 'The Wirtualna Uczelnia connection only works in the phone app; the grades below are samples.'
+    newGrade: 'New grade', newGradeBody: (s, f, g) => `${s}, ${f}: ${g}`, webOnly: 'Tapping Connect opens the university sign-in page and brings your real grades here. This only works in the phone app; the grades below are samples.', phoneOnly: 'Connect only works in the phone app.'
   }
 };
 const gt = (k, ...a) => { const v = G_T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
