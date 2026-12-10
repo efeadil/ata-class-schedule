@@ -1,7 +1,7 @@
 // Background check, run by Android about once an hour while the app is closed.
 // Reads the "last changed" stamp of AI V.pdf from the public share (no login).
 // If it differs from the last stamp seen, shows a notification.
-const FILE_URL = 'https://chmurka.wseiz.pl/public.php/dav/files/DSkTIyJODIu7OJi/Schedules%20of%20classes_winter%20semester%202026_2027/Computer%20Engineering/AI%20V.pdf';
+const DEFAULT_URL = 'https://chmurka.wseiz.pl/public.php/dav/files/DSkTIyJODIu7OJi/Schedules%20of%20classes_winter%20semester%202026_2027/Computer%20Engineering/AI%20V.pdf';
 
 function header(res, key) {
   try {
@@ -12,7 +12,13 @@ function header(res, key) {
   return '';
 }
 
+function fileUrl() {
+  try { const v = CapacitorKV.get('path'); if (v && v.value) return 'https://chmurka.wseiz.pl/public.php/dav/files/DSkTIyJODIu7OJi/' + v.value; } catch (e) {}
+  return DEFAULT_URL;
+}
+
 async function currentStamp() {
+  const FILE_URL = fileUrl();
   try {
     const res = await fetch(FILE_URL, {
       method: 'PROPFIND',
@@ -40,7 +46,7 @@ addEventListener('checkSchedule', async (resolve, reject) => {
         CapacitorNotifications.schedule([{
           id: 1001,
           title: 'Ders planı güncellendi',
-          body: 'AI V.pdf değişti. Neyin değiştiğini görmek için uygulamayı aç.',
+          body: 'Ders planı dosyan değişti. Neyin değiştiğini görmek için uygulamayı aç.',
           scheduleAt: new Date(Date.now() + 1000)
         }]);
       }
@@ -54,6 +60,7 @@ addEventListener('checkSchedule', async (resolve, reject) => {
 
 addEventListener('setEtag', (resolve, reject, args) => {
   try {
+    if (args && args.path) CapacitorKV.set('path', String(args.path));
     if (args && args.etag) CapacitorKV.set('etag', String(args.etag));
     resolve();
   } catch (err) {

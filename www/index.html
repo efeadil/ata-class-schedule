@@ -637,23 +637,88 @@ function mkClass(r, i) {
   const spec = ['W', 'F', 'S'].includes(dates) ? dates : dates.split(',').map(s => fileDate(s.trim()));
   return { id: 'c' + i, day, start, end, group, name, type, spec, teacher, room: room || '', zoom: zoom || '', exam: typeof examFlag === 'boolean' ? examFlag : (type === 'L' && EXAM_COURSES.has(name)) };
 }
-/* Android: en son okunan plan cihazda saklanır */
-const LS_SCHED = 'ata-sched-v1', LS_META = 'ata-meta-v1';
-const STORED = (() => { try { const x = JSON.parse(localStorage.getItem(LS_SCHED) || 'null'); return x && Array.isArray(x.rows) && x.rows.length > 10 ? x : null; } catch (e) { return null; } })();
-const META = (() => { try { return JSON.parse(localStorage.getItem(LS_META) || 'null') || {}; } catch (e) { return {}; } })();
-const SRC = { etag: META.etag || SOURCE.etag, modified: META.modified || SOURCE.modified, checkedAt: META.checkedAt || null, status: META.status || '' };
-const saveMeta = () => { try { localStorage.setItem(LS_META, JSON.stringify({ etag: SRC.etag, modified: SRC.modified, checkedAt: SRC.checkedAt, status: SRC.status })); } catch (e) {} };
-const CLASSES_V1 = (STORED ? STORED.rows : RAW).map(mkClass);
+/* =====================================================================
+   PROFİLLER: herhangi bir öğrenci, numarasıyla eklenip seçilebilir.
+   Ders planları ve grup listeleri okulun herkese açık klasöründen,
+   uygulama içinde indirilir; kimsenin bilgisi koda ya da depoya yazılmaz.
+   ===================================================================== */
+const TERM_DIR = 'Schedules of classes_winter semester 2026_2027';
+const CATALOG = [
+  // [kod, klasör, ders planı dosyası, grup listesi dosyası]
+  ['AI I', 'Computer Engineering', 'AI I.pdf', 'GROUP AI I.pdf'],
+  ['AI III', 'Computer Engineering', 'AI III.pdf', 'GROUP AI III.pdf'],
+  ['AI IV', 'Computer Engineering', 'AI IV.pdf', 'GROUP AI IV.pdf'],
+  ['AI V', 'Computer Engineering', 'AI V.pdf', 'GROUP AI V.pdf'],
+  ['AI VI', 'Computer Engineering', 'AI VI.pdf', 'GROUP AI VI.pdf'],
+  ['AI VII', 'Computer Engineering', 'AI VII.pdf', 'GROUP AI VII.pdf'],
+  ['AZ I', 'Management', 'AZ I.pdf', 'GROUP AZ I.pdf'],
+  ['AZ II', 'Management', 'AZ II.pdf', 'GROUP AZ II.pdf'],
+  ['AZ III', 'Management', 'AZ III.pdf', 'GROUP AZ III.pdf'],
+  ['AZ IV', 'Management', 'AZ IV.pdf', 'GROUP AZ IV.pdf'],
+  ['AZ V', 'Management', 'AZ V i VI.pdf', 'GROUP AZ V.pdf'],
+  ['AZ VI', 'Management', 'AZ V i VI.pdf', ''],
+  ['AZM I', 'Management', 'AZM I.pdf', 'GROUP AZM I.pdf'],
+  ['AZM II', 'Management', 'AZM II.pdf', 'GROUP AZM II.pdf'],
+  ['AZM III', 'Management', 'AZM III.pdf', 'GROUP AZM III.pdf'],
+  ['AZM IV', 'Management', 'AZM IV.pdf', 'GROUP AZM IV.pdf'],
+  ['AC I', 'Mechanical Engineering', 'AC I.pdf', 'GROUP AC I.pdf'],
+  ['AC V', 'Mechanical Engineering', 'AC V.pdf', 'GROUP AC V.pdf']
+].map(([code, folder, tt, grp]) => ({ code, folder, tt, grp }));
+const normG = s => String(s || '').toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+const groupTokens = g => String(g || '').split(/[,+]/).map(normG).filter(Boolean);
+const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 };
+const LS_PROF = 'ata-profiles-v1';
+const DEFAULT_PROFILE = {
+  sid: '35480', nick: 'Adil Efe Begen', code: 'AI V', field: 'Computer Engineering', semester: 'Semester V, winter 2026/2027', major: 'Application Programming',
+  groups: [['lecture', 'AI V + AI V AP'], ['auditory', 'AI V 01'], ['lab', 'AI V A'], ['project', 'AI V AP D'], ['language', 'English (E)']],
+  tokens: ['AI V', 'AI V AP', 'AI V 01', 'AI V A', 'AI V AP D', 'AI V E']
+};
+const PROFILES = (() => {
+  try { const x = JSON.parse(localStorage.getItem(LS_PROF) || 'null'); if (x && Array.isArray(x.list) && x.list.length) return x; } catch (e) {}
+  return { active: DEFAULT_PROFILE.sid, list: [DEFAULT_PROFILE] };
+})();
+const saveProfiles = () => { try { localStorage.setItem(LS_PROF, JSON.stringify(PROFILES)); } catch (e) {} };
+const ME = PROFILES.list.find(p => p.sid === PROFILES.active) || PROFILES.list[0];
+const ENTRY = CATALOG.find(e => e.code === ME.code) || CATALOG.find(e => e.code === 'AI V');
+const MY_TOKENS = new Set(ME.tokens.map(normG));
+SOURCE.file = ENTRY.tt; SOURCE.folder = `${TERM_DIR} / ${ENTRY.folder}`;
+const IS_BUILTIN = ENTRY.tt === 'AI V.pdf';
 
-/* Gruplar: GROUP_AI_V_2.pdf, satır 7 */
-const GROUPS = [
-  { key: 'lecture', value: 'AI V + AI V AP', codes: ['AI V', 'AI V AP'] },
-  { key: 'auditory', value: 'AI V 01', codes: ['AI V 01'] },
-  { key: 'lab', value: 'AI V A', codes: ['AI V A'] },
-  { key: 'project', value: 'AI V AP D', codes: ['AI V AP D'] },
-  { key: 'language', value: 'English (E)', codes: ['English (E)'] }
-];
-const MY_GROUPS = new Set(GROUPS.flatMap(g => g.codes));
+/* Android: en son okunan plan cihazda saklanır (her dosya için ayrı) */
+const LS_SCHED = IS_BUILTIN ? 'ata-sched-v1' : 'ata-sched-v1:' + ENTRY.tt;
+const LS_META = IS_BUILTIN ? 'ata-meta-v1' : 'ata-meta-v1:' + ENTRY.tt;
+const STORED = (() => { try { const x = JSON.parse(localStorage.getItem(LS_SCHED) || 'null'); return x && Array.isArray(x.rows) && x.rows.length > 3 ? x : null; } catch (e) { return null; } })();
+const META = (() => { try { return JSON.parse(localStorage.getItem(LS_META) || 'null') || {}; } catch (e) { return {}; } })();
+const SRC = IS_BUILTIN
+  ? { etag: META.etag || SOURCE.etag, modified: META.modified || SOURCE.modified, checkedAt: META.checkedAt || null, status: META.status || '' }
+  : { etag: STORED ? META.etag || '' : '', modified: META.modified || null, checkedAt: META.checkedAt || null, status: META.status || '' };
+const saveMeta = () => { try { localStorage.setItem(LS_META, JSON.stringify({ etag: SRC.etag, modified: SRC.modified, checkedAt: SRC.checkedAt, status: SRC.status })); } catch (e) {} };
+const CLASSES_V1 = (STORED ? STORED.rows : IS_BUILTIN ? RAW : []).map(mkClass);
+const NEEDS_DOWNLOAD = !STORED && !IS_BUILTIN;
+
+/* Grup listesinden (GROUP ….pdf) bir öğrencinin satırını okur */
+function parseGroupFile(pages, entry, sid) {
+  const items = pages.flat();
+  const header = items.filter(i => /FIELD OF STUDY/i.test(i[0])).map(i => i[0].trim())[0] || '';
+  const sem = (header.match(/SEMESTER\s+([IVX]+)[^,]*,\s*(WINTER|SUMMER)\s*(\d{4}\/\d{4})/i) || header.match(/([IVX]+)\s+SEMESTER,\s*(WINTER|SUMMER)\s*(\d{4})/i));
+  const field = (header.match(/FIELD OF STUDY:\s*(.+?)\s+(?:[IVX]+\s+)?SEMESTER/i) || [])[1] || entry.folder;
+  const idCell = items.find(i => i[0].trim() === sid && i[1] < 260);
+  if (!idCell) return null;
+  const row = items.filter(i => Math.abs(i[2] - idCell[2]) <= 4.5 && i !== idCell).sort((a, b) => a[1] - b[1]).map(i => i[0].trim());
+  const groupCells = row.filter(s => /^(AI|AZM|AZ|AC|AA|AB)\b/i.test(s));
+  const lang = row.find(s => /Polish|English|Polski|Angielski/i.test(s)) || '';
+  const major = row.find(s => /Programming|Cybersecurity|Management|Engineering|Logistics|Marketing|Finance|\(AP\)|\(Cyb\)/i.test(s) && !/^(AI|AZ|AC)/.test(s)) || '';
+  const tokens = new Set([normG(entry.code)]);
+  groupCells.forEach(g => groupTokens(g).forEach(tk => tokens.add(tk)));
+  if (/Polish|Polski/i.test(lang)) tokens.add(normG(entry.code + ' P'));
+  if (/English|Angielski/i.test(lang)) tokens.add(normG(entry.code + ' E'));
+  const cap = s => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  return {
+    sid, nick: '', code: entry.code, field: cap(field.trim()),
+    semester: sem ? `Semester ${sem[1].toUpperCase()}, ${sem[2].toLowerCase()} ${sem[3]}` : entry.code,
+    major, groups: [...new Set(groupCells)].map(g => ['group', g]).concat(lang ? [['language', lang]] : []), tokens: [...tokens]
+  };
+}
 
 /* Akademik takvim 2026/2027, tam zamanlı (uczelnia.akademiata.pl + AI V.pdf) */
 const T = (tr, en) => ({ tr, en });
@@ -722,7 +787,7 @@ const I18N = {
     nowPill: 'Şu an', nextPill: 'Sıradaki', otherPill: 'Başka grup', changedPill: 'Değişti', newPill: 'Yeni', cancelledPill: 'İptal', examPill: 'Sınavlı (E)',
     grp: 'grup', was: 'önceden',
     ty_L: 'Teori', ty_a: 'Uygulama', ty_lab: 'Laboratuvar', ty_p: 'Proje',
-    g_lecture: 'Teori dersleri', g_auditory: 'Uygulama', g_lab: 'Laboratuvar', g_project: 'Proje', g_language: 'Dil grubu',
+    g_lecture: 'Teori dersleri', g_auditory: 'Uygulama', g_lab: 'Laboratuvar', g_project: 'Proje', g_language: 'Dil grubu', g_group: 'Grup',
     warsaw: 'Varşova', weatherLoading: 'Hava durumu yükleniyor…',
     weatherOff: 'Canlı hava durumu bu önizlemede açılmıyor; uygulama kendi adresinde yayınlanınca otomatik gelir.',
     hiLo: (h, l) => `En yüksek ${h}°, en düşük ${l}°`, rainChance: p => `yağış olasılığı %${p}`, umbrella: 'Şemsiyeni al.', warm: 'Sıkı giyin.',
@@ -761,7 +826,7 @@ const I18N = {
     sugs: ['Yarın ilk dersim kaçta ve nerede?', 'Sınav dönemine kaç gün var?', 'Bu hafta hangi dersler Zoom’da?'],
     connections: 'Bağlantılar',
     profMeta: ['Öğrenci no 35480', 'Computer Engineering, lisans, tam zamanlı', '5. dönem, kış 2026/2027', 'Application Programming'],
-    steps: [['Uygulama ve grupların', 'GROUP AI V.pdf: hangi gruplarda olduğun', 'Hazır', true], ['Ders planı ve akademik takvim', 'AI V.pdf ve okulun takvim sayfası; uygulama değişiklikleri kendisi kontrol ediyor', 'Hazır', true], ['Notlar', 'wu.akademiata.pl', 'Aç', false, 'https://wu.akademiata.pl/Grades.aspx'], ['Posta', 'Outlook (okul hesabın)', 'Aç', false, 'https://outlook.office.com/mail/']]
+    steps: [['Uygulama ve grupların', 'Okulun grup listesi: hangi gruplarda olduğun', 'Hazır', true], ['Ders planı ve akademik takvim', 'Okulun ders planı dosyası ve takvim sayfası; uygulama değişiklikleri kendisi kontrol ediyor', 'Hazır', true], ['Notlar', 'wu.akademiata.pl', 'Aç', false, 'https://wu.akademiata.pl/Grades.aspx'], ['Posta', 'Outlook (okul hesabın)', 'Aç', false, 'https://outlook.office.com/mail/']]
   },
   en: {
     tab_bugun: 'Today', tab_plan: 'Plan', tab_takvim: 'Calendar', tab_notlar: 'Grades', tab_posta: 'Mail',
@@ -779,7 +844,7 @@ const I18N = {
     nowPill: 'Now', nextPill: 'Next', otherPill: 'Other group', changedPill: 'Changed', newPill: 'New', cancelledPill: 'Cancelled', examPill: 'Exam (E)',
     grp: 'group', was: 'was',
     ty_L: 'Lecture', ty_a: 'Auditory exercises', ty_lab: 'Laboratory', ty_p: 'Project exercises',
-    g_lecture: 'Lecture group', g_auditory: 'Auditory exercises group', g_lab: 'Laboratory group', g_project: 'Project exercises group', g_language: 'Language group',
+    g_lecture: 'Lecture group', g_auditory: 'Auditory exercises group', g_lab: 'Laboratory group', g_project: 'Project exercises group', g_language: 'Language group', g_group: 'Group',
     warsaw: 'Warsaw', weatherLoading: 'Loading the weather…',
     weatherOff: 'Live weather doesn’t load in this preview; it will once the app runs on its own address.',
     hiLo: (h, l) => `High ${h}°, low ${l}°`, rainChance: p => `${p}% chance of rain`, umbrella: 'Take an umbrella.', warm: 'Dress warmly.',
@@ -818,7 +883,7 @@ const I18N = {
     sugs: ['When and where is my first class tomorrow?', 'How many days until the exam session?', 'Which classes are on Zoom this week?'],
     connections: 'Connections',
     profMeta: ['Student no. 35480', 'Computer Engineering, first cycle, full-time', 'Semester V, winter 2026/2027', 'Application Programming'],
-    steps: [['App and your groups', 'GROUP AI V.pdf: which groups you are in', 'Ready', true], ['Timetable and academic calendar', 'AI V.pdf and the university calendar page; the app checks for changes by itself', 'Ready', true], ['Grades', 'wu.akademiata.pl', 'Open', false, 'https://wu.akademiata.pl/Grades.aspx'], ['Mail', 'Outlook (university account)', 'Open', false, 'https://outlook.office.com/mail/']]
+    steps: [['App and your groups', 'The university group list: which groups you are in', 'Ready', true], ['Timetable and academic calendar', 'The university timetable file and calendar page; the app checks for changes by itself', 'Ready', true], ['Grades', 'wu.akademiata.pl', 'Open', false, 'https://wu.akademiata.pl/Grades.aspx'], ['Mail', 'Outlook (university account)', 'Open', false, 'https://outlook.office.com/mail/']]
   }
 };
 const DAYS = { tr: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
@@ -844,7 +909,7 @@ const validEvent = e => e && typeof e.id === 'string' && typeof e.title === 'str
    ===================================================================== */
 const sched = { version: 1, classes: CLASSES_V1, prev: null };
 let changes = [], changeMap = new Map(), changesUnseen = false;
-const isMine = c => MY_GROUPS.has(c.group);
+const isMine = c => groupTokens(c.group).some(tk => MY_TOKENS.has(tk));
 const byTime = (a, b) => toMin(a.start) - toMin(b.start) || (isMine(b) - isMine(a));
 function blockOn(ds) { return ACADEMIC.find(a => BLOCKING.has(a.kind) && (a.kind === 'holiday' || a.kind === 'noclass') && a.start <= ds && ds <= a.end) || ACADEMIC.find(a => BLOCKING.has(a.kind) && a.start <= ds && ds <= a.end); }
 function occurs(c, ds) {
@@ -894,6 +959,7 @@ function diffSchedules(oldList, newList) {
   return out;
 }
 function applySchedule(next) {
+  if (!sched.classes.length) { sched.classes = next; sched.version += 1; changes = []; changeMap = new Map(); changesUnseen = false; return []; }
   const prev = sched.classes, ch = diffSchedules(prev, next);
   sched.prev = prev; sched.classes = next; sched.version += 1;
   changes = ch; changeMap = new Map(ch.filter(x => x.now).map(x => [x.now, x])); changesUnseen = ch.length > 0;
@@ -1030,6 +1096,7 @@ function renderNow() {
   const now = new Date(), ds = ymd(now), nm = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
   const list = classesOn(ds), box = $('#nowCard');
   box.replaceChildren();
+  if (!sched.classes.length && NEEDS_DOWNLOAD) { box.append(el('p', { class: 'now-state', text: pt('downloading') })); return; }
   const cur = list.find(c => nm >= toMin(c.start) && nm < toMin(c.end));
   const nxt = list.find(c => toMin(c.start) > nm);
   const place = c => c.zoom && !c.room ? zoomBtn(c) : el('div', { class: 'place-room' }, el('b', { text: c.room }), el('span', { text: campusOf(c.room) }));
@@ -1142,7 +1209,7 @@ function renderPlanStatus() {
     el('p', { class: 'row' }, el('span', { class: 'muted', text: t('lastChecked') + ':' }), SRC.checkedAt ? fmt(new Date(SRC.checkedAt)) : '—'),
     SRC.status === 'error' ? el('p', { class: 'small', style: 'margin-top:6px;color:var(--k-exam)', text: t('statusError') }) : null,
     el('p', { class: 'small', style: 'margin-top:8px', text: t(IS_NATIVE ? 'autoNoteNative' : 'autoNote') }),
-    el('p', { class: 'small', style: 'margin-top:4px', text: t('langNote') }));
+    IS_BUILTIN ? el('p', { class: 'small', style: 'margin-top:4px', text: t('langNote') }) : null);
   if (changes.length) box.append(el('ul', { class: 'chs' }, changes.map(changeRow)));
   let btn;
   if (IS_NATIVE) btn = el('button', { class: 'btn sm', type: 'button', disabled: checking, onclick: () => checkSchedule(true) }, t(checking ? 'checking' : 'checkNow'));
@@ -1150,7 +1217,7 @@ function renderPlanStatus() {
   box.append(el('div', { style: 'margin-top:12px' }, btn));
 }
 function renderGroups(target) {
-  $(target).replaceChildren(...GROUPS.flatMap(g => [el('dt', { text: t('g_' + g.key) }), el('dd', { text: g.value })]));
+  $(target).replaceChildren(...ME.groups.flatMap(([k, v]) => [el('dt', { text: t('g_' + k) }), el('dd', { text: v })]));
 }
 
 /* =====================================================================
@@ -1230,8 +1297,10 @@ function renderMail() {
 }
 function renderProfile() {
   const meta = $('#profMeta'); meta.replaceChildren();
-  t('profMeta').forEach((line, i) => { if (i) meta.append(el('br')); meta.append(line); });
+  $('#profName').textContent = profLabel(ME);
+  [ME.nick ? pt('studentNo', ME.sid) : '', ME.field, ME.semester, ME.major].filter(Boolean).forEach((line, i) => { if (i) meta.append(el('br')); meta.append(line); });
   renderGroups('#groupList2');
+  renderStudents();
   $('#steps').replaceChildren(...t('steps').map(([a, b, c, done, url]) => el('li', { class: done ? 'done' : '' }, el('div', {}, el('p', { text: a }), el('p', { class: 's2', text: b })), url ? (IS_NATIVE && url.includes('wu.akademiata') ? el('button', { class: 'btn sm', type: 'button', onclick: () => { closeDlg($('#profileDlg')); location.hash = 'notlar'; if (!GR.semesters || GR.session !== 'ok') connectGrades(); } }, GR.semesters && GR.session === 'ok' ? (lang === 'tr' ? 'Bağlı' : 'Connected') : (lang === 'tr' ? 'Bağla' : 'Connect')) : el('a', { class: 'btn sm', href: url, target: '_blank', rel: 'noopener' }, c)) : el('em', { text: c }))));
 }
 function renderAll() { renderToday(); renderPlan(); renderCalendar(); $('#planBadge').hidden = !changesUnseen; }
@@ -1449,10 +1518,10 @@ async function askGemini(ctx, turns, signal) {
 function buildContext() {
   const now = new Date();
   const lines = [
-    'You are the assistant in the student app of Adil Efe Begen (student no. 35480), Computer Engineering, full-time first cycle, semester V (winter 2026/2027), major Application Programming, ATA in Warsaw.',
+    `You are the assistant in a student app for ATA (Warsaw). The student: ${ME.nick || 'student'} (student no. ${ME.sid}), ${ME.field}, ${ME.semester}${ME.major ? ', major ' + ME.major : ''}.`,
     `Reply in ${lang === 'tr' ? 'Turkish' : 'English'}. Short and plain, no Markdown. Write course names exactly as in the data; never translate them.`,
     'For questions about his classes or dates, use only the data below and say so if it is not there. Places: rooms starting with R are at Rejtana 16, rooms starting with O at Olszewska 12; classes without a room are online on Zoom. For general questions (studying, explaining a topic, Warsaw), answer normally.',
-    `Now: ${DAYS.en[now.getDay()]} ${ymd(now)} ${hhmm(now)} (Warsaw).`, '', 'Classes for the next 21 days (his groups only):'
+    `Now: ${DAYS.en[now.getDay()]} ${ymd(now)} ${hhmm(now)} (Warsaw).`, '', 'Classes for the next 21 days (the student’s groups only):'
   ];
   for (let i = 0; i < 21; i++) {
     const d = addDays(now, i), ds = ymd(d), blk = blockOn(ds), l = classesOn(ds);
@@ -1604,7 +1673,7 @@ const CAP = window.Capacitor;
 const IS_NATIVE = !!(CAP && typeof CAP.isNativePlatform === 'function' && CAP.isNativePlatform());
 const plug = name => (IS_NATIVE && CAP.Plugins) ? CAP.Plugins[name] || null : null;
 const SHARE_DAV = 'https://chmurka.wseiz.pl/public.php/dav/files/DSkTIyJODIu7OJi/';
-const PDF_PATH = ['Schedules of classes_winter semester 2026_2027', 'Computer Engineering', 'AI V.pdf'];
+const PDF_PATH = [TERM_DIR, ENTRY.folder, ENTRY.tt];
 const PDF_URLS = [
   SHARE_DAV + PDF_PATH.map(encodeURIComponent).join('/'),
   'https://chmurka.wseiz.pl/index.php/s/DSkTIyJODIu7OJi/download?path=' + encodeURIComponent('/' + PDF_PATH.slice(0, 2).join('/')) + '&files=' + encodeURIComponent(PDF_PATH[2])
@@ -1644,13 +1713,13 @@ async function checkSchedule(manual) {
     pdfjs.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
     const parser = await import('./parser.js');
     const rows = parser.parsePages(await parser.extractPages(pdfjs, toBytes(res.data)));
-    if (rows.length < 10 || !rows.some(r => MY_GROUPS.has(r[3]))) throw new Error('parse');
+    if (rows.length < 3 || !rows.map(mkClass).some(isMine)) throw new Error('parse');
     const ch = applySchedule(rows.map(mkClass));
     const lm = hdr(res.headers, 'last-modified');
     SRC.etag = tag2; SRC.modified = lm && !isNaN(new Date(lm)) ? new Date(lm).toISOString() : SRC.modified; SRC.status = 'ok';
     try { localStorage.setItem(LS_SCHED, JSON.stringify({ rows })); } catch (e) {}
     saveMeta();
-    try { const BR = plug('BackgroundRunner'); if (BR && SRC.etag) await BR.dispatchEvent({ label: RUNNER_LABEL, event: 'setEtag', details: { etag: SRC.etag } }); } catch (e) {}
+    try { const BR = plug('BackgroundRunner'); if (BR && SRC.etag) await BR.dispatchEvent({ label: RUNNER_LABEL, event: 'setEtag', details: { etag: SRC.etag, path: PDF_PATH.map(encodeURIComponent).join('/') } }); } catch (e) {}
     renderAll(); scheduleReminders();
     if (ch.length) {
       toast(t('updatedToast', ch.length));
@@ -1889,11 +1958,103 @@ function renderRealGrades() {
   if (!host.children.length) host.append(el('p', { class: 'empty', text: gt('none') }));
 }
 
+/* ---------- Profil değiştirme ---------- */
+const P_T = {
+  tr: {
+    students: 'Öğrenciler', active: 'Seçili', choose: 'Seç', remove: s => `${s} profilini sil`, addTitle: 'Öğrenci ekle',
+    sidLabel: 'Öğrenci numarası', sidPh: 'Örneğin 35480', nickLabel: 'İsim (isteğe bağlı)', nickPh: 'Listede görünecek isim', find: 'Bul ve ekle',
+    searching: (c, i, n) => `${c} grup listesi aranıyor (${i}/${n})…`, notFound: 'Bu numara bu dönemin grup listelerinde bulunamadı.', badSid: 'Geçerli bir öğrenci numarası yaz.',
+    netFail: 'Grup listeleri indirilemedi; internet bağlantını kontrol et.', phoneOnly: 'Öğrenci ekleme yalnızca telefondaki uygulamada çalışır.',
+    added: 'Öğrenci eklendi', switching: 'Profil değiştiriliyor…', studentNo: s => `Öğrenci no ${s}`, downloading: 'Ders planı indiriliyor…',
+    addHelp: 'Numara, okulun herkese açık klasöründeki grup listelerinde aranır; bulunan öğrencinin bölümü, dönemi ve grupları otomatik gelir.'
+  },
+  en: {
+    students: 'Students', active: 'Selected', choose: 'Select', remove: s => `Remove ${s}`, addTitle: 'Add a student',
+    sidLabel: 'Student number', sidPh: 'For example 35480', nickLabel: 'Name (optional)', nickPh: 'Name shown in the list', find: 'Find and add',
+    searching: (c, i, n) => `Searching the ${c} group list (${i}/${n})…`, notFound: 'This number isn’t in this semester’s group lists.', badSid: 'Enter a valid student number.',
+    netFail: 'Couldn’t download the group lists; check your internet connection.', phoneOnly: 'Adding students only works in the phone app.',
+    added: 'Student added', switching: 'Switching profile…', studentNo: s => `Student no. ${s}`, downloading: 'Downloading the timetable…',
+    addHelp: 'The number is looked up in the group lists in the university’s public folder; the student’s field, semester and groups are filled in automatically.'
+  }
+};
+const pt = (k, ...a) => { const v = P_T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+const profLabel = p => p.nick || pt('studentNo', p.sid);
+const initials = p => p.nick ? p.nick.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toLocaleUpperCase(lang)).join('') : p.sid.slice(-2);
+const shareUrl = (folder, file) => SHARE_DAV + [TERM_DIR, folder, file].map(encodeURIComponent).join('/');
+async function getShareBytes(folder, file) {
+  const r = await plug('CapacitorHttp').request({ method: 'GET', url: shareUrl(folder, file), responseType: 'arraybuffer', connectTimeout: 15000, readTimeout: 45000 });
+  if (r.status < 200 || r.status >= 300) throw new Error('http');
+  return toBytes(r.data);
+}
+let pBusy = false;
+async function findStudent(sid, nick, out) {
+  if (!plug('CapacitorHttp')) { toast(pt('phoneOnly')); return; }
+  if (!/^\d{4,7}$/.test(sid)) { out.textContent = pt('badSid'); return; }
+  if (pBusy) return; pBusy = true;
+  try {
+    const pdfjs = await import('./vendor/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
+    const parser = await import('./parser.js');
+    const list = CATALOG.filter(e => e.grp);
+    let failed = 0;
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i];
+      out.textContent = pt('searching', e.code, i + 1, list.length);
+      let pages;
+      try { pages = await parser.extractPages(pdfjs, await getShareBytes(e.folder, e.grp)); } catch (err) { failed++; continue; }
+      const prof = parseGroupFile(pages, e, sid);
+      if (!prof) continue;
+      prof.nick = nick.slice(0, 40);
+      PROFILES.list = PROFILES.list.filter(p => p.sid !== sid).concat([prof]);
+      PROFILES.active = sid; saveProfiles();
+      out.textContent = pt('switching'); toast(pt('added'));
+      setTimeout(() => location.reload(), 600);
+      return;
+    }
+    out.textContent = failed === list.length ? pt('netFail') : pt('notFound');
+  } finally { pBusy = false; }
+}
+function switchProfile(sid) {
+  if (sid === PROFILES.active) return;
+  PROFILES.active = sid; saveProfiles(); toast(pt('switching'));
+  setTimeout(() => location.reload(), 300);
+}
+function removeProfile(sid) {
+  PROFILES.list = PROFILES.list.filter(p => p.sid !== sid);
+  if (!PROFILES.list.length) PROFILES.list = [DEFAULT_PROFILE];
+  if (PROFILES.active === sid) { PROFILES.active = PROFILES.list[0].sid; saveProfiles(); location.reload(); return; }
+  saveProfiles(); renderProfile();
+}
+function renderStudents() {
+  let box = $('#studentsBox');
+  if (!box) { box = el('div', { id: 'studentsBox' }); $('#groupList2').after(box); }
+  const rows = PROFILES.list.map(p => el('li', { style: 'display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)' },
+    el('span', { class: 'avatar', style: 'width:36px;height:36px;font-size:.8125rem;display:grid;place-items:center;flex:none', 'aria-hidden': 'true', text: initials(p) }),
+    el('div', { style: 'flex:1;min-width:0' }, el('p', { style: 'margin:0;font-weight:600', text: profLabel(p) }), el('p', { class: 'small', style: 'margin:0', text: `${p.code}${p.nick ? ' · ' + p.sid : ''}` })),
+    p.sid === PROFILES.active ? el('em', { class: 'small', style: 'font-style:normal', text: pt('active') }) : el('button', { class: 'btn sm', type: 'button', onclick: () => switchProfile(p.sid) }, pt('choose')),
+    PROFILES.list.length > 1 ? el('button', { class: 'del', type: 'button', 'aria-label': pt('remove', profLabel(p)), onclick: () => removeProfile(p.sid), text: '×' }) : null));
+  const sidIn = el('input', { id: 'pSid', type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: pt('sidPh') });
+  const nickIn = el('input', { id: 'pNick', type: 'text', autocomplete: 'off', maxlength: '40', placeholder: pt('nickPh') });
+  const msg = el('p', { class: 'small', style: 'margin:6px 0 0', 'aria-live': 'polite' });
+  box.replaceChildren(
+    el('h2', { style: 'margin-top:22px', text: pt('students') }),
+    el('ul', { style: 'list-style:none;margin:8px 0 0;padding:0' }, rows),
+    el('form', { style: 'margin-top:14px', onsubmit: e => { e.preventDefault(); findStudent(sidIn.value.trim(), nickIn.value.trim(), msg); } },
+      el('p', { style: 'margin:0 0 8px;font-weight:600', text: pt('addTitle') }),
+      el('div', { class: 'row2' },
+        el('label', { class: 'field' }, el('span', { text: pt('sidLabel') }), sidIn),
+        el('label', { class: 'field' }, el('span', { text: pt('nickLabel') }), nickIn)),
+      el('button', { class: 'btn sm', type: 'submit' }, pt('find')),
+      msg,
+      el('p', { class: 'small', style: 'margin:8px 0 0', text: pt('addHelp') })));
+}
+
 /* ---------- Başlat ---------- */
 const start = new Date();
 state.calMonth = new Date(start.getFullYear(), start.getMonth(), 1);
 initWeek();
 state.personal = loadLocal();
+$('#profileBtn').textContent = initials(ME);
 applyStatic(); renderGroups('#groupList'); renderAll(); renderGrades(); renderMail(); renderWeather(); renderSugs(); setSync('local');
 show(location.hash.slice(1));
 connectCloud(); initAi(); loadWeather(); nativeInit();

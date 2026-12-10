@@ -30,7 +30,8 @@ export function parsePages(pages) {
   let day = null, prev = null;
   for (const items0 of pages) {
     const items = items0.slice().sort((a, b) => a[2] - b[2] || a[1] - b[1]);
-    const anchors = items.filter(i => i[1] < 30 && /^\d{1,2}:\d{2}$/.test(i[0].trim()));
+    const anchors = items.filter(i => i[1] < 30 && /^\d{1,2}:\d{2}$/.test(i[0].trim()))
+      .filter((a, k, arr) => !arr.slice(0, k).some(b => Math.abs(b[2] - a[2]) <= 1));
     const marks = items.filter(i => i[1] < 30 && DAYS[i[0].trim()]);
     for (let k = 0; k < anchors.length; k++) {
       const y = anchors[k][2];
