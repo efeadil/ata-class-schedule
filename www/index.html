@@ -735,7 +735,7 @@ const I18N = {
     datesAdded: 'eklenen', datesRemoved: 'çıkarılan',
     sourceTitle: 'Plan kaynağı', srcFile: 'Dosya', srcModified: 'Dosyanın son değişikliği', srcRead: 'Okunma',
     autoNote: 'Her açılışta plan bu dosyadan gelir. Dosya değiştiğinde neyin değiştiği burada ve Bugün sayfasında görünür.',
-    checkNow: 'Şimdi kontrol et', checking: 'Kontrol ediliyor…', checkFailed: 'Kontrol edilemedi; internet bağlantını kontrol et.', noChange: 'Plan güncel, değişiklik yok.', lastChecked: 'Son kontrol', statusError: 'Son kontrol başarısız oldu.', autoNoteNative: 'Uygulama dosyayı her saat kontrol eder. Dosya değişirse bildirim gelir, plan kendini günceller ve neyin değiştiği burada görünür.', remTitle: n => `10 dk sonra: ${n}`, remBody: (s, p) => `Saat ${s}, ${p}`, notifChanged: 'AI V.pdf değişti, plan güncellendi.', runTest: 'Değişiklik testini çalıştır (örnek)', resetPlan: 'Gerçek plana dön',
+    checkNow: 'Şimdi kontrol et', checking: 'Kontrol ediliyor…', checkFailed: 'Kontrol edilemedi; internet bağlantını kontrol et.', noChange: 'Plan güncel, değişiklik yok.', lastChecked: 'Son kontrol', statusError: 'Son kontrol başarısız oldu.', autoNoteNative: 'Uygulama dosyayı her açılışta ve saat başı kendisi kontrol eder; senin bir şey yapmana gerek yok. Dosya değişirse bildirim gelir, plan kendini günceller ve neyin değiştiği burada görünür.', remTitle: n => `10 dk sonra: ${n}`, remBody: (s, p) => `Saat ${s}, ${p}`, notifChanged: 'AI V.pdf değişti, plan güncellendi.', runTest: 'Değişiklik testini çalıştır (örnek)', resetPlan: 'Gerçek plana dön',
     updatedToast: n => `Ders planın güncellendi: ${n} değişiklik`, resetToast: 'Gerçek plana dönüldü',
     onlyMine: 'Yalnızca benim gruplarım', yourGroups: 'Grupların', thisWeek: 'Bu hafta',
     noClassesDay: 'Bu gün dersin yok.', nClasses: n => `${n} ders`, langNote: 'Dil dersi (English) bu dosyada yok; ayrı bir plandan gelecek.',
@@ -792,7 +792,7 @@ const I18N = {
     datesAdded: 'added', datesRemoved: 'removed',
     sourceTitle: 'Timetable source', srcFile: 'File', srcModified: 'File last changed', srcRead: 'Read',
     autoNote: 'The timetable comes from this file. When the file changes, what changed shows up here and on Today.',
-    checkNow: 'Check now', checking: 'Checking…', checkFailed: 'Couldn’t check; check your internet connection.', noChange: 'Timetable is up to date.', lastChecked: 'Last checked', statusError: 'The last check failed.', autoNoteNative: 'The app checks the file every hour. If it changes, you get a notification, the timetable updates itself and the changes show here.', remTitle: n => `In 10 min: ${n}`, remBody: (s, p) => `At ${s}, ${p}`, notifChanged: 'AI V.pdf changed, timetable updated.', runTest: 'Run a change test (sample)', resetPlan: 'Back to the real timetable',
+    checkNow: 'Check now', checking: 'Checking…', checkFailed: 'Couldn’t check; check your internet connection.', noChange: 'Timetable is up to date.', lastChecked: 'Last checked', statusError: 'The last check failed.', autoNoteNative: 'The app checks the file by itself every time you open it and every hour; you don’t need to do anything. If it changes, you get a notification, the timetable updates itself and the changes show here.', remTitle: n => `In 10 min: ${n}`, remBody: (s, p) => `At ${s}, ${p}`, notifChanged: 'AI V.pdf changed, timetable updated.', runTest: 'Run a change test (sample)', resetPlan: 'Back to the real timetable',
     updatedToast: n => `Timetable updated: ${n} ${n === 1 ? 'change' : 'changes'}`, resetToast: 'Real timetable restored',
     onlyMine: 'Only my groups', yourGroups: 'Your groups', thisWeek: 'This week',
     noClassesDay: 'No classes for you on this day.', nClasses: n => `${n} ${n === 1 ? 'class' : 'classes'}`, langNote: 'The English class isn’t in this file; it will come from a separate timetable.',
@@ -1697,7 +1697,7 @@ async function nativeInit() {
   setInterval(() => checkSchedule(false), 60 * 60000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
-    if (!SRC.checkedAt || Date.now() - new Date(SRC.checkedAt) > 30 * 60000) checkSchedule(false);
+    if (!SRC.checkedAt || Date.now() - new Date(SRC.checkedAt) > 60000) checkSchedule(false);
   });
 }
 
