@@ -761,7 +761,7 @@ const I18N = {
     sugs: ['Yarın ilk dersim kaçta ve nerede?', 'Sınav dönemine kaç gün var?', 'Bu hafta hangi dersler Zoom’da?'],
     connections: 'Bağlantılar',
     profMeta: ['Öğrenci no 35480', 'Computer Engineering, lisans, tam zamanlı', '5. dönem, kış 2026/2027', 'Application Programming'],
-    steps: [['Uygulama, gruplar, iki dil', 'GROUP AI V.pdf', 'Hazır', true], ['Gerçek ders planı ve akademik takvim', 'AI V.pdf, uczelnia.akademiata.pl', 'Hazır', true], ['Saatlik otomatik kontrol', 'chmurka.wseiz.pl (giriş gerekmez)', 'Sırada', false], ['Notlar', 'wu.akademiata.pl', 'Bekliyor', false], ['Posta', 'Outlook', 'Bekliyor', false]]
+    steps: [['Uygulama ve grupların', 'GROUP AI V.pdf: hangi gruplarda olduğun', 'Hazır', true], ['Ders planı ve akademik takvim', 'AI V.pdf ve okulun takvim sayfası; uygulama değişiklikleri kendisi kontrol ediyor', 'Hazır', true], ['Notlar', 'wu.akademiata.pl', 'Aç', false, 'https://wu.akademiata.pl/Grades.aspx'], ['Posta', 'Outlook (okul hesabın)', 'Aç', false, 'https://outlook.office.com/mail/']]
   },
   en: {
     tab_bugun: 'Today', tab_plan: 'Plan', tab_takvim: 'Calendar', tab_notlar: 'Grades', tab_posta: 'Mail',
@@ -818,7 +818,7 @@ const I18N = {
     sugs: ['When and where is my first class tomorrow?', 'How many days until the exam session?', 'Which classes are on Zoom this week?'],
     connections: 'Connections',
     profMeta: ['Student no. 35480', 'Computer Engineering, first cycle, full-time', 'Semester V, winter 2026/2027', 'Application Programming'],
-    steps: [['App, groups, two languages', 'GROUP AI V.pdf', 'Ready', true], ['Real timetable and academic calendar', 'AI V.pdf, uczelnia.akademiata.pl', 'Ready', true], ['Hourly automatic check', 'chmurka.wseiz.pl (no login needed)', 'Next', false], ['Grades', 'wu.akademiata.pl', 'Waiting', false], ['Mail', 'Outlook', 'Waiting', false]]
+    steps: [['App and your groups', 'GROUP AI V.pdf: which groups you are in', 'Ready', true], ['Timetable and academic calendar', 'AI V.pdf and the university calendar page; the app checks for changes by itself', 'Ready', true], ['Grades', 'wu.akademiata.pl', 'Open', false, 'https://wu.akademiata.pl/Grades.aspx'], ['Mail', 'Outlook (university account)', 'Open', false, 'https://outlook.office.com/mail/']]
   }
 };
 const DAYS = { tr: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
@@ -1227,7 +1227,7 @@ function renderProfile() {
   const meta = $('#profMeta'); meta.replaceChildren();
   t('profMeta').forEach((line, i) => { if (i) meta.append(el('br')); meta.append(line); });
   renderGroups('#groupList2');
-  $('#steps').replaceChildren(...t('steps').map(([a, b, c, done]) => el('li', { class: done ? 'done' : '' }, el('div', {}, el('p', { text: a }), el('p', { class: 's2', text: b })), el('em', { text: c }))));
+  $('#steps').replaceChildren(...t('steps').map(([a, b, c, done, url]) => el('li', { class: done ? 'done' : '' }, el('div', {}, el('p', { text: a }), el('p', { class: 's2', text: b })), url ? el('a', { class: 'btn sm', href: url, target: '_blank', rel: 'noopener' }, c) : el('em', { text: c }))));
 }
 function renderAll() { renderToday(); renderPlan(); renderCalendar(); $('#planBadge').hidden = !changesUnseen; }
 
