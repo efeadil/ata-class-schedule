@@ -2,11 +2,20 @@
   "appId": "com.efeadil.ataplan",
   "appName": "ATA Plan",
   "webDir": "www",
-  "android": { "allowMixedContent": false },
+  "android": {
+    "allowMixedContent": false
+  },
   "plugins": {
-    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover" },
-    "CapacitorHttp": { "enabled": false },
-    "LocalNotifications": { "iconColor": "#2347D9" },
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover"
+    },
+    "CapacitorHttp": {
+      "enabled": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#2347D9"
+    },
     "BackgroundRunner": {
       "label": "com.efeadil.ataplan.check",
       "src": "runners/check.js",
@@ -14,6 +23,9 @@
       "repeat": true,
       "interval": 60,
       "autoStart": true
+    },
+    "CapacitorCookies": {
+      "enabled": true
     }
   }
 }

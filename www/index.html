@@ -456,7 +456,7 @@ dialog::backdrop{background:rgba(8,12,18,.48)}
   </section>
 
   <section id="v-notlar" hidden>
-    <p class="status" data-i18n="gradesStatus"></p>
+    <div class="status" data-i18n="gradesStatus"></div>
     <div class="avg"><b id="avgVal"></b><span class="muted" data-i18n="avg"></span></div>
     <div id="gradeGroups"></div>
   </section>
@@ -710,7 +710,7 @@ const I18N = {
     tab_bugun: 'Bugün', tab_plan: 'Plan', tab_takvim: 'Takvim', tab_notlar: 'Notlar', tab_posta: 'Posta',
     view_bugun: 'Bugün', view_plan: 'Ders planı', view_takvim: 'Takvim', view_notlar: 'Notlar', view_posta: 'Posta',
     profileAria: 'Profil ve bağlantılar', langAria: 'Dil',
-    demoNote: 'Ders planın (AI V.pdf) ve akademik takvim gerçek, okulun sitesinden alınıyor. Notlar ve postalar şimdilik örnek.',
+    demoNote: 'Ders planın (AI V.pdf) ve akademik takvim gerçek, okulun sitesinden alınıyor. Notlarını Notlar sekmesinden bağlayabilirsin; postalar şimdilik örnek.',
     gotIt: 'Tamam', todayClasses: 'Bugünkü dersler', weeklyPlan: 'Haftalık plan', upcoming: 'Yaklaşanlar', addEvent: 'Etkinlik ekle',
     semester: 'Dönem', fullCalendar: 'Akademik takvim', assistant: 'Asistan',
     endsIn: 'bitimine', startsIn: 'sonra başlıyor', st_now: 'Şu an derstesin', st_next: 'Sıradaki ders', st_break: 'Teneffüs',
@@ -767,7 +767,7 @@ const I18N = {
     tab_bugun: 'Today', tab_plan: 'Plan', tab_takvim: 'Calendar', tab_notlar: 'Grades', tab_posta: 'Mail',
     view_bugun: 'Today', view_plan: 'Timetable', view_takvim: 'Calendar', view_notlar: 'Grades', view_posta: 'Mail',
     profileAria: 'Profile and connections', langAria: 'Language',
-    demoNote: 'Your timetable (AI V.pdf) and the academic calendar are real, taken from the university’s site. Grades and mail are samples for now.',
+    demoNote: 'Your timetable (AI V.pdf) and the academic calendar are real, taken from the university’s site. Connect your grades in the Grades tab; mail is sample data for now.',
     gotIt: 'Got it', todayClasses: 'Today’s classes', weeklyPlan: 'Weekly plan', upcoming: 'Coming up', addEvent: 'Add event',
     semester: 'Semester', fullCalendar: 'Academic calendar', assistant: 'Assistant',
     endsIn: 'until it ends', startsIn: 'until it starts', st_now: 'In class now', st_next: 'Next class', st_break: 'Break',
@@ -931,7 +931,7 @@ function zoomBtn(c, small) { const a = el('a', { class: 'btn zoom' + (small ? ' 
    KAYIT (etkinlikler hesapta; yoksa cihazda)
    ===================================================================== */
 const state = { view: 'bugun', week: null, planDate: null, onlyMine: true, calMonth: null, calSel: ymd(new Date()), calMode: 'month', personal: [] };
-const LS_EVENTS = 'ata-panel-events-v1', LS_DEMO = 'ata-panel-demo2';
+const LS_EVENTS = 'ata-panel-events-v1', LS_DEMO = 'ata-panel-demo3';
 function loadLocal() { try { const a = JSON.parse(localStorage.getItem(LS_EVENTS) || '[]'); return Array.isArray(a) ? a.filter(validEvent) : []; } catch (e) { return []; } }
 function saveLocal() { try { localStorage.setItem(LS_EVENTS, JSON.stringify(state.personal)); } catch (e) {} }
 let ref = null, writeChain = Promise.resolve(), definitive = false, syncState = 'local';
@@ -1213,6 +1213,8 @@ function renderCalList() {
 
 /* ---------- Notlar, posta (örnek) ---------- */
 function renderGrades() {
+  if (IS_NATIVE) { renderRealGrades(); return; }
+  $('#v-notlar .avg').hidden = false;
   const all = GRADES.flatMap(s => s.items).filter(i => i[2] != null);
   $('#avgVal').textContent = all.length ? fmtNum(all.reduce((s, i) => s + i[2], 0) / all.length, 2) : '—';
   const color = g => g >= 4.5 ? 'var(--g-top)' : g >= 3.5 ? 'var(--g-mid)' : g >= 3 ? 'var(--g-low)' : 'var(--g-fail)';
@@ -1227,7 +1229,7 @@ function renderProfile() {
   const meta = $('#profMeta'); meta.replaceChildren();
   t('profMeta').forEach((line, i) => { if (i) meta.append(el('br')); meta.append(line); });
   renderGroups('#groupList2');
-  $('#steps').replaceChildren(...t('steps').map(([a, b, c, done, url]) => el('li', { class: done ? 'done' : '' }, el('div', {}, el('p', { text: a }), el('p', { class: 's2', text: b })), url ? el('a', { class: 'btn sm', href: url, target: '_blank', rel: 'noopener' }, c) : el('em', { text: c }))));
+  $('#steps').replaceChildren(...t('steps').map(([a, b, c, done, url]) => el('li', { class: done ? 'done' : '' }, el('div', {}, el('p', { text: a }), el('p', { class: 's2', text: b })), url ? (IS_NATIVE && url.includes('wu.akademiata') ? el('button', { class: 'btn sm', type: 'button', onclick: () => { closeDlg($('#profileDlg')); location.hash = 'notlar'; if (!GR.semesters || GR.session !== 'ok') connectGrades(); } }, GR.semesters && GR.session === 'ok' ? (lang === 'tr' ? 'Bağlı' : 'Connected') : (lang === 'tr' ? 'Bağla' : 'Connect')) : el('a', { class: 'btn sm', href: url, target: '_blank', rel: 'noopener' }, c)) : el('em', { text: c }))));
 }
 function renderAll() { renderToday(); renderPlan(); renderCalendar(); $('#planBadge').hidden = !changesUnseen; }
 
@@ -1694,11 +1696,194 @@ async function nativeInit() {
   try { const BR = plug('BackgroundRunner'); if (BR) await BR.requestPermissions({ apis: ['notifications'] }); } catch (e) {}
   scheduleReminders();
   checkSchedule(false);
-  setInterval(() => checkSchedule(false), 60 * 60000);
+  if (GR.semesters) fetchGrades(false);
+  setInterval(() => { checkSchedule(false); if (GR.semesters && GR.session === 'ok') fetchGrades(false); }, 60 * 60000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
-    if (!SRC.checkedAt || Date.now() - new Date(SRC.checkedAt) > 60000) checkSchedule(false);
+    if (!SRC.checkedAt || Date.now() - new Date(SRC.checkedAt) > 60000) { checkSchedule(false); if (GR.semesters && GR.session === 'ok') fetchGrades(false); }
   });
+}
+
+/* =====================================================================
+   NOTLAR: Wirtualna Uczelnia (wu.akademiata.pl)
+   Giriş okulun kendi sayfasında, uygulamanın içinde açılan pencerede yapılır.
+   Uygulama şifreyi görmez; yalnızca oturum çerezini kullanıp Grades.aspx'i okur.
+   Notlar yalnızca bu telefonda saklanır.
+   ===================================================================== */
+const WU = 'https://wu.akademiata.pl/';
+const WU_GRADES = WU + 'Grades.aspx';
+const LS_GRADES = 'ata-grades-v1';
+const G_T = {
+  tr: {
+    intro: 'Notlarını uygulamaya getirmek için Bağla’ya bas. Okulun kendi giriş sayfası uygulamanın içinde açılır; şifreni orada girersin, uygulama şifreni görmez. Notlar yalnızca bu telefonda saklanır.',
+    connect: 'Bağla', reconnect: 'Yeniden bağlan', refresh: 'Yenile', disconnect: 'Bağlantıyı kes', loading: 'Notlar alınıyor…',
+    updated: t => `Son güncelleme: ${t}`, expired: 'Okulun oturumu kapanmış. Notları yenilemek için yeniden bağlan; kayıtlı notların görünmeye devam eder.',
+    failed: 'Notlar alınamadı; internet bağlantını kontrol et.', parseFail: 'Notlar sayfası okunamadı; site değişmiş olabilir.',
+    connected: 'Notlar bağlandı', disconnected: 'Bağlantı kesildi; kayıtlı notlar silindi.', loginHint: 'Giriş yapınca bu pencere kendiliğinden kapanır.',
+    avgAll: 'not ortalaması (tüm notlar)', ects: n => `${n} ECTS`, passed: 'Geçti', d2: 'Bütünleme', imp: 'Yükseltme', none: 'Henüz not yok',
+    newGrade: 'Yeni not', newGradeBody: (s, f, g) => `${s}, ${f}: ${g}`, webOnly: 'Wirtualna Uczelnia bağlantısı yalnızca telefondaki uygulamada çalışır; aşağıdaki notlar örnek.'
+  },
+  en: {
+    intro: 'Tap Connect to bring your grades into the app. The university’s own sign-in page opens inside the app; you type your password there and the app never sees it. Grades are stored only on this phone.',
+    connect: 'Connect', reconnect: 'Reconnect', refresh: 'Refresh', disconnect: 'Disconnect', loading: 'Getting your grades…',
+    updated: t => `Last updated: ${t}`, expired: 'The university session has ended. Reconnect to refresh your grades; your saved grades stay visible.',
+    failed: 'Couldn’t get your grades; check your internet connection.', parseFail: 'Couldn’t read the grades page; the site may have changed.',
+    connected: 'Grades connected', disconnected: 'Disconnected; saved grades removed.', loginHint: 'This window closes by itself once you are signed in.',
+    avgAll: 'grade average (all grades)', ects: n => `${n} ECTS`, passed: 'Passed', d2: 'Resit', imp: 'Improvement', none: 'No grades yet',
+    newGrade: 'New grade', newGradeBody: (s, f, g) => `${s}, ${f}: ${g}`, webOnly: 'The Wirtualna Uczelnia connection only works in the phone app; the grades below are samples.'
+  }
+};
+const gt = (k, ...a) => { const v = G_T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+const GR = (() => { try { return JSON.parse(localStorage.getItem(LS_GRADES) || 'null'); } catch (e) { return null; } })() || { semesters: null, fetchedAt: null, session: 'none' };
+const saveGR = () => { try { localStorage.setItem(LS_GRADES, JSON.stringify(GR)); } catch (e) {} };
+let gBusy = false, gError = '', iabHandles = [], iabProbe = null;
+
+async function wuGet(url) {
+  const r = await plug('CapacitorHttp').request({ method: 'GET', url, responseType: 'text', headers: { 'Cache-Control': 'no-cache' }, connectTimeout: 15000, readTimeout: 45000 });
+  return { status: r.status, html: typeof r.data === 'string' ? r.data : '', url: r.url || url };
+}
+async function wuPost(url, fields) {
+  const body = Object.entries(fields).map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v == null ? '' : v)).join('&');
+  const r = await plug('CapacitorHttp').request({ method: 'POST', url, responseType: 'text', data: body, headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Cache-Control': 'no-cache' }, connectTimeout: 15000, readTimeout: 60000 });
+  return { status: r.status, html: typeof r.data === 'string' ? r.data : '', url: r.url || url };
+}
+const isGradesPage = html => html.includes('gcGradesSemestersRepeater');
+const hiddenFields = doc => { const f = {}; doc.querySelectorAll('input[type=hidden]').forEach(i => { if (i.name) f[i.name] = i.value || ''; }); return f; };
+const cellText = c => (c ? c.textContent : '').replace(/\s+/g, ' ').trim();
+
+function parseGradesDoc(doc) {
+  const links = [...doc.querySelectorAll('a[id$="gcGradesSemesterControl_lbActionLink"]')];
+  const sems = [];
+  for (const a of links) {
+    const key = (a.id.match(/repeaterGrades_(ctl\d+)_/) || [])[1];
+    let card = a.parentElement; for (let i = 0; i < 4 && card && !/Semester/i.test(card.textContent || ''); i++) card = card.parentElement;
+    const lm = ((card ? card.textContent : '') || '').replace(/\s+/g, ' ').match(/Semester\s*\d+\s*[-–]\s*[A-Za-z]+\s*\d{4}\/\d{4}/i);
+    const label = lm ? lm[0] : ('Semester ' + key);
+    const master = doc.querySelector(`table[id$="repeaterGrades_${key}_gcGradesSemesterControl_rgGrades_ctl00"]`);
+    sems.push({ key, label: label.replace(/\s*(Show|Hide|Pokaż|Ukryj)\s*$/i, '').replace(/\s+/g, ' ').trim(), link: a.id.replace(/_/g, '$'), linkName: (a.getAttribute('href') || '').match(/__doPostBack\('([^']+)'/)?.[1] || '', open: !!master, subjects: master ? parseMaster(master) : null });
+  }
+  return sems;
+}
+function parseMaster(master) {
+  const subjects = []; let cur = null;
+  for (const r of master.tBodies[0] ? master.tBodies[0].rows : []) {
+    if (/\brg(Alt)?Row\b/.test(r.className)) {
+      const name = cellText(r.cells[0]), ectsM = cellText(r.cells[1]).match(/(\d+(?:[.,]\d+)?)/);
+      cur = { name, ects: ectsM ? ectsM[1] : '', parts: [] }; subjects.push(cur); continue;
+    }
+    const det = r.querySelector('table[id$="rgGradesDetails_ctl00"]');
+    if (!det || !cur) continue;
+    for (const d of det.tBodies[0] ? det.tBodies[0].rows : []) {
+      const c = d.cells; if (c.length < 13) continue;
+      const cb = c[11] && c[11].querySelector('input[type=checkbox]');
+      cur.parts.push({ form: cellText(c[0]), assess: cellText(c[5]), lecturer: cellText(c[7]), ects: cellText(c[8]), passed: !!(cb && cb.checked), d1: cellText(c[12]), d2: cellText(c[13]), imp: cellText(c[14]) });
+    }
+  }
+  return subjects;
+}
+const finalOf = p => [p.imp, p.d2, p.d1].find(v => gradeNum(v) != null) || p.imp || p.d2 || p.d1 || '';
+const gradeNum = s => { const m = String(s).replace(',', '.').match(/^([2-5](?:\.[05])?)$/); return m ? parseFloat(m[1]) : null; };
+
+async function fetchGrades(manual) {
+  if (!plug('CapacitorHttp') || gBusy) return 'busy';
+  gBusy = true; gError = ''; if (state.view === 'notlar') renderGrades();
+  try {
+    let page = await wuGet(WU_GRADES);
+    if (!isGradesPage(page.html)) { GR.session = 'expired'; saveGR(); return 'login'; }
+    const P = new DOMParser();
+    let doc = P.parseFromString(page.html, 'text/html');
+    let sems = parseGradesDoc(doc);
+    if (!sems.length) throw new Error('parse');
+    for (const s of sems) {
+      if (s.open || !s.linkName) continue;
+      const fields = hiddenFields(doc);
+      fields.__EVENTTARGET = s.linkName; fields.__EVENTARGUMENT = '';
+      page = await wuPost(WU_GRADES, fields);
+      if (!isGradesPage(page.html)) { GR.session = 'expired'; saveGR(); return 'login'; }
+      doc = P.parseFromString(page.html, 'text/html');
+    }
+    sems = parseGradesDoc(doc).map(s => ({ key: s.key, label: s.label, subjects: s.subjects || [] }));
+    const before = new Map();
+    (GR.semesters || []).forEach(s => s.subjects.forEach(sub => sub.parts.forEach(p => before.set(`${s.label}|${sub.name}|${p.form}`, finalOf(p)))));
+    const fresh = [];
+    if (GR.semesters) sems.forEach(s => s.subjects.forEach(sub => sub.parts.forEach(p => { const g = finalOf(p), k = `${s.label}|${sub.name}|${p.form}`; if (g && before.get(k) !== g) fresh.push([sub.name, p.form, g]); })));
+    GR.semesters = sems; GR.fetchedAt = new Date().toISOString(); GR.session = 'ok'; saveGR();
+    if (fresh.length) notifyNow(gt('newGrade'), fresh.slice(0, 4).map(f => gt('newGradeBody', ...f)).join('\n'));
+    return 'ok';
+  } catch (e) {
+    gError = e && e.message === 'parse' ? gt('parseFail') : gt('failed');
+    return 'error';
+  } finally { gBusy = false; renderGrades(); }
+}
+
+async function connectGrades() {
+  const IAB = plug('InAppBrowser');
+  if (!IAB) return;
+  const r = await fetchGrades(false);
+  if (r === 'ok') { toast(gt('connected')); return; }
+  if (r !== 'login') return;
+  for (const h of iabHandles) { try { await h.remove(); } catch (e) {} }
+  iabHandles = [];
+  let done = false;
+  const tryNow = async () => {
+    if (done) return;
+    try { const p = await wuGet(WU_GRADES); if (isGradesPage(p.html)) { done = true; try { await IAB.close(); } catch (e) {} const res = await fetchGrades(false); if (res === 'ok') toast(gt('connected')); } } catch (e) {}
+  };
+  iabHandles.push(await IAB.addListener('browserPageNavigationCompleted', () => { clearTimeout(iabProbe); iabProbe = setTimeout(tryNow, 600); }));
+  iabHandles.push(await IAB.addListener('browserClosed', () => { setTimeout(tryNow, 300); }));
+  toast(gt('loginHint'));
+  await IAB.openInWebView({
+    url: WU_GRADES,
+    options: {
+      showURL: true, showToolbar: true, clearCache: false, clearSessionCache: false, mediaPlaybackRequiresUserAction: false,
+      closeButtonText: lang === 'tr' ? 'Kapat' : 'Close', toolbarPosition: 0, showNavigationButtons: true, leftToRight: false,
+      android: { allowZoom: false, hardwareBack: true, pauseMedia: true, isIsolated: false },
+      iOS: { allowOverScroll: true, enableViewportScale: false, allowInLineMediaPlayback: false, surpressIncrementalRendering: false, viewStyle: 1, animationEffect: 1, allowsBackForwardNavigationGestures: true }
+    }
+  });
+}
+async function disconnectGrades() {
+  GR.semesters = null; GR.fetchedAt = null; GR.session = 'none'; saveGR();
+  try { const CK = plug('CapacitorCookies'); if (CK) await CK.clearCookies({ url: WU }); } catch (e) {}
+  renderGrades(); toast(gt('disconnected'));
+}
+
+function renderRealGrades() {
+  const host = $('#gradeGroups'), status = $('#v-notlar .status');
+  const fmt = iso => { const d = new Date(iso); return `${d.getDate()} ${MONTHS_S[lang][d.getMonth()]}, ${hhmm(d)}`; };
+  status.replaceChildren();
+  const btn = (txt, fn, ghost) => el('button', { class: 'btn sm' + (ghost ? ' ghost' : ''), type: 'button', disabled: gBusy, onclick: fn }, txt);
+  if (!GR.semesters) {
+    status.append(el('p', { style: 'margin:0 0 10px', text: gBusy ? gt('loading') : gt('intro') }));
+    if (gError) status.append(el('p', { style: 'margin:0 0 10px;color:var(--k-exam)', text: gError }));
+    status.append(btn(gt('connect'), connectGrades));
+    $('#v-notlar .avg').hidden = true; host.replaceChildren(); return;
+  }
+  status.append(el('p', { style: 'margin:0 0 10px', text: gBusy ? gt('loading') : gt('updated', fmt(GR.fetchedAt)) }));
+  if (GR.session === 'expired') status.append(el('p', { style: 'margin:0 0 10px;color:var(--k-col)', text: gt('expired') }));
+  if (gError) status.append(el('p', { style: 'margin:0 0 10px;color:var(--k-exam)', text: gError }));
+  status.append(el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
+    GR.session === 'expired' ? btn(gt('reconnect'), connectGrades) : btn(gt('refresh'), () => fetchGrades(true).then(r => { if (r === 'login') renderGrades(); })),
+    btn(gt('disconnect'), disconnectGrades, true)));
+  const nums = GR.semesters.flatMap(s => s.subjects.flatMap(sub => sub.parts.map(p => gradeNum(finalOf(p))))).filter(n => n != null);
+  $('#v-notlar .avg').hidden = !nums.length;
+  $('#avgVal').textContent = nums.length ? fmtNum(nums.reduce((a, b) => a + b, 0) / nums.length, 2) : '—';
+  $('#v-notlar .avg .muted').textContent = gt('avgAll');
+  const color = g => g >= 4.5 ? 'var(--g-top)' : g >= 3.5 ? 'var(--g-mid)' : g >= 3 ? 'var(--g-low)' : 'var(--g-fail)';
+  host.replaceChildren(...GR.semesters.filter(s => s.subjects.length).map(s => el('div', { class: 'sec' },
+    el('div', { class: 'sec-head' }, el('h2', { text: s.label })),
+    el('ul', { class: 'grades' }, s.subjects.map(sub => el('li', { style: 'display:block' },
+      el('p', { style: 'margin:0;font-weight:600;line-height:1.3', text: sub.name }),
+      sub.ects ? el('p', { class: 'small', style: 'margin:0 0 4px', text: gt('ects', sub.ects) }) : null,
+      ...sub.parts.map(p => {
+        const g = finalOf(p), n = gradeNum(g);
+        const badge = el('span', { class: 'g' + (g ? '' : ' none'), text: g ? (n != null ? fmtNum(n, n % 1 ? 1 : 0) : g) : '—' });
+        if (n != null) badge.style.setProperty('--gc', color(n));
+        const extra = [p.assess, p.passed ? gt('passed') : '', p.d2 && p.d1 ? `${p.d1} → ${gt('d2')} ${p.d2}` : '', p.imp ? `${gt('imp')} ${p.imp}` : ''].filter(Boolean).join(', ');
+        return el('div', { style: 'display:flex;align-items:center;gap:12px;padding:6px 0' },
+          el('div', { style: 'flex:1;min-width:0' }, el('p', { style: 'margin:0', text: p.form }), extra ? el('p', { class: 'small', style: 'margin:0', text: extra }) : null), badge);
+      })))))));
+  if (!host.children.length) host.append(el('p', { class: 'empty', text: gt('none') }));
 }
 
 /* ---------- Başlat ---------- */
