@@ -57,7 +57,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--accent)}
 :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:8px}
 .wrap{max-width:560px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg-glass);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);transition:transform .22s ease}
+.top.hide{transform:translateY(calc(-100% - env(safe-area-inset-top,0px)))}
+.top.lift{box-shadow:0 1px 0 var(--line)}
 .top-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:12px}
 .top-title{min-width:0}
 .top-date{margin:0;color:var(--muted);font-size:.875rem}
@@ -1251,26 +1253,193 @@ function renderWeather() {
   } else box.append(ic, el('div', { class: 'wx-body' }, el('p', { class: 'wx-cond', text: t('warsaw') }), el('p', { class: 'wx-sub', text: t(wxState === 'loading' ? 'weatherLoading' : 'weatherOff') })));
 }
 
-/* ---------- Asistan ---------- */
+/* ---------- Asistan ----------
+   1) Plan sorularına uygulama kendisi cevap verir (internetsiz, anında).
+   2) Diğer sorular Google Gemini'ye gider (ücretsiz katman, kendi API anahtarınla).
+      Anahtar yalnızca bu telefonda saklanır; depoya ya da APK'ya yazılmaz.
+   3) Claude içinde açılınca Claude kullanılır. */
+const AI_T = {
+  tr: {
+    keyTitle: 'Gemini ile serbest soru (ücretsiz)', keyLabel: 'Gemini API anahtarı', keyPh: 'AIza…', keySave: 'Kaydet', keyDel: 'Sil',
+    keyHelp: 'aistudio.google.com/apikey adresinden Google hesabınla ücretsiz anahtar al ve buraya yapıştır. Anahtar yalnızca bu telefonda saklanır.',
+    keySaved: 'Anahtar kaydedildi', keyRemoved: 'Anahtar silindi', keyOn: 'Gemini açık: plan dışı sorular Gemini’ye gider.',
+    noteLocal: 'Plan, Zoom, sınav ve tatil sorularını internetsiz cevaplar.', noteClaude: 'Asistan gerçek ders planın, akademik takvim ve etkinliklerinle yanıt verir.',
+    dunno: 'Bunu planından cevaplayamadım. Şunları sorabilirsin: “yarın hangi derslerim var”, “sıradaki ders”, “Computer Graphics zoom linki”, “sınav dönemine kaç gün var”. Serbest sorular için aşağıya Gemini anahtarı ekleyebilirsin.',
+    gemBadKey: 'Gemini anahtarı geçersiz; kontrol edip yeniden kaydet.', gemLimit: 'Gemini’nin ücretsiz limiti doldu; biraz sonra tekrar dene.',
+    gemNet: 'Gemini’ye ulaşılamadı; internet bağlantını kontrol et.', gemErr: 'Gemini yanıt veremedi; tekrar dene.',
+    none: 'ders yok', noClassOn: d => `${d}: dersin yok.`, classesOn: d => `${d}:`, nextIs: 'Sıradaki dersin:', nowIs: 'Şu an derstesin:',
+    endsAt: t => `bitiş ${t}`, inDays: n => n === 0 ? 'bugün' : n === 1 ? 'yarın' : `${n} gün sonra`,
+    zoomOf: n => `${n} Zoom bağlantısı:`, noZoom: n => `${n} yüz yüze, Zoom bağlantısı yok.`, zoomWeek: 'Bu hafta Zoom’daki derslerin:', noZoomWeek: 'Bu hafta Zoom’da dersin yok.',
+    courseNext: (n, d) => `${n}, sıradaki: ${d}`, courseDone: n => `${n} için bu dönemde kalan tarih yok.`,
+    examCourses: 'Sınavlı derslerin (dosyada E işaretli):', myEvents: 'Yaklaşan etkinliklerin:', noEvents: 'Eklediğin yaklaşan bir etkinlik yok.',
+    acad: (title, d, n) => `${title}: ${d} (${n}).`
+  },
+  en: {
+    keyTitle: 'Free-form questions with Gemini (free)', keyLabel: 'Gemini API key', keyPh: 'AIza…', keySave: 'Save', keyDel: 'Remove',
+    keyHelp: 'Get a free key with your Google account at aistudio.google.com/apikey and paste it here. The key is stored only on this phone.',
+    keySaved: 'Key saved', keyRemoved: 'Key removed', keyOn: 'Gemini is on: questions outside your timetable go to Gemini.',
+    noteLocal: 'Answers timetable, Zoom, exam and holiday questions offline.', noteClaude: 'The assistant answers from your real timetable, the academic calendar and your events.',
+    dunno: 'I couldn’t answer that from your timetable. Try: “what classes do I have tomorrow”, “next class”, “Computer Graphics zoom link”, “days until the exam session”. For free-form questions, add a Gemini key below.',
+    gemBadKey: 'The Gemini key is invalid; check it and save it again.', gemLimit: 'Gemini’s free limit is used up; try again a bit later.',
+    gemNet: 'Couldn’t reach Gemini; check your internet connection.', gemErr: 'Gemini couldn’t answer; try again.',
+    none: 'no classes', noClassOn: d => `${d}: no classes.`, classesOn: d => `${d}:`, nextIs: 'Your next class:', nowIs: 'In class now:',
+    endsAt: t => `ends ${t}`, inDays: n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`,
+    zoomOf: n => `${n} Zoom link:`, noZoom: n => `${n} is in person, no Zoom link.`, zoomWeek: 'Your Zoom classes this week:', noZoomWeek: 'No Zoom classes this week.',
+    courseNext: (n, d) => `${n}, next: ${d}`, courseDone: n => `No dates left for ${n} this semester.`,
+    examCourses: 'Your exam courses (marked E in the file):', myEvents: 'Your upcoming events:', noEvents: 'You have no upcoming events added.',
+    acad: (title, d, n) => `${title}: ${d} (${n}).`
+  }
+};
+const at = (k, ...a) => { const v = AI_T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+const LS_GKEY = 'ata-gemini-key';
+const GEMINI_MODEL = 'gemini-2.5-flash';
+let gKey = ''; try { gKey = localStorage.getItem(LS_GKEY) || ''; } catch (e) {}
 let sampleFn = null, aiState = 'loading', aiCtl = null, aiTurns = [], aiBusy = false;
+
 async function initAi() {
   const c = window.claude;
   if (c && typeof c.use === 'function') { try { sampleFn = await c.use('sample'); } catch (e) { sampleFn = null; } }
-  aiState = sampleFn ? 'ready' : 'off'; renderAiState();
+  aiState = 'ready';
+  renderAiState();
 }
 function renderAiState() {
-  const off = aiState === 'off';
-  $('#aiInput').disabled = off; $('#aiSend').disabled = off || aiBusy;
-  $$('#aiSugs .sug').forEach(b => { b.disabled = off || aiBusy; });
-  $('#aiNote').textContent = off ? t('aiOff') : t('aiNote');
+  $('#aiInput').disabled = false; $('#aiSend').disabled = aiBusy;
+  $$('#aiSugs .sug').forEach(b => { b.disabled = aiBusy; });
+  $('#aiNote').textContent = sampleFn ? at('noteClaude') : (gKey ? at('noteLocal') + ' ' + at('keyOn') : at('noteLocal'));
+  renderKeyBox();
+}
+function renderKeyBox() {
+  let box = $('#aiKeyBox');
+  if (sampleFn) { if (box) box.remove(); return; }
+  if (!box) { box = el('details', { id: 'aiKeyBox', style: 'margin-top:10px' }); $('#aiNote').after(box); }
+  const open = box.open;
+  const inp = el('input', { id: 'aiKeyInput', type: 'password', autocomplete: 'off', placeholder: at('keyPh'), 'aria-label': at('keyLabel'), style: 'flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:16px' });
+  inp.value = gKey;
+  box.replaceChildren(
+    el('summary', { style: 'cursor:pointer;font-weight:600;font-size:.9375rem;padding:6px 0', text: at('keyTitle') + (gKey ? ' ✓' : '') }),
+    el('p', { class: 'small', style: 'margin:6px 0 8px', text: at('keyHelp') }),
+    el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, inp,
+      el('button', { class: 'btn sm', type: 'button', onclick: () => { gKey = inp.value.trim(); try { gKey ? localStorage.setItem(LS_GKEY, gKey) : localStorage.removeItem(LS_GKEY); } catch (e) {} toast(at(gKey ? 'keySaved' : 'keyRemoved')); renderAiState(); } }, at('keySave')),
+      gKey ? el('button', { class: 'btn sm ghost', type: 'button', onclick: () => { gKey = ''; try { localStorage.removeItem(LS_GKEY); } catch (e) {} toast(at('keyRemoved')); renderAiState(); } }, at('keyDel')) : null));
+  box.open = open;
 }
 function renderSugs() { $('#aiSugs').replaceChildren(...t('sugs').map(s => el('button', { class: 'sug', type: 'button', onclick: () => ask(s) }, s))); renderAiState(); }
+
+/* --- 1) Yerel cevaplar --- */
+const norm = s => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/[’'`]/g, ' ');
+const has = (q, words) => words.some(w => q.includes(w));
+const DAY_WORDS = [[1, ['pazartesi', 'monday']], [2, ['sali ', 'salı', 'tuesday']], [3, ['carsamba', 'wednesday']], [4, ['persembe', 'thursday']], [5, ['cuma', 'friday']], [6, ['cumartesi', 'saturday']], [0, ['pazar ', 'sunday']]];
+function dayFrom(q) {
+  const now = new Date();
+  if (has(q, ['yarin', 'tomorrow'])) return addDays(now, 1);
+  if (has(q, ['bugun', 'today'])) return now;
+  for (const [dow, words] of DAY_WORDS) if (has(q + ' ', words)) { let d = now; for (let i = 0; i < 7; i++) { d = addDays(now, i); if (d.getDay() === dow) break; } return d; }
+  return null;
+}
+const courseKey = n => norm(n).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+function courseFrom(q) {
+  const names = [...new Set(sched.classes.filter(isMine).map(c => c.name))];
+  let best = null, bestScore = 0;
+  for (const n of names) {
+    const words = courseKey(n).split(' ').filter(w => w.length > 2 && !['and', 'the', 'of', 'ii', 'iii'].includes(w));
+    const hits = words.filter(w => q.includes(w)).length;
+    const score = hits / words.length;
+    if (hits && score > bestScore) { bestScore = score; best = courseKey(n); }
+  }
+  return bestScore >= 0.5 ? best : null;
+}
+const lineOf = c => `${c.start}–${c.end} ${c.name} (${t('ty_' + c.type)}), ${c.zoom && !c.room ? 'Zoom' : placeText(c)}`;
+function nextOccurrence(filter) {
+  const now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+  for (let i = 0; i < 140; i++) {
+    const d = addDays(now, i);
+    for (const c of classesOn(ymd(d)).filter(filter)) if (i > 0 || toMin(c.end) > nm) return { d, c, now: i === 0 && toMin(c.start) <= nm };
+  }
+  return null;
+}
+function localAnswer(q0) {
+  const q = norm(q0) + ' ', now = new Date();
+  const course = courseFrom(q);
+  const wantsZoom = has(q, ['zoom', 'link', 'baglanti', 'online', 'cevrim']);
+  if (course) {
+    const same = c => courseKey(c.name) === course;
+    const n = nextOccurrence(same);
+    const cname = (sched.classes.find(c => isMine(c) && same(c) && c.type === 'L') || sched.classes.find(c => isMine(c) && same(c))).name;
+    if (wantsZoom) {
+      const zc = sched.classes.find(c => isMine(c) && same(c) && c.zoom);
+      return zc ? { text: at('zoomOf', zc.name), zoom: zc } : { text: at('noZoom', cname) };
+    }
+    if (!n) return { text: at('courseDone', cname) };
+    return { text: at('courseNext', n.c.name, `${dayTitle(n.d)}, ${lineOf(n.c)}`) + (n.c.teacher ? `\n${n.c.teacher}` : ''), zoom: n.c.zoom && !n.c.room ? n.c : null };
+  }
+  if (wantsZoom && has(q, ['hafta', 'week'])) {
+    const mon = mondayOf(now), lines = [];
+    for (let i = 0; i < 5; i++) { const d = addDays(mon, i); classesOn(ymd(d)).filter(c => c.zoom && !c.room).forEach(c => lines.push(`${DAYS_S[lang][d.getDay()]} ${c.start}: ${c.name}`)); }
+    return { text: lines.length ? at('zoomWeek') + '\n' + lines.join('\n') : at('noZoomWeek') };
+  }
+  if (has(q, ['siradaki', 'sonraki', 'next', 'simdiki', 'su an', 'now'])) {
+    const n = nextOccurrence(() => true);
+    if (n) return { text: `${n.now ? at('nowIs') : at('nextIs')}\n${dayTitle(n.d)}, ${lineOf(n.c)}`, zoom: n.c.zoom && !n.c.room ? n.c : null };
+  }
+  if (has(q, ['bu hafta', 'this week', 'haftalik'])) {
+    const mon = mondayOf(now), out = [];
+    for (let i = 0; i < 5; i++) { const d = addDays(mon, i), l = classesOn(ymd(d)); out.push(`${dayTitle(d)}: ` + (l.length ? l.map(c => `${c.start} ${c.name}`).join(', ') : (blockOn(ymd(d)) ? blockOn(ymd(d)).title[lang] : at('none')))); }
+    return { text: out.join('\n') };
+  }
+  const acadKinds = [[['butunleme', 'resit', 'poprawk'], 'resit'], [['sinav donem', 'sinav hafta', 'sinav tarih', 'sesja', 'exam session', 'exam week', 'finals', 'final'], 'exam'], [['tatil', 'break', 'holiday', 'ara tatil', 'bayram'], 'break'], [['ders bit', 'derslerin son', 'son ders', 'end of class', 'classes end', 'last day'], 'classesEnd'], [['donem basl', 'semester begin', 'semester start', 'yaz donemi'], 'term']];
+  for (const [words, kind] of acadKinds) if (has(q, words)) {
+    const ds = ymd(now);
+    const cur = ACADEMIC.find(a => a.kind === kind && a.start <= ds && ds <= a.end);
+    const a = cur || ACADEMIC.filter(a => (a.kind === kind || (kind === 'break' && a.kind === 'holiday')) && a.start > ds).sort((x, y) => x.start < y.start ? -1 : 1)[0];
+    if (a) { const range = a.start === a.end ? shortDate(a.start) : `${shortDate(a.start)} – ${shortDate(a.end)}`; return { text: at('acad', a.title[lang], range, at('inDays', Math.max(0, daysBetween(now, parseYmd(a.start))))) }; }
+  }
+  if (has(q, ['sinavli', 'hangi derslerin sinavi', 'exam course', 'which courses have exam'])) {
+    return { text: at('examCourses') + '\n' + [...new Set(sched.classes.filter(c => isMine(c) && c.exam).map(c => c.name))].join('\n') };
+  }
+  if (has(q, ['etkinlik', 'sinavlarim', 'teslim', 'odev', 'yaklasan', 'upcoming', 'my exams', 'deadline', 'event'])) {
+    const td = ymd(now), ev = state.personal.filter(e => e.date >= td).sort((a, b) => (a.date + (a.time || '')) < (b.date + (b.time || '')) ? -1 : 1).slice(0, 8);
+    return { text: ev.length ? at('myEvents') + '\n' + ev.map(e => `${shortDate(e.date)}${e.time ? ' ' + e.time : ''}: ${e.title} (${t('k_' + e.kind)})`).join('\n') : at('noEvents') };
+  }
+  const d = dayFrom(q);
+  if (d && has(q, ['ders', 'class', 'program', 'plan', 'neler', 'ne var', 'what', 'kacta', 'nerede', 'where', 'ilk', 'first'])) {
+    const ds = ymd(d), l = classesOn(ds), title = dayTitle(d);
+    if (!l.length) { const b = blockOn(ds); return { text: b ? `${title}: ${b.title[lang]}` : at('noClassOn', title) }; }
+    if (has(q, ['ilk', 'first'])) return { text: `${title}, ${lineOf(l[0])}`, zoom: l[0].zoom && !l[0].room ? l[0] : null };
+    return { text: at('classesOn', title) + '\n' + l.map(lineOf).join('\n') };
+  }
+  return null;
+}
+
+/* --- 2) Gemini (ücretsiz katman) --- */
+async function askGemini(ctx, turns, signal) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+  const body = {
+    systemInstruction: { parts: [{ text: ctx }] },
+    contents: turns.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+    generationConfig: { temperature: 0.3, maxOutputTokens: 700 }
+  };
+  const headers = { 'Content-Type': 'application/json', 'x-goog-api-key': gKey };
+  let status, data;
+  const Http = plug('CapacitorHttp');
+  try {
+    if (Http) { const r = await Http.request({ method: 'POST', url, headers, data: body, responseType: 'json', connectTimeout: 15000, readTimeout: 60000 }); status = r.status; data = typeof r.data === 'string' ? JSON.parse(r.data) : r.data; }
+    else { const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal }); status = r.status; data = await r.json().catch(() => ({})); }
+  } catch (e) { if (signal && signal.aborted) throw { code: 'cancelled' }; throw { code: 'net' }; }
+  if (status === 400 || status === 401 || status === 403) throw { code: 'key' };
+  if (status === 429) throw { code: 'limit' };
+  if (status < 200 || status >= 300) throw { code: 'err' };
+  const text = ((((data || {}).candidates || [])[0] || {}).content || {}).parts;
+  const out = Array.isArray(text) ? text.map(p => p.text || '').join('').trim() : '';
+  if (!out) throw { code: 'err' };
+  return out;
+}
+
 function buildContext() {
   const now = new Date();
   const lines = [
     'You are the assistant in the student app of Adil Efe Begen (student no. 35480), Computer Engineering, full-time first cycle, semester V (winter 2026/2027), major Application Programming, ATA in Warsaw.',
     `Reply in ${lang === 'tr' ? 'Turkish' : 'English'}. Short and plain, no Markdown. Write course names exactly as in the data; never translate them.`,
-    'Use only the data below. Places: rooms starting with R are at Rejtana 16, rooms starting with O at Olszewska 12; classes without a room are online on Zoom.',
+    'For questions about his classes or dates, use only the data below and say so if it is not there. Places: rooms starting with R are at Rejtana 16, rooms starting with O at Olszewska 12; classes without a room are online on Zoom. For general questions (studying, explaining a topic, Warsaw), answer normally.',
     `Now: ${DAYS.en[now.getDay()]} ${ymd(now)} ${hhmm(now)} (Warsaw).`, '', 'Classes for the next 21 days (his groups only):'
   ];
   for (let i = 0; i < 21; i++) {
@@ -1284,25 +1453,47 @@ function buildContext() {
   if (changes.length) { lines.push('', 'Timetable changes found:'); changes.forEach(ch => lines.push(`${I18N.en['ch_' + ch.kind]}: ${(ch.now || ch.was).name}, ${changeDetail(ch, 'en')}`)); }
   return lines.join('\n');
 }
+
+function showAnswer(text, zoomClass) {
+  $('#aiA').textContent = text;
+  let x = $('#aiX'); if (!x) { x = el('div', { id: 'aiX', style: 'margin-top:10px' }); $('#aiA').after(x); }
+  x.replaceChildren(); if (zoomClass) x.append(zoomBtn(zoomClass, true));
+}
 async function ask(q) {
   q = (q || '').trim();
-  if (!q || aiBusy || aiState !== 'ready') return;
-  $('#aiInput').value = ''; aiBusy = true; renderAiState();
+  if (!q || aiBusy) return;
+  $('#aiInput').value = '';
+  $('#aiOut').hidden = false; $('#aiQ').textContent = q;
+  if (!sampleFn) {
+    const local = localAnswer(q);
+    if (local) { showAnswer(local.text, local.zoom); return; }
+    if (!gKey) { showAnswer(at('dunno')); const b = $('#aiKeyBox'); if (b) b.open = true; return; }
+  }
+  aiBusy = true; renderAiState();
   aiCtl = new AbortController();
-  const a = $('#aiA'); $('#aiOut').hidden = false; $('#aiQ').textContent = q; a.textContent = t('thinking'); $('#aiStop').hidden = false;
+  showAnswer(t('thinking')); $('#aiStop').hidden = false;
   aiTurns.push({ role: 'user', content: q });
   try {
-    const res = await sampleFn([{ role: 'user', content: buildContext() }, ...aiTurns], { signal: aiCtl.signal, cache: false, modelTier: 'quick', onText: ({ text }) => { a.textContent = text; } });
-    a.textContent = res.text; aiTurns.push({ role: 'assistant', content: res.text }); if (aiTurns.length > 6) aiTurns = aiTurns.slice(-6);
+    let text;
+    if (sampleFn) {
+      const res = await sampleFn([{ role: 'user', content: buildContext() }, ...aiTurns], { signal: aiCtl.signal, cache: false, modelTier: 'quick', onText: ({ text }) => { $('#aiA').textContent = text; } });
+      text = res.text;
+    } else text = await askGemini(buildContext(), aiTurns, aiCtl.signal);
+    showAnswer(text);
+    aiTurns.push({ role: 'assistant', content: text }); if (aiTurns.length > 6) aiTurns = aiTurns.slice(-6);
   } catch (e) {
     aiTurns.pop();
     const code = e && e.code;
-    if (code === 'cancelled') a.textContent = (e && e.text) || '';
-    else if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(code)) { aiState = 'off'; a.textContent = t('aiOff'); }
-    else if (code === 'rate_limited') a.textContent = t(e.reason === 'usage_limit' ? 'aiLimit' : 'aiBusy');
-    else if (code === 'session_expired') a.textContent = t('aiSession');
-    else if (code === 'refused') a.textContent = t('aiRefused');
-    else a.textContent = ((e && e.text) ? e.text + '\n\n' : '') + t('aiError');
+    if (code === 'cancelled') showAnswer((e && e.text) || '');
+    else if (code === 'key') showAnswer(at('gemBadKey'));
+    else if (code === 'limit') showAnswer(at('gemLimit'));
+    else if (code === 'net') showAnswer(at('gemNet'));
+    else if (code === 'err') showAnswer(at('gemErr'));
+    else if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(code)) { sampleFn = null; showAnswer(at('dunno')); }
+    else if (code === 'rate_limited') showAnswer(t(e.reason === 'usage_limit' ? 'aiLimit' : 'aiBusy'));
+    else if (code === 'session_expired') showAnswer(t('aiSession'));
+    else if (code === 'refused') showAnswer(t('aiRefused'));
+    else showAnswer(((e && e.text) ? e.text + '\n\n' : '') + t('aiError'));
   } finally { aiBusy = false; aiCtl = null; $('#aiStop').hidden = true; renderAiState(); }
 }
 $('#aiForm').addEventListener('submit', e => { e.preventDefault(); ask($('#aiInput').value); });
@@ -1377,6 +1568,22 @@ function show(v) {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+{
+  const bar = $('.top');
+  let lastY = window.scrollY, ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY, dy = y - lastY;
+      if (y < 8) bar.classList.remove('hide');
+      else if (dy > 6) bar.classList.add('hide');
+      else if (dy < -6) bar.classList.remove('hide');
+      bar.classList.toggle('lift', y > 8);
+      if (Math.abs(dy) > 6 || y < 8) lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+}
 
 /* =====================================================================
    ANDROID: saatlik kontrol, PDF okuma, ders hatırlatmaları
@@ -1494,7 +1701,6 @@ initWeek();
 state.personal = loadLocal();
 applyStatic(); renderGroups('#groupList'); renderAll(); renderGrades(); renderMail(); renderWeather(); renderSugs(); setSync('local');
 show(location.hash.slice(1));
-if (!window.claude) $('#aiSec').hidden = true;
 connectCloud(); initAi(); loadWeather(); nativeInit();
 let lastDay = ymd(start);
 setInterval(() => {
