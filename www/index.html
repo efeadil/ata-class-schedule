@@ -730,12 +730,12 @@ const I18N = {
     weekOf: (w, n) => `Ders haftası ${w} / ${n}`, half1: 'dönemin ilk yarısı', half2: 'dönemin ikinci yarısı',
     nowRange: (s, e) => `Şu an: ${s} (bitiş ${e})`, inDays: n => n === 0 ? 'bugün' : n === 1 ? 'yarın' : `${n} gün`,
     examCourses: 'Sınavlı dersler (dosyada E işaretli)',
-    changesTitle: 'Ders planın güncellendi', changesSub: n => `${n} değişiklik bulundu`, seen: 'Gördüm',
+    changesTitle: 'Ders planın güncellendi', changesSub: n => sched.test ? `${n} değişiklik (test, gerçek değil)` : `${n} değişiklik bulundu`, seen: 'Gördüm',
     ch_room: 'Salon değişti', ch_time: 'Saat değişti', ch_dates: 'Tarihler değişti', ch_cancelled: 'Kaldırıldı', ch_added: 'Yeni ders',
     datesAdded: 'eklenen', datesRemoved: 'çıkarılan',
     sourceTitle: 'Plan kaynağı', srcFile: 'Dosya', srcModified: 'Dosyanın son değişikliği', srcRead: 'Okunma',
     autoNote: 'Her açılışta plan bu dosyadan gelir. Dosya değiştiğinde neyin değiştiği burada ve Bugün sayfasında görünür.',
-    checkNow: 'Şimdi kontrol et', checking: 'Kontrol ediliyor…', checkFailed: 'Kontrol edilemedi; internet bağlantını kontrol et.', noChange: 'Plan güncel, değişiklik yok.', lastChecked: 'Son kontrol', statusError: 'Son kontrol başarısız oldu.', autoNoteNative: 'Uygulama dosyayı her saat kontrol eder. Dosya değişirse bildirim gelir, plan kendini günceller ve neyin değiştiği burada görünür.', remTitle: n => `10 dk sonra: ${n}`, remBody: (s, p) => `Saat ${s}, ${p}`, notifChanged: 'AI V.pdf değişti, plan güncellendi.', runTest: 'Değişiklik testini çalıştır', resetPlan: 'Gerçek plana dön',
+    checkNow: 'Şimdi kontrol et', checking: 'Kontrol ediliyor…', checkFailed: 'Kontrol edilemedi; internet bağlantını kontrol et.', noChange: 'Plan güncel, değişiklik yok.', lastChecked: 'Son kontrol', statusError: 'Son kontrol başarısız oldu.', autoNoteNative: 'Uygulama dosyayı her saat kontrol eder. Dosya değişirse bildirim gelir, plan kendini günceller ve neyin değiştiği burada görünür.', remTitle: n => `10 dk sonra: ${n}`, remBody: (s, p) => `Saat ${s}, ${p}`, notifChanged: 'AI V.pdf değişti, plan güncellendi.', runTest: 'Değişiklik testini çalıştır (örnek)', resetPlan: 'Gerçek plana dön',
     updatedToast: n => `Ders planın güncellendi: ${n} değişiklik`, resetToast: 'Gerçek plana dönüldü',
     onlyMine: 'Yalnızca benim gruplarım', yourGroups: 'Grupların', thisWeek: 'Bu hafta',
     noClassesDay: 'Bu gün dersin yok.', nClasses: n => `${n} ders`, langNote: 'Dil dersi (English) bu dosyada yok; ayrı bir plandan gelecek.',
@@ -787,12 +787,12 @@ const I18N = {
     weekOf: (w, n) => `Teaching week ${w} of ${n}`, half1: 'first half of the semester', half2: 'second half of the semester',
     nowRange: (s, e) => `Now: ${s} (ends ${e})`, inDays: n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`,
     examCourses: 'Exam courses (marked E in the file)',
-    changesTitle: 'Your timetable was updated', changesSub: n => `${n} ${n === 1 ? 'change' : 'changes'} found`, seen: 'Got it',
+    changesTitle: 'Your timetable was updated', changesSub: n => sched.test ? `${n} ${n === 1 ? 'change' : 'changes'} (test, not real)` : `${n} ${n === 1 ? 'change' : 'changes'} found`, seen: 'Got it',
     ch_room: 'Room changed', ch_time: 'Time changed', ch_dates: 'Dates changed', ch_cancelled: 'Removed', ch_added: 'New class',
     datesAdded: 'added', datesRemoved: 'removed',
     sourceTitle: 'Timetable source', srcFile: 'File', srcModified: 'File last changed', srcRead: 'Read',
     autoNote: 'The timetable comes from this file. When the file changes, what changed shows up here and on Today.',
-    checkNow: 'Check now', checking: 'Checking…', checkFailed: 'Couldn’t check; check your internet connection.', noChange: 'Timetable is up to date.', lastChecked: 'Last checked', statusError: 'The last check failed.', autoNoteNative: 'The app checks the file every hour. If it changes, you get a notification, the timetable updates itself and the changes show here.', remTitle: n => `In 10 min: ${n}`, remBody: (s, p) => `At ${s}, ${p}`, notifChanged: 'AI V.pdf changed, timetable updated.', runTest: 'Run a change test', resetPlan: 'Back to the real timetable',
+    checkNow: 'Check now', checking: 'Checking…', checkFailed: 'Couldn’t check; check your internet connection.', noChange: 'Timetable is up to date.', lastChecked: 'Last checked', statusError: 'The last check failed.', autoNoteNative: 'The app checks the file every hour. If it changes, you get a notification, the timetable updates itself and the changes show here.', remTitle: n => `In 10 min: ${n}`, remBody: (s, p) => `At ${s}, ${p}`, notifChanged: 'AI V.pdf changed, timetable updated.', runTest: 'Run a change test (sample)', resetPlan: 'Back to the real timetable',
     updatedToast: n => `Timetable updated: ${n} ${n === 1 ? 'change' : 'changes'}`, resetToast: 'Real timetable restored',
     onlyMine: 'Only my groups', yourGroups: 'Your groups', thisWeek: 'This week',
     noClassesDay: 'No classes for you on this day.', nClasses: n => `${n} ${n === 1 ? 'class' : 'classes'}`, langNote: 'The English class isn’t in this file; it will come from a separate timetable.',
@@ -871,20 +871,26 @@ function railFor(ds, onlyMine) {
   return items.sort((a, b) => byTime(a.c, b.c));
 }
 function diffSchedules(oldList, newList) {
+  // The file can hold several rows with the same day, start, group and course
+  // (e.g. a normal lab plus a one-off longer session). Pair each old row with
+  // its closest new row instead of the last one with the same key.
   const o = oldList.filter(isMine), n = newList.filter(isMine);
   const ident = c => [c.day, c.start, c.type, c.group, c.name].join('|');
-  const nMap = new Map(n.map(c => [ident(c), c])), seen = new Set(), out = [];
-  for (const c of o) {
-    const m = nMap.get(ident(c));
+  const sig = c => [c.end, c.room, allDates(c).join(',')].join('|');
+  const used = new Set(), out = [], rest = [];
+  for (const c of o) { const m = n.find(x => !used.has(x) && ident(x) === ident(c) && sig(x) === sig(c)); if (m) used.add(m); else rest.push(c); }
+  for (const c of rest) {
+    const cands = n.filter(x => !used.has(x) && ident(x) === ident(c));
+    const m = cands.find(x => x.end === c.end && x.room === c.room) || cands.find(x => x.end === c.end) || cands.find(x => x.room === c.room) || cands[0];
     if (!m) { out.push({ kind: 'cancelled', was: c }); continue; }
-    seen.add(m);
+    used.add(m);
     if (m.room !== c.room) out.push({ kind: 'room', now: m, was: c });
     if (m.end !== c.end) out.push({ kind: 'time', now: m, was: c });
     const a = allDates(c), b = allDates(m);
     const added = b.filter(x => !a.includes(x)), removed = a.filter(x => !b.includes(x));
     if (added.length || removed.length) out.push({ kind: 'dates', now: m, was: c, added, removed });
   }
-  n.filter(c => !seen.has(c)).forEach(c => out.push({ kind: 'added', now: c }));
+  n.filter(c => !used.has(c)).forEach(c => out.push({ kind: 'added', now: c }));
   return out;
 }
 function applySchedule(next) {
@@ -899,10 +905,11 @@ function runChangeTest() {
     if (c.name === 'SOFTWARE ENGINEERING' && c.start === '17:10') return { ...c, spec: c.spec.filter(d => d !== '2026-12-14') };
     return c;
   }).concat([{ id: 'test1', day: 5, start: '15:20', end: '17:00', group: 'AI V A', name: 'Computer Networks II', type: 'lab', spec: ['2026-12-18'], teacher: FIG, room: 'O 21', zoom: '', exam: false }]);
+  sched.test = true;
   const ch = applySchedule(next);
   renderAll(); toast(t('updatedToast', ch.length));
 }
-function resetPlan() { sched.classes = CLASSES_V1; sched.prev = null; sched.version = 1; changes = []; changeMap = new Map(); changesUnseen = false; renderAll(); toast(t('resetToast')); }
+function resetPlan() { sched.test = false; sched.classes = CLASSES_V1; sched.prev = null; sched.version = 1; changes = []; changeMap = new Map(); changesUnseen = false; renderAll(); toast(t('resetToast')); }
 function changeDetail(ch, L = lang) {
   const c = ch.now || ch.was, D = i => Dn(i, L);
   const sd = s => { const d = parseYmd(s); return `${d.getDate()}.${pad(d.getMonth() + 1)}`; };
