@@ -1,0 +1,31 @@
+✔ Adding native android project in android in 35.77ms
+✔ add in 36.55ms
+✔ Copying web assets from www to android/app/src/main/assets/public in 5.53ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 2.31ms
+✔ copy android in 16.98ms
+✔ Updating Android plugins in 1.24ms
+[info] Found 4 Capacitor plugins for android:
+       @capacitor/background-runner@4.1.0
+       @capacitor/browser@9.0.2
+       @capacitor/local-notifications@9.0.0
+       @capacitor/inappbrowser@5.0.0
+✔ update android in 25.36ms
+✔ Syncing Gradle in 206.64μs
+[success] android platform added!
+Follow the Developer Workflow guide to get building:
+https://capacitorjs.com/docs/basics/workflow
+✔ Copying web assets from www to android/app/src/main/assets/public in 9.10ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 721.37μs
+✔ copy android in 17.62ms
+✔ Updating Android plugins in 978.29μs
+[info] Found 4 Capacitor plugins for android:
+       @capacitor/background-runner@4.1.0
+       @capacitor/browser@9.0.2
+       @capacitor/local-notifications@9.0.0
+       @capacitor/inappbrowser@5.0.0
+✔ update android in 28.01ms
+[info] Sync finished in 0.065s
+4:    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+41:    <uses-permission android:name="android.permission.INTERNET" />
+57:    compileOnly files('src/main/libs/android-js-engine-release.aar')
+34:    implementation files('libs/android-js-engine-release.aar')

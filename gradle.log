@@ -1,0 +1,250 @@
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :capacitor-android:preBuild UP-TO-DATE
+> Task :capacitor-android:preDebugBuild UP-TO-DATE
+> Task :capacitor-android:processDebugNavigationResources
+> Task :capacitor-background-runner:preBuild UP-TO-DATE
+> Task :capacitor-background-runner:preDebugBuild UP-TO-DATE
+> Task :capacitor-background-runner:processDebugNavigationResources
+> Task :capacitor-browser:preBuild UP-TO-DATE
+> Task :capacitor-browser:preDebugBuild UP-TO-DATE
+> Task :capacitor-browser:processDebugNavigationResources
+> Task :capacitor-inappbrowser:preBuild UP-TO-DATE
+> Task :capacitor-inappbrowser:preDebugBuild UP-TO-DATE
+> Task :capacitor-inappbrowser:processDebugNavigationResources
+> Task :capacitor-local-notifications:preBuild UP-TO-DATE
+> Task :capacitor-local-notifications:preDebugBuild UP-TO-DATE
+> Task :capacitor-local-notifications:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :capacitor-android:generateDebugResources
+> Task :capacitor-android:packageDebugResources
+> Task :capacitor-background-runner:generateDebugResources
+> Task :capacitor-android:javaPreCompileDebug
+> Task :capacitor-android:parseDebugLocalResources
+> Task :app:parseDebugLocalResources
+> Task :capacitor-background-runner:packageDebugResources
+> Task :capacitor-background-runner:javaPreCompileDebug
+> Task :capacitor-browser:generateDebugResources
+> Task :capacitor-background-runner:parseDebugLocalResources
+> Task :app:generateDebugRFile
+> Task :capacitor-android:generateDebugRFile
+> Task :capacitor-browser:packageDebugResources
+> Task :capacitor-android:compileDebugKotlin NO-SOURCE
+
+> Task :capacitor-android:compileDebugJavaWithJavac
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :capacitor-background-runner:generateDebugRFile
+> Task :capacitor-browser:javaPreCompileDebug
+> Task :capacitor-inappbrowser:generateDebugResources
+> Task :capacitor-browser:parseDebugLocalResources
+> Task :capacitor-inappbrowser:packageDebugResources
+> Task :capacitor-android:bundleLibCompileToJarDebug
+> Task :capacitor-browser:generateDebugRFile
+> Task :capacitor-browser:compileDebugKotlin NO-SOURCE
+> Task :capacitor-browser:compileDebugJavaWithJavac
+> Task :capacitor-browser:bundleLibCompileToJarDebug
+> Task :capacitor-inappbrowser:javaPreCompileDebug
+> Task :capacitor-local-notifications:generateDebugResources
+> Task :capacitor-inappbrowser:parseDebugLocalResources
+> Task :capacitor-local-notifications:packageDebugResources
+> Task :capacitor-inappbrowser:generateDebugRFile
+> Task :capacitor-local-notifications:javaPreCompileDebug
+> Task :capacitor-local-notifications:parseDebugLocalResources
+> Task :capacitor-local-notifications:generateDebugRFile
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :capacitor-android:generateDebugAssets UP-TO-DATE
+> Task :capacitor-android:mergeDebugAssets
+> Task :capacitor-background-runner:generateDebugAssets UP-TO-DATE
+> Task :capacitor-background-runner:mergeDebugAssets
+> Task :capacitor-browser:generateDebugAssets UP-TO-DATE
+> Task :capacitor-browser:mergeDebugAssets
+> Task :capacitor-inappbrowser:generateDebugAssets UP-TO-DATE
+> Task :capacitor-inappbrowser:mergeDebugAssets
+> Task :capacitor-local-notifications:generateDebugAssets UP-TO-DATE
+> Task :capacitor-local-notifications:mergeDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :capacitor-android:processDebugJavaRes
+> Task :capacitor-browser:processDebugJavaRes NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :capacitor-inappbrowser:compileDebugKotlin
+> Task :capacitor-background-runner:compileDebugKotlin
+> Task :capacitor-local-notifications:compileDebugKotlin
+> Task :capacitor-background-runner:compileDebugJavaWithJavac NO-SOURCE
+> Task :capacitor-background-runner:bundleLibCompileToJarDebug
+> Task :capacitor-inappbrowser:compileDebugJavaWithJavac NO-SOURCE
+> Task :capacitor-inappbrowser:bundleLibCompileToJarDebug
+> Task :capacitor-local-notifications:compileDebugJavaWithJavac NO-SOURCE
+> Task :capacitor-local-notifications:bundleLibCompileToJarDebug
+> Task :capacitor-background-runner:processDebugJavaRes
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :capacitor-inappbrowser:processDebugJavaRes
+> Task :capacitor-local-notifications:processDebugJavaRes
+> Task :capacitor-background-runner:bundleLibRuntimeToDirDebug
+> Task :capacitor-browser:bundleLibRuntimeToDirDebug
+> Task :capacitor-local-notifications:bundleLibRuntimeToDirDebug
+> Task :app:mergeExtDexDebug
+> Task :capacitor-inappbrowser:bundleLibRuntimeToDirDebug
+> Task :capacitor-android:writeDebugAarMetadata
+> Task :capacitor-background-runner:writeDebugAarMetadata
+> Task :capacitor-browser:writeDebugAarMetadata
+> Task :capacitor-inappbrowser:writeDebugAarMetadata
+> Task :capacitor-android:bundleLibRuntimeToDirDebug
+> Task :capacitor-local-notifications:writeDebugAarMetadata
+> Task :app:mergeDebugJavaResource
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :capacitor-android:extractDeepLinksDebug
+> Task :capacitor-background-runner:extractDeepLinksDebug
+> Task :capacitor-android:processDebugManifest
+> Task :capacitor-background-runner:processDebugManifest
+> Task :capacitor-browser:extractDeepLinksDebug
+> Task :app:mergeLibDexDebug
+> Task :capacitor-inappbrowser:extractDeepLinksDebug
+> Task :capacitor-browser:processDebugManifest
+> Task :capacitor-local-notifications:extractDeepLinksDebug
+> Task :capacitor-inappbrowser:processDebugManifest
+> Task :capacitor-android:mapDebugSourceSetPaths
+> Task :capacitor-local-notifications:processDebugManifest
+> Task :app:mergeDebugResources
+> Task :capacitor-android:compileDebugLibraryResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :capacitor-background-runner:mapDebugSourceSetPaths
+> Task :capacitor-background-runner:compileDebugLibraryResources
+> Task :app:processDebugManifestForPackage
+> Task :capacitor-browser:mapDebugSourceSetPaths
+> Task :capacitor-browser:compileDebugLibraryResources
+> Task :capacitor-inappbrowser:mapDebugSourceSetPaths
+> Task :capacitor-inappbrowser:compileDebugLibraryResources
+> Task :capacitor-local-notifications:mapDebugSourceSetPaths
+> Task :capacitor-local-notifications:compileDebugLibraryResources
+> Task :app:mergeDebugJniLibFolders
+> Task :capacitor-android:mergeDebugJniLibFolders
+> Task :capacitor-android:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-android:copyDebugJniLibsProjectOnly
+> Task :capacitor-background-runner:mergeDebugJniLibFolders
+> Task :capacitor-background-runner:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-background-runner:copyDebugJniLibsProjectOnly
+> Task :capacitor-browser:mergeDebugJniLibFolders
+> Task :capacitor-browser:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-browser:copyDebugJniLibsProjectOnly
+> Task :capacitor-inappbrowser:mergeDebugJniLibFolders
+> Task :capacitor-inappbrowser:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-inappbrowser:copyDebugJniLibsProjectOnly
+> Task :capacitor-local-notifications:mergeDebugJniLibFolders
+> Task :capacitor-local-notifications:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-local-notifications:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libJSEngine.so, libandroid_js_engine.so. Run with --info option to learn more.
+
+> Task :capacitor-android:checkDebugAarMetadata
+> Task :capacitor-android:stripDebugDebugSymbols NO-SOURCE
+> Task :app:processDebugResources
+> Task :capacitor-android:copyDebugJniLibsProjectAndLocalJars
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :capacitor-android:extractDebugAnnotations
+> Task :capacitor-android:extractDeepLinksForAarDebug
+> Task :capacitor-android:mergeDebugGeneratedProguardFiles
+> Task :capacitor-android:mergeDebugConsumerProguardFiles
+> Task :capacitor-android:prepareDebugArtProfile
+> Task :capacitor-android:prepareLintJarForPublish
+> Task :capacitor-android:mergeDebugJavaResource
+> Task :capacitor-background-runner:checkDebugAarMetadata
+> Task :capacitor-android:syncDebugLibJars
+> Task :capacitor-android:bundleDebugAar
+> Task :capacitor-android:assembleDebug
+> Task :capacitor-background-runner:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-background-runner:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-background-runner:extractDebugAnnotations
+> Task :capacitor-background-runner:extractDeepLinksForAarDebug
+> Task :capacitor-background-runner:mergeDebugGeneratedProguardFiles
+> Task :capacitor-background-runner:mergeDebugConsumerProguardFiles
+> Task :capacitor-background-runner:prepareDebugArtProfile
+> Task :capacitor-background-runner:prepareLintJarForPublish
+> Task :capacitor-background-runner:mergeDebugJavaResource
+> Task :capacitor-browser:checkDebugAarMetadata
+> Task :capacitor-background-runner:syncDebugLibJars
+> Task :capacitor-background-runner:bundleDebugAar
+> Task :capacitor-background-runner:assembleDebug
+> Task :capacitor-browser:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-browser:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-browser:extractDebugAnnotations
+> Task :capacitor-browser:extractDeepLinksForAarDebug
+> Task :capacitor-browser:mergeDebugGeneratedProguardFiles
+> Task :capacitor-browser:mergeDebugConsumerProguardFiles
+> Task :capacitor-browser:prepareDebugArtProfile
+> Task :capacitor-browser:prepareLintJarForPublish
+> Task :capacitor-browser:mergeDebugJavaResource
+> Task :capacitor-inappbrowser:checkDebugAarMetadata
+> Task :capacitor-browser:syncDebugLibJars
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :capacitor-browser:bundleDebugAar
+> Task :capacitor-browser:assembleDebug
+> Task :capacitor-inappbrowser:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-inappbrowser:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-inappbrowser:extractDebugAnnotations
+> Task :capacitor-inappbrowser:extractDeepLinksForAarDebug
+> Task :capacitor-inappbrowser:mergeDebugGeneratedProguardFiles
+> Task :capacitor-inappbrowser:mergeDebugConsumerProguardFiles
+> Task :capacitor-inappbrowser:prepareDebugArtProfile
+> Task :capacitor-inappbrowser:prepareLintJarForPublish
+> Task :capacitor-inappbrowser:mergeDebugJavaResource
+> Task :capacitor-local-notifications:checkDebugAarMetadata
+> Task :capacitor-inappbrowser:syncDebugLibJars
+> Task :capacitor-inappbrowser:bundleDebugAar
+> Task :capacitor-inappbrowser:assembleDebug
+> Task :capacitor-local-notifications:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-local-notifications:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-local-notifications:extractDebugAnnotations
+> Task :capacitor-local-notifications:extractDeepLinksForAarDebug
+> Task :capacitor-local-notifications:mergeDebugGeneratedProguardFiles
+> Task :capacitor-local-notifications:mergeDebugConsumerProguardFiles
+> Task :capacitor-local-notifications:prepareDebugArtProfile
+> Task :capacitor-local-notifications:prepareLintJarForPublish
+> Task :capacitor-local-notifications:mergeDebugJavaResource
+> Task :capacitor-local-notifications:syncDebugLibJars
+> Task :capacitor-local-notifications:bundleDebugAar
+> Task :capacitor-local-notifications:assembleDebug
+
+[Incubating] Problems report is available at: file:///home/runner/work/ata-class-schedule/ata-class-schedule/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 55s
+179 actionable tasks: 179 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html

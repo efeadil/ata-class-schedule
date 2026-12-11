@@ -1,0 +1,34 @@
+
+> ata-class-schedule@1.0.0 test:parse
+> node ci/parse-test.mjs
+
+HTTP 200 etag "33a91d1259cfcb2ec061cdf51b66d61d" last-modified Thu, 26 Nov 2026 10:36:13 GMT
+Warning: TT: undefined function: 32
+rows 58 mine 27
+1 | 08:00 | 09:40 | AI V | AUTOMATION AND ROBOTIZATION | L | 26.10,9.11 | dr inż. R Nowicki |  | zoom | E
+1 | 09:50 | 11:30 | AI V | AUTOMATION AND ROBOTIZATION | L | 5.10,12.10,19.10,26.10,9.11 | dr inż. R Nowicki |  | zoom | E
+1 | 11:40 | 13:20 | AI V | COMPUTER NETWORKS II | L | S | mgr inż. K. Figurski |  | zoom | E
+1 | 17:10 | 18:50 | AI V | SOFTWARE ENGINEERING | L | 5.10,12.10,19.10,26.10,9.11,30.11,7.12,14.12,21.12,11.01,18.01,25.01 | dr hab. M. Paprzycki |  | zoom | E
+1 | 08:00 | 11:30 | AI V | SOFTWARE ENGINEERING | L | 30.11 | dr hab. M. Paprzycki |  | zoom | E
+1 | 19:00 | 20:55 | AI V | COMPUTER GRAPHICS | L | 5.10,12.10,19.10,26.10,9.11,16.11,7.12,14.12,21.12,11.01,18.01,25.01 | mgr inż. A. Klimek |  | zoom 
+2 | 08:00 | 09:40 | AI V | SYSTEM AND NETWORK SECURITY | L | W | dr inż. T. Kisielewicz |  | zoom 
+2 | 13:30 | 15:10 | AI V | ELECTRICAL ENGINEERNG AND ELECTRONICS | L | S | dr inż. T. Kisielewicz |  | zoom | E
+2 | 15:20 | 17:05 | AI V | BASICS OF ARTIFICIAL INTELLIGANCE | L | 6.10,13.10,20.10,27.10,10.11,17.11,1.12,8.12,15.12,22.12,12.01,19.01,26.01 | dr inż. T. Kisielewicz |  | zoom 
+2 | 17:10 | 18:50 | AI V AP | DESTKOP APPLICATION PROGRAMMING I | L | W | dr inż. K. Struniawski |  | zoom 
+2 | 19:00 | 20:40 | AI V AP | MOBILE APPLICATION PROGRAMMING II | L | W | dr inż. K. Struniawski |  | zoom 
+3 | 17:10 | 18:50 | AI V A | Computer Graphics | lab | 7.10,21.10,28.10,4.11,18.11 | mgr inż. A. Klimek | R 32  
+3 | 13:30 | 15:10 | AI V A | System and Network Security | lab | F | dr inż. T. Kisielewicz | R 14 B  
+3 | 11:20 | 13:20 | AI V 01 | Electrical Engineering and Electronics | a | 14.10,21.10,28.10,4.11,18.11 | dr inż. T. Kisielewicz | R 23  
+3 | 13:30 | 15:10 | AI V 01 | Basics of Artificial Intelligence | a | S | dr inż. T. Kisielewicz | R 32  
+3 | 17:10 | 19:10 | AI V 01 | Electrical Engineering and Electronics | a | 23.12 | dr inż. T. Kisielewicz | R 23  
+3 | 17:10 | 20:40 | AI V A | Computer Graphics | lab | 16.12 | mgr inż. A. Klimek | R 14 B  
+4 | 09:50 | 11:30 | AI V A | Automation and Robotization | lab | 8.10,15.10,22.10,29.10,5.11,19.11 | dr inż. R Nowicki | O 22  
+4 | 11:40 | 13:20 | AI V A | Databases II | lab | F | mgr inż. A. Wocial | R 14 B  
+4 | 13:30 | 15:10 | AI V A | Computer Networks II | lab | S | mgr inż. K. Figurski | O 21  
+4 | 15:20 | 17:05 | AI V A | Electrical Engineering and Electronics | lab | S | dr inż. T. Kisielewicz | R 23  
+5 | 09:50 | 11:30 | AI V A | Automation and Robotization | lab | 6.11 | dr inż. R Nowicki | O 21  
+5 | 09:50 | 11:30 | AI V A | Software Engineering | lab | F | dr inż. K. Struniawski | R 14 B  
+5 | 11:40 | 13:20 | AI V | DATABASES II | L | F | mgr inż. A. Wocial | R 14 A  | E
+5 | 09:50 | 11:30 | AI V AP D | Mobile Application Programming II | p | S | dr inż. K. Struniawski | R 41  
+5 | 13:30 | 15:10 | AI V AP D | Desktop Application Programming I | lab | S | dr inż. K. Struniawski | R 41  
+5 | 19:00 | 20:30 | AI V | BASICS OF ARTIFICIAL INTELLIGANCE | L | 27.11 | dr inż. T. Kisielewicz | R 25  
