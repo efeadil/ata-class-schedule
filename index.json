@@ -1,0 +1,1009 @@
+{
+ "term": "Schedules of classes_winter semester 2026_2027",
+ "checkedAt": "2026-12-11T13:08:56.318136+00:00",
+ "files": {
+  "Computer Engineering/AI III.pdf": {
+   "etag": "8ba45e0f2f4bb41e8cb676c461e60d26",
+   "modified": "2026-12-07T08:52:27.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "computer-engineering-ai-iii.json",
+   "rows": 24,
+   "faculty": "Engineering and Management",
+   "program": "Computer Engineering",
+   "code": "AI III",
+   "groups": [
+    "AI III",
+    "AI III 01",
+    "AI III 02",
+    "AI III P",
+    "AZ III",
+    "AZ IV"
+   ]
+  },
+  "Computer Engineering/AI V.pdf": {
+   "etag": "33a91d1259cfcb2ec061cdf51b66d61d",
+   "modified": "2026-11-26T10:36:13.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "computer-engineering-ai-v.json",
+   "rows": 58,
+   "faculty": "Engineering and Management",
+   "program": "Computer Engineering",
+   "code": "AI V",
+   "groups": [
+    "AI V",
+    "AI V 01",
+    "AI V 02",
+    "AI V A",
+    "AI V AP",
+    "AI V AP D",
+    "AI V AP E",
+    "AI V B",
+    "AI V C",
+    "AI V CYB."
+   ]
+  },
+  "Computer Engineering/AI VI.pdf": {
+   "etag": "5ab4fac1aa44bc01052e37428dbf2842",
+   "modified": "2026-11-26T10:36:58.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "computer-engineering-ai-vi.json",
+   "rows": 8,
+   "faculty": "Engineering and Management",
+   "program": "Computer Engineering",
+   "code": "AI VI",
+   "groups": [
+    "AI VI AP"
+   ]
+  },
+  "Computer Engineering/AI IV.pdf": {
+   "etag": "87b02658447f761eb806d094cabb5059",
+   "modified": "2026-12-09T12:19:11.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "computer-engineering-ai-iv.json",
+   "rows": 26,
+   "faculty": "Engineering and Management",
+   "program": "Computer Engineering",
+   "code": "AI IV",
+   "groups": [
+    "AI IV",
+    "AI IV 01",
+    "AI IV 02",
+    "AI IV AP",
+    "AI IV CYB.",
+    "AI IV E",
+    "AI IV P"
+   ]
+  },
+  "Computer Engineering/AI VII.pdf": {
+   "etag": "b1f14fed02dcb20a5eee978b366c1593",
+   "modified": "2026-10-27T14:49:33.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "computer-engineering-ai-vii.json",
+   "rows": 9,
+   "faculty": "Engineering and Management",
+   "program": "Computer Engineering",
+   "code": "AI VII",
+   "groups": [
+    "AI VII 01",
+    "AI VII 02",
+    "AI VII CYB"
+   ]
+  },
+  "Computer Engineering/AI I.pdf": {
+   "etag": "ae9c4991aed3aed54657c9c401ce77e8",
+   "modified": "2026-12-08T15:28:43.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "computer-engineering-ai-i.json",
+   "rows": 23,
+   "faculty": "Engineering and Management",
+   "program": "Computer Engineering",
+   "code": "AI I",
+   "groups": [
+    "AB I",
+    "AC I",
+    "AI I",
+    "AI I P",
+    "AZ I",
+    "AZ II"
+   ]
+  },
+  "Computer Engineering/AC I.pdf": {
+   "etag": "279a71c63e68b96a4d9c8be72df41418",
+   "modified": "2026-12-04T20:02:44.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "computer-engineering-ac-i.json",
+   "rows": 20,
+   "faculty": "Engineering and Management",
+   "program": "Computer Engineering",
+   "code": "AC I",
+   "groups": [
+    "AA I",
+    "AB I",
+    "AC I",
+    "AC I P",
+    "AI I",
+    "AI I P",
+    "AZ I",
+    "AZ II"
+   ]
+  },
+  "Management/AZ III.pdf": {
+   "etag": "632604709d16e085be3ed0b1c375ec9b",
+   "modified": "2026-10-21T06:46:36.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "management-az-iii.json",
+   "rows": 19,
+   "faculty": "Engineering and Management",
+   "program": "Management",
+   "code": "AZ III",
+   "groups": [
+    "AI III",
+    "AZ III",
+    "AZ III A",
+    "AZ III B",
+    "AZ IV"
+   ]
+  },
+  "Management/AZ IV.pdf": {
+   "etag": "fe72c582adfbd8f4a8ea1c322b09f51f",
+   "modified": "2026-11-30T09:41:54.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "management-az-iv.json",
+   "rows": 18,
+   "faculty": "Engineering and Management",
+   "program": "Management",
+   "code": "AZ IV",
+   "groups": [
+    "AI III",
+    "AZ III",
+    "AZ IV",
+    "AZ IV E",
+    "AZ IV P"
+   ]
+  },
+  "Management/AZM I.pdf": {
+   "etag": "2ddd1598ddeda40f02cb96852d4ade22",
+   "modified": "2026-11-26T13:19:42.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "management-azm-i.json",
+   "rows": 21,
+   "faculty": "Engineering and Management",
+   "program": "Management",
+   "code": "AZM I",
+   "groups": [
+    "AZM I",
+    "AZM II"
+   ]
+  },
+  "Management/AZM II.pdf": {
+   "etag": "052e9e7ec969964977eef107500e67d6",
+   "modified": "2026-11-26T13:22:54.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "management-azm-ii.json",
+   "rows": 21,
+   "faculty": "Engineering and Management",
+   "program": "Management",
+   "code": "AZM II",
+   "groups": [
+    "AZM I",
+    "AZM II"
+   ]
+  },
+  "Management/AZM III.pdf": {
+   "etag": "fabc1572a9b2846fd88ec308d58873f2",
+   "modified": "2026-12-08T14:08:58.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "management-azm-iii.json",
+   "rows": 29,
+   "faculty": "Engineering and Management",
+   "program": "Management",
+   "code": "AZM III",
+   "groups": [
+    "AZM III",
+    "AZM IV"
+   ]
+  },
+  "Management/AZM IV.pdf": {
+   "etag": "4a7b7125e53bc57d8fe3204b7efeeb73",
+   "modified": "2026-12-08T14:10:27.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "management-azm-iv.json",
+   "rows": 29,
+   "faculty": "Engineering and Management",
+   "program": "Management",
+   "code": "AZM IV",
+   "groups": [
+    "AZM III",
+    "AZM IV"
+   ]
+  },
+  "Management/AZ V i VI.pdf": {
+   "etag": "985126794e5145f606524dc5c6cd1d22",
+   "modified": "2026-12-09T13:14:01.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "management-az-v-i-vi.json",
+   "rows": 20,
+   "faculty": "Engineering and Management",
+   "program": "Management",
+   "code": "AZ V i VI",
+   "groups": [
+    "AZ V",
+    "AZ VI"
+   ]
+  },
+  "Management/AZ I.pdf": {
+   "etag": "4fb79ced2e1975d927bfc88718e3f8cf",
+   "modified": "2026-12-08T15:26:21.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "management-az-i.json",
+   "rows": 18,
+   "faculty": "Engineering and Management",
+   "program": "Management",
+   "code": "AZ I",
+   "groups": [
+    "AA I",
+    "AC I",
+    "AI I",
+    "AZ I",
+    "AZ I P",
+    "AZ II",
+    "AZ II P"
+   ]
+  },
+  "Management/AZ II.pdf": {
+   "etag": "ef5ca43e3083653288badbc095e20cfb",
+   "modified": "2026-12-08T15:28:00.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "management-az-ii.json",
+   "rows": 18,
+   "faculty": "Engineering and Management",
+   "program": "Management",
+   "code": "AZ II",
+   "groups": [
+    "AA I",
+    "AC I",
+    "AI I",
+    "AZ I",
+    "AZ I P",
+    "AZ II",
+    "AZ II P"
+   ]
+  },
+  "Mechanical Engineering/AC V.pdf": {
+   "etag": "0027e489f1b0bcb00b30f4b553eb2bba",
+   "modified": "2026-12-09T14:47:52.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "mechanical-engineering-ac-v.json",
+   "rows": 20,
+   "faculty": "Engineering and Management",
+   "program": "Mechanical Engineering",
+   "code": "AC V",
+   "groups": [
+    "AC V"
+   ]
+  },
+  "Mechanical Engineering/AC I.pdf": {
+   "etag": "16aa38babf24b0b793c82bfafd569908",
+   "modified": "2026-12-08T15:29:51.000Z",
+   "changedAt": "2026-12-11T13:08:14.187Z",
+   "json": "mechanical-engineering-ac-i.json",
+   "rows": 20,
+   "faculty": "Engineering and Management",
+   "program": "Mechanical Engineering",
+   "code": "AC I",
+   "groups": [
+    "AA I",
+    "AB I",
+    "AC I",
+    "AC I P",
+    "AI I",
+    "AI I P",
+    "AZ I",
+    "AZ II"
+   ]
+  },
+  "ARCH:Studia I stopnia/Wzornictwo/Rozklady stacjonarne/SEMESTR III 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DD III.xlsx": {
+   "etag": "5e34818e25d2ddb6f9c01a0e3856d213",
+   "modified": "2026-10-09T10:30:46+00:00",
+   "changedAt": "2026-12-11T13:08:22.734317+00:00",
+   "json": "arch-jonarne-semestr-iii-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-dd-iii.json",
+   "rows": 13,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Wzornictwo / Rozklady stacjonarne",
+   "code": "DD III",
+   "title": "KIERUNEK WZORNICTWO  - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DD III",
+    "DD III - 01"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DD III.xlsx"
+  },
+  "ARCH:Studia I stopnia/Wzornictwo/Rozklady stacjonarne/SEMESTR I 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DD I.xlsx": {
+   "etag": "4880fed67e3eac2315645f45d8216804",
+   "modified": "2026-10-08T12:26:13+00:00",
+   "changedAt": "2026-12-11T13:08:24.007320+00:00",
+   "json": "arch-stacjonarne-semestr-i-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-dd-i.json",
+   "rows": 10,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Wzornictwo / Rozklady stacjonarne",
+   "code": "DD I",
+   "title": "KIERUNEK WZORNICTWO  - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DD I",
+    "DD I - 01"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DD I.xlsx"
+  },
+  "ARCH:Studia I stopnia/Wzornictwo/Rozklady stacjonarne/SEMESTR VII 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DD VII.xlsx": {
+   "etag": "55aa58f15823658b3d34b001d5a6d754",
+   "modified": "2026-10-02T14:07:10+00:00",
+   "changedAt": "2026-12-11T13:08:25.324326+00:00",
+   "json": "arch-jonarne-semestr-vii-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-dd-vii.json",
+   "rows": 5,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Wzornictwo / Rozklady stacjonarne",
+   "code": "DD VII",
+   "title": "KIERUNEK WZORNICTWO  - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DD VII",
+    "DD VII - 01",
+    "DD VII - 01a",
+    "DD VII - 01b"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DD VII.xlsx"
+  },
+  "ARCH:Studia I stopnia/Wzornictwo/Rozklady stacjonarne/SEMESTR V 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DD V.xlsx": {
+   "etag": "76fe1463245f2b8008c6fbd4da21f7e8",
+   "modified": "2026-11-26T10:45:26+00:00",
+   "changedAt": "2026-12-11T13:08:26.539439+00:00",
+   "json": "arch-stacjonarne-semestr-v-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-dd-v.json",
+   "rows": 13,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Wzornictwo / Rozklady stacjonarne",
+   "code": "DD V",
+   "title": "KIERUNEK WZORNICTWO  - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DD V - 01"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DD V.xlsx"
+  },
+  "ARCH:Studia I stopnia/Wzornictwo/Rozklady niestacjonarne/SEMESTR III 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WD III.xlsx": {
+   "etag": "2fef484fd941a877fadb8b7044a331b7",
+   "modified": "2026-11-19T09:56:20+00:00",
+   "changedAt": "2026-12-11T13:08:27.638887+00:00",
+   "json": "arch-rne-semestr-iii-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-wd-iii.json",
+   "rows": 14,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Wzornictwo / Rozklady niestacjonarne",
+   "code": "WD III",
+   "title": "KIERUNEK  WZORNICTWO - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WD III",
+    "WD III - 01"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WD III.xlsx"
+  },
+  "ARCH:Studia I stopnia/Wzornictwo/Rozklady niestacjonarne/SEMESTR V 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WD V.xlsx": {
+   "etag": "6b0828c8d3a5c",
+   "modified": "2026-11-26T12:40:14+00:00",
+   "changedAt": "2026-12-11T13:08:28.377443+00:00",
+   "json": "arch-jonarne-semestr-v-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-wd-v.json",
+   "rows": 13,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Wzornictwo / Rozklady niestacjonarne",
+   "code": "WD V",
+   "title": "KIERUNEK  WZORNICTWO - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WD V - 01"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WD V.xlsx"
+  },
+  "ARCH:Studia I stopnia/Wzornictwo/Rozklady niestacjonarne/SEMESTR I 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WD I.xlsx": {
+   "etag": "059983607a1450a907aedbffad7f7905",
+   "modified": "2026-10-07T09:06:13+00:00",
+   "changedAt": "2026-12-11T13:08:29.129392+00:00",
+   "json": "arch-jonarne-semestr-i-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-wd-i.json",
+   "rows": 10,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Wzornictwo / Rozklady niestacjonarne",
+   "code": "WD I",
+   "title": "KIERUNEK  WZORNICTWO - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WD I",
+    "WD I - 01"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WD I.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Wnetrz/rozklady stacjonarne/Semestr III  2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DW III.xlsx": {
+   "etag": "6b04035fe42a7",
+   "modified": "2026-11-23T09:11:46+00:00",
+   "changedAt": "2026-12-11T13:08:30.422975+00:00",
+   "json": "arch-jonarne-semestr-iii-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-dw-iii.json",
+   "rows": 22,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Wnetrz / rozklady stacjonarne",
+   "code": "DW III",
+   "title": "KIERUNEK ARCHITEKTURA  WNĘTRZ  - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DW III",
+    "DW III - 01",
+    "DW III - 01a",
+    "DW III - 01b",
+    "DW III DA I"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DW III.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Wnetrz/rozklady stacjonarne/Semestr V 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DW V.xlsx": {
+   "etag": "c933487af16349d9ac5311f28a276afe",
+   "modified": "2026-10-20T07:40:47+00:00",
+   "changedAt": "2026-12-11T13:08:31.638571+00:00",
+   "json": "arch-stacjonarne-semestr-v-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-dw-v.json",
+   "rows": 22,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Wnetrz / rozklady stacjonarne",
+   "code": "DW V",
+   "title": "KIERUNEK ARCHITEKTURA  WNĘTRZ  - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DW V",
+    "DW V - 01",
+    "DW V - 01a",
+    "DW V - 01b"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DW V.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Wnetrz/rozklady stacjonarne/Semestr I 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DW I.xlsx": {
+   "etag": "519f9f1ac86ef98b1e8895bdbae29e9c",
+   "modified": "2026-10-02T14:04:26+00:00",
+   "changedAt": "2026-12-11T13:08:32.910979+00:00",
+   "json": "arch-stacjonarne-semestr-i-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-dw-i.json",
+   "rows": 14,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Wnetrz / rozklady stacjonarne",
+   "code": "DW I",
+   "title": "KIERUNEK ARCHITEKTURA  WNĘTRZ  - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DW I",
+    "DW I - 01",
+    "DW I - 01a",
+    "DW I - 01b"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DW I.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Wnetrz/rozklady stacjonarne/Semestr VII 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DW VII.xlsx": {
+   "etag": "43dabb93a74b59963e05f8b940c1136c",
+   "modified": "2026-09-29T10:47:53+00:00",
+   "changedAt": "2026-12-11T13:08:34.207022+00:00",
+   "json": "arch-jonarne-semestr-vii-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-dw-vii.json",
+   "rows": 5,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Wnetrz / rozklady stacjonarne",
+   "code": "DW VII",
+   "title": "KIERUNEK ARCHITEKTURA  WNĘTRZ  - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DW VII - 01",
+    "DW VII - 01a",
+    "DW VII - 01b"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DW VII.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Wnetrz/rozklady niestacjonarne/Semestr V 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WW V.xlsx": {
+   "etag": "230bee6c89488270014bb6e2ba25687c",
+   "modified": "2026-10-21T11:28:01+00:00",
+   "changedAt": "2026-12-11T13:08:35.029776+00:00",
+   "json": "arch-jonarne-semestr-v-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-ww-v.json",
+   "rows": 21,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Wnetrz / rozklady niestacjonarne",
+   "code": "WW V",
+   "title": "KIERUNEK   ARCHITEKTURA WNĘTRZ - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WW V",
+    "WW V - 01",
+    "WW V - 01a",
+    "WW V - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WW V.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Wnetrz/rozklady niestacjonarne/Semestr VII 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WW VII.xlsx": {
+   "etag": "900c44179af9cf1a3727b7e70b3e26c4",
+   "modified": "2026-09-18T08:17:54+00:00",
+   "changedAt": "2026-12-11T13:08:35.808807+00:00",
+   "json": "arch-rne-semestr-vii-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-ww-vii.json",
+   "rows": 6,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Wnetrz / rozklady niestacjonarne",
+   "code": "WW VII",
+   "title": "KIERUNEK   ARCHITEKTURA WNĘTRZ - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WW VII - 01a",
+    "WW VII - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WW VII.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Wnetrz/rozklady niestacjonarne/semestr III 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WW III.xlsx": {
+   "etag": "d21335f9c2cc0991e332a5489e757fed",
+   "modified": "2026-10-02T08:15:41+00:00",
+   "changedAt": "2026-12-11T13:08:36.464459+00:00",
+   "json": "arch-rne-semestr-iii-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-ww-iii.json",
+   "rows": 21,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Wnetrz / rozklady niestacjonarne",
+   "code": "WW III",
+   "title": "KIERUNEK   ARCHITEKTURA WNĘTRZ - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WW III",
+    "WW III - 01",
+    "WW III - 02",
+    "WW III - 01a",
+    "WW III - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WW III.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Wnetrz/rozklady niestacjonarne/semestr I 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WW I.xlsx": {
+   "etag": "f4617184206b6b2b06fd174236a91269",
+   "modified": "2026-10-07T09:05:34+00:00",
+   "changedAt": "2026-12-11T13:08:37.193356+00:00",
+   "json": "arch-jonarne-semestr-i-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-ww-i.json",
+   "rows": 14,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Wnetrz / rozklady niestacjonarne",
+   "code": "WW I",
+   "title": "KIERUNEK   ARCHITEKTURA WNĘTRZ - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WW I",
+    "WW I - 01",
+    "WW I - 01a",
+    "WW I - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WW I.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Krajobrazu/rozklady niestacjonarne/Semestr VII 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WK VII.xlsx": {
+   "etag": "6aec5953cb441",
+   "modified": "2026-11-05T10:24:12+00:00",
+   "changedAt": "2026-12-11T13:08:37.936772+00:00",
+   "json": "arch-rne-semestr-vii-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-wk-vii.json",
+   "rows": 3,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Krajobrazu / rozklady niestacjonarne",
+   "code": "WK VII",
+   "title": "KIERUNEK ARCHITEKTURA KRAJOBRAZU - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WK VII",
+    "WK VII - 01"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WK VII.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Krajobrazu/rozklady niestacjonarne/Semestr III 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WK III.xlsx": {
+   "etag": "7c3a77a2a2332b9fe7c39470ba54351e",
+   "modified": "2026-11-19T09:55:14+00:00",
+   "changedAt": "2026-12-11T13:08:38.601540+00:00",
+   "json": "arch-rne-semestr-iii-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-wk-iii.json",
+   "rows": 13,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Krajobrazu / rozklady niestacjonarne",
+   "code": "WK III",
+   "title": "KIERUNEK ARCHITEKTURA KRAJOBRAZU - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WK III",
+    "WK III - 01"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WK III.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Krajobrazu/rozklady niestacjonarne/Semestr I 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WK I.xlsx": {
+   "etag": "06f6544ac208ecaf89551a3b775dd6b8",
+   "modified": "2026-10-27T09:39:21+00:00",
+   "changedAt": "2026-12-11T13:08:39.295328+00:00",
+   "json": "arch-jonarne-semestr-i-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-wk-i.json",
+   "rows": 20,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Krajobrazu / rozklady niestacjonarne",
+   "code": "WK I",
+   "title": "KIERUNEK ARCHITEKTURA KRAJOBRAZU - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WK I",
+    "WK I - 01",
+    "WK I - 01a",
+    "WK I - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WK I.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura Krajobrazu/rozklady niestacjonarne/Semestr V 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WK V.xlsx": {
+   "etag": "0847263204bffd93f0fac92f3032ee43",
+   "modified": "2026-10-12T08:28:23+00:00",
+   "changedAt": "2026-12-11T13:08:40.024963+00:00",
+   "json": "arch-jonarne-semestr-v-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-wk-v.json",
+   "rows": 14,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura Krajobrazu / rozklady niestacjonarne",
+   "code": "WK V",
+   "title": "KIERUNEK ARCHITEKTURA KRAJOBRAZU - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WK V",
+    "WK V - 01"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WK V.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura/rozklady sobotnio-niedzielne/WA V 2026 2027/ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WA V.xlsx": {
+   "etag": "6b101648db861",
+   "modified": "2026-12-02T12:59:24+00:00",
+   "changedAt": "2026-12-11T13:08:40.829501+00:00",
+   "json": "arch-lady-sobotnio-niedzielne-wa-v-2026-2027-rozkad-zaj-semestr-zimowy-2026-2027-wa-v.json",
+   "rows": 24,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura / rozklady sobotnio-niedzielne",
+   "code": "WA V",
+   "title": "KIERUNEK ARCHITEKTURA  - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WA V",
+    "WA V - 01",
+    "WAV - 01a",
+    "WAV - 01b"
+   ],
+   "file": "ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WA V.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura/rozklady sobotnio-niedzielne/WA I 2026 2027/ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WA I.xlsx": {
+   "etag": "eca75d134f18b412fb1c28308ac939ef",
+   "modified": "2026-10-05T10:56:38+00:00",
+   "changedAt": "2026-12-11T13:08:41.569209+00:00",
+   "json": "arch-lady-sobotnio-niedzielne-wa-i-2026-2027-rozkad-zaj-semestr-zimowy-2026-2027-wa-i.json",
+   "rows": 25,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura / rozklady sobotnio-niedzielne",
+   "code": "WA I",
+   "title": "KIERUNEK ARCHITEKTURA  - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WA I",
+    "WA I - 01",
+    "WA I - 01a",
+    "WA I - 01b"
+   ],
+   "file": "ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WA I.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura/rozklady sobotnio-niedzielne/WA III 2026 2027/ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WA III.xlsx": {
+   "etag": "603b3bd913295c51f1d3a0fcbf3753e2",
+   "modified": "2026-09-18T14:33:15+00:00",
+   "changedAt": "2026-12-11T13:08:42.311413+00:00",
+   "json": "arch--sobotnio-niedzielne-wa-iii-2026-2027-rozkad-zaj-semestr-zimowy-2026-2027-wa-iii.json",
+   "rows": 22,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura / rozklady sobotnio-niedzielne",
+   "code": "WA III",
+   "title": "KIERUNEK ARCHITEKTURA  - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WA III",
+    "WA III - 01",
+    "WA III - 01a",
+    "WA III - 01b"
+   ],
+   "file": "ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WA III.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura/rozkłady stacjonarne/SEMESTR I 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DA I.xlsx": {
+   "etag": "f947edaf609d830a0684e48d4d1ac446",
+   "modified": "2026-10-02T13:54:31+00:00",
+   "changedAt": "2026-12-11T13:08:43.520243+00:00",
+   "json": "arch-stacjonarne-semestr-i-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-da-i.json",
+   "rows": 28,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura / rozkłady stacjonarne",
+   "code": "DA I",
+   "title": "KIERUNEK ARCHITEKTURA - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DA I",
+    "DA I - 01",
+    "DA I - 02",
+    "DA I - 01a",
+    "DA I - 01b",
+    "DA I - 02a"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DA I.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura/rozkłady stacjonarne/SEMESTR III 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DA III.xlsx": {
+   "etag": "6b1be2eda4159",
+   "modified": "2026-12-11T11:47:41+00:00",
+   "changedAt": "2026-12-11T13:08:44.736948+00:00",
+   "json": "arch-jonarne-semestr-iii-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-da-iii.json",
+   "rows": 30,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura / rozkłady stacjonarne",
+   "code": "DA III",
+   "title": "KIERUNEK ARCHITEKTURA - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DA III",
+    "DA III - 01",
+    "DA III - 02",
+    "DA III - 01a",
+    "DA III - 01b"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DA III.xlsx"
+  },
+  "ARCH:Studia I stopnia/Architektura/rozkłady stacjonarne/SEMESTR V 2026 2027/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DA V.xlsx": {
+   "etag": "6b082f168eb8b",
+   "modified": "2026-11-26T13:07:12+00:00",
+   "changedAt": "2026-12-11T13:08:45.956912+00:00",
+   "json": "arch-stacjonarne-semestr-v-2026-2027-rozkad-stacjonarny-semestr-zimowy-2026-2027-da-v.json",
+   "rows": 23,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Architektura / rozkłady stacjonarne",
+   "code": "DA V",
+   "title": "KIERUNEK ARCHITEKTURA - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DA V",
+    "DA V - 01a",
+    "DA V - 01b"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DA V.xlsx"
+  },
+  "ARCH:Studia I stopnia/Budownictwo/rozklad stacjonarne/SEMESTR 1 - ZIMOWY/ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DB I.xlsx": {
+   "etag": "0333e7abe7863c84b875ac7260dcdead",
+   "modified": "2026-10-06T11:43:18+00:00",
+   "changedAt": "2026-12-11T13:08:47.202258+00:00",
+   "json": "arch-ad-stacjonarne-semestr-1-zimowy-rozkad-stacjonarny-semestr-zimowy-2026-2027-db-i.json",
+   "rows": 12,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Budownictwo / rozklad stacjonarne",
+   "code": "DB I",
+   "title": "KIERUNEK ARCHITEKTURA - semestr zimowy, rok akademicki 2026/2027",
+   "weekend": false,
+   "groups": [
+    "DB I",
+    "DB I - 01"
+   ],
+   "file": "ROZKŁAD STACJONARNY - SEMESTR ZIMOWY 2026 - 2027 DB I.xlsx"
+  },
+  "ARCH:Studia I stopnia/Budownictwo/rozklady niestacjonarne/Semestr VII 2026  2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZB VII.xlsx": {
+   "etag": "2aea80a4a6d001b4ed5efd7368554730",
+   "modified": "2026-10-02T08:30:21+00:00",
+   "changedAt": "2026-12-11T13:08:48.005436+00:00",
+   "json": "arch-rne-semestr-vii-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-zb-vii.json",
+   "rows": 19,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Budownictwo / rozklady niestacjonarne",
+   "code": "ZB VII",
+   "title": "KIERUNEK  BUDOWNICTWO   - semestr zimowy - rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "ZB VII",
+    "ZB VII - 01",
+    "ZB VII - 01a",
+    "ZB VII - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZB VII.xlsx"
+  },
+  "ARCH:Studia I stopnia/Budownictwo/rozklady niestacjonarne/Semestr III 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZB III.xlsx": {
+   "etag": "059e9a080345f7dafea46f8e635d6ac0",
+   "modified": "2026-10-10T11:43:40+00:00",
+   "changedAt": "2026-12-11T13:08:48.831076+00:00",
+   "json": "arch-rne-semestr-iii-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-zb-iii.json",
+   "rows": 16,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Budownictwo / rozklady niestacjonarne",
+   "code": "ZB III",
+   "title": "KIERUNEK  BUDOWNICTWO   - semestr zimowy - rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "ZB III",
+    "ZB III - 01",
+    "ZB III - 01a",
+    "ZB III - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZB III.xlsx"
+  },
+  "ARCH:Studia I stopnia/Budownictwo/rozklady niestacjonarne/Semestr I 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZB I.xlsx": {
+   "etag": "9e5c6f26d39f3f6fff997ce81932cf0d",
+   "modified": "2026-10-19T09:33:15+00:00",
+   "changedAt": "2026-12-11T13:08:49.660093+00:00",
+   "json": "arch-jonarne-semestr-i-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-zb-i.json",
+   "rows": 24,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Budownictwo / rozklady niestacjonarne",
+   "code": "ZB I",
+   "title": "",
+   "weekend": true,
+   "groups": [
+    "ZB I",
+    "ZB I - 01a",
+    "ZB I - 01b",
+    "ZB I - 02a",
+    "ZB I - 02b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZB I.xlsx"
+  },
+  "ARCH:Studia I stopnia/Budownictwo/rozklady niestacjonarne/Semestr V 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZB V.xlsx": {
+   "etag": "31b2dd6c7930d42a8c33e2d386084cc3",
+   "modified": "2026-10-07T08:24:20+00:00",
+   "changedAt": "2026-12-11T13:08:50.475788+00:00",
+   "json": "arch-jonarne-semestr-v-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-zb-v.json",
+   "rows": 38,
+   "faculty": "Architecture",
+   "program": "Studia I stopnia / Budownictwo / rozklady niestacjonarne",
+   "code": "ZB V",
+   "title": "",
+   "weekend": true,
+   "groups": [
+    "ZB V",
+    "ZB V - 01",
+    "ZB V - 02",
+    "ZB V - 01a",
+    "ZB V - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZB V.xlsx"
+  },
+  "ARCH:Studia II stopnia/BUDOWNICTWO/ROZKŁAD ZAJĘĆ ZBM III - SEMESTR ZIMOWY 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZBM III.xlsx": {
+   "etag": "a55b077bf7442e4c644ccbe95547cb9f",
+   "modified": "2026-10-06T11:17:28+00:00",
+   "changedAt": "2026-12-11T13:08:51.149304+00:00",
+   "json": "arch-semestr-zimowy-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-zbm-iii.json",
+   "rows": 9,
+   "faculty": "Architecture",
+   "program": "Studia II stopnia / BUDOWNICTWO",
+   "code": "ZBM III",
+   "title": "KIERUNEK   BUDOWNICWO - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "ZBM III - 01",
+    "ZBM III - 01a",
+    "ZBM III - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZBM III.xlsx"
+  },
+  "ARCH:Studia II stopnia/BUDOWNICTWO/ROZKŁAD ZAJĘĆ ZBM I - SEMESTR ZIMOWY 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZBM I aktualizacja.xlsx": {
+   "etag": "d72f3ec9633d2e14be685d612a6bd6af",
+   "modified": "2026-10-23T08:43:53+00:00",
+   "changedAt": "2026-12-11T13:08:51.927633+00:00",
+   "json": "arch-owy-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-zbm-i-aktualizacja.json",
+   "rows": 20,
+   "faculty": "Architecture",
+   "program": "Studia II stopnia / BUDOWNICTWO",
+   "code": "ZBM I",
+   "title": "",
+   "weekend": true,
+   "groups": [
+    "ZBM I",
+    "ZBM I - 01",
+    "ZBM I - 01a",
+    "ZBM I - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZBM I aktualizacja.xlsx"
+  },
+  "ARCH:Studia II stopnia/BUDOWNICTWO/ROZKŁAD ZAJĘĆ ZBM II - SEMESTR ZIMOWY 2026 2027/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZBM II.xlsx": {
+   "etag": "f64396d0be702afec4c4ae556472eaa5",
+   "modified": "2026-12-08T10:41:36+00:00",
+   "changedAt": "2026-12-11T13:08:52.595000+00:00",
+   "json": "arch--semestr-zimowy-2026-2027-rozkady-niestacjonarne-semestr-zimowy-2026-2027-zbm-ii.json",
+   "rows": 18,
+   "faculty": "Architecture",
+   "program": "Studia II stopnia / BUDOWNICTWO",
+   "code": "ZBM II",
+   "title": "KIERUNEK   BUDOWNICTWO - semestr letni rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "ZBM II",
+    "ZBM II - 01"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 ZBM II.xlsx"
+  },
+  "ARCH:Studia II stopnia/ARCHITEKTURA/SEMESTR III Mgr Architektura 2026 2027 ZIMOWY WAM III/ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WAM III.xlsx": {
+   "etag": "9b4cc31aa2efcdbd57109c9b4c011109",
+   "modified": "2026-10-02T11:33:49+00:00",
+   "changedAt": "2026-12-11T13:08:53.315701+00:00",
+   "json": "arch-rchitektura-2026-2027-zimowy-wam-iii-rozkad-zaj-semestr-zimowy-2026-2027-wam-iii.json",
+   "rows": 22,
+   "faculty": "Architecture",
+   "program": "Studia II stopnia / ARCHITEKTURA",
+   "code": "WAM III",
+   "title": "KIERUNEK ARCHITEKTURA  - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WA M III",
+    "WA M III - 01",
+    "WA M III - 02",
+    "WA M III - 01a",
+    "WA M III - 01b",
+    "WA M III - 02a",
+    "WA M III - 02b"
+   ],
+   "file": "ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WAM III.xlsx"
+  },
+  "ARCH:Studia II stopnia/ARCHITEKTURA/SEMESTR II Mgr Architektura 2026 2027 ZIMOWY WAM II/ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WAM II.xlsx": {
+   "etag": "52808d8821df3d6823f842e477e4bcef",
+   "modified": "2026-10-06T11:42:53+00:00",
+   "changedAt": "2026-12-11T13:08:54.125442+00:00",
+   "json": "arch--architektura-2026-2027-zimowy-wam-ii-rozkad-zaj-semestr-zimowy-2026-2027-wam-ii.json",
+   "rows": 19,
+   "faculty": "Architecture",
+   "program": "Studia II stopnia / ARCHITEKTURA",
+   "code": "WAM II",
+   "title": "KIERUNEK ARCHITEKTURA  - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WA M II",
+    "WA M II - 01",
+    "WA M II - 01a",
+    "WA M II - 01b"
+   ],
+   "file": "ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WAM II.xlsx"
+  },
+  "ARCH:Studia II stopnia/ARCHITEKTURA/SEMESTR I Mgr Architektura 2026 2027 ZIMOWY WAM I/ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WAM I.xlsx": {
+   "etag": "ab4a6c47b94e093bb9f36b9dcc1f3223",
+   "modified": "2026-10-07T07:38:11+00:00",
+   "changedAt": "2026-12-11T13:08:54.921299+00:00",
+   "json": "arch-gr-architektura-2026-2027-zimowy-wam-i-rozkad-zaj-semestr-zimowy-2026-2027-wam-i.json",
+   "rows": 26,
+   "faculty": "Architecture",
+   "program": "Studia II stopnia / ARCHITEKTURA",
+   "code": "WAM I",
+   "title": "KIERUNEK ARCHITEKTURA  - semestr zimowy. rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WA M I",
+    "WAM I - 01",
+    "WAM I - 02",
+    "WA M I - 01a",
+    "WA M I - 01b"
+   ],
+   "file": "ROZKŁAD ZAJĘĆ - SEMESTR ZIMOWY 2026 - 2027 WAM I.xlsx"
+  },
+  "ARCH:Studia II stopnia/ARCHITEKTURA WNĘTRZ/SEMESTR I MGR Architektura wnętrz 2026 2027 ZIMOWY/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WWM I.xlsx": {
+   "etag": "6f177bc126d218031c3b81410ed71ed9",
+   "modified": "2026-10-12T09:45:59+00:00",
+   "changedAt": "2026-12-11T13:08:55.661712+00:00",
+   "json": "arch-ura-wntrz-2026-2027-zimowy-rozkady-niestacjonarne-semestr-zimowy-2026-2027-wwm-i.json",
+   "rows": 20,
+   "faculty": "Architecture",
+   "program": "Studia II stopnia / ARCHITEKTURA WNĘTRZ",
+   "code": "WWM I",
+   "title": "KIERUNEK   ARCHITEKTURA WNĘTRZ - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WWM I",
+    "WWM I - 01",
+    "WWM I - 01a",
+    "WWM I - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WWM I.xlsx"
+  },
+  "ARCH:Studia II stopnia/ARCHITEKTURA WNĘTRZ/SEMESTR III Mgr Architektura wnętrz 2026 2027 ZIMOWY/ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WWM III.xlsx": {
+   "etag": "7bcc4221d5b717dac6e4810a33f9f6bb",
+   "modified": "2026-09-29T12:55:56+00:00",
+   "changedAt": "2026-12-11T13:08:56.318090+00:00",
+   "json": "arch-a-wntrz-2026-2027-zimowy-rozkady-niestacjonarne-semestr-zimowy-2026-2027-wwm-iii.json",
+   "rows": 13,
+   "faculty": "Architecture",
+   "program": "Studia II stopnia / ARCHITEKTURA WNĘTRZ",
+   "code": "WWM III",
+   "title": "KIERUNEK   ARCHITEKTURA WNĘTRZ - semestr zimowy  rok akademicki 2026/2027",
+   "weekend": true,
+   "groups": [
+    "WWM III - 01",
+    "WWM III - 01a",
+    "WWM III - 01b"
+   ],
+   "file": "ROZKŁADY NIESTACJONARNE - SEMESTR ZIMOWY 2026 - 2027 WWM III.xlsx"
+  }
+ }
+}
