@@ -12,3 +12,6 @@ Open the latest release on your phone, download `ATA-Plan.apk` and open it. Andr
 
 ## How it is built
 `www/` is the app (plain HTML/JS), wrapped with Capacitor. `www/parser.js` reads the PDF; `www/runners/check.js` is the hourly background check. Every push to `main` builds the APK with GitHub Actions and publishes it as a release; build logs go to the `ci-logs` branch.
+
+## Server data
+A scheduled workflow (`.github/workflows/sync.yml`) runs every 10 minutes: it reads the ETag of every timetable PDF in the public share, parses only the changed ones with `www/parser.js`, and commits `index.json` plus one JSON per timetable to the `data` branch. The app reads them from raw.githubusercontent.com and falls back to the share itself. Group lists (student numbers) are never processed or published by the server; student lookup happens on the phone.

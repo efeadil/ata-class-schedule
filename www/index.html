@@ -702,7 +702,7 @@ const SRC = IS_BUILTIN
   : { etag: STORED ? META.etag || '' : '', modified: META.modified || null, checkedAt: META.checkedAt || null, status: META.status || '' };
 const saveMeta = () => { try { localStorage.setItem(LS_META, JSON.stringify({ etag: SRC.etag, modified: SRC.modified, checkedAt: SRC.checkedAt, status: SRC.status })); } catch (e) {} };
 const CLASSES_V1 = (STORED ? STORED.rows : IS_BUILTIN ? RAW : []).map(mkClass);
-const NEEDS_DOWNLOAD = !STORED && !IS_BUILTIN;
+let NEEDS_DOWNLOAD = !STORED && !IS_BUILTIN;
 
 /* Grup listesinden (GROUP ….pdf) bir öğrencinin satırını okur */
 function parseGroupFile(pages, entry, sid) {
@@ -788,7 +788,7 @@ const I18N = {
     semester: 'Dönem', fullCalendar: 'Akademik takvim', assistant: 'Asistan',
     endsIn: 'bitimine', startsIn: 'sonra başlıyor', st_now: 'Şu an derstesin', st_next: 'Sıradaki ders', st_break: 'Teneffüs',
     st_done: 'Bugünkü derslerin bitti', st_free: 'Bugün ders yok', st_nextDay: 'Sıradaki ders günü',
-    fmtDur: (h, m) => h ? `${h} sa ${m} dk` : `${m} dk`, fmtDays: n => `${n} gün`,
+    fmtDur: (h, m) => h ? `${h} sa ${m} dk` : `${m} dk`, fmtMS: (m, s) => m ? `${m} dk ${pad(s)} sn` : `${s} sn`, fmtDays: n => `${n} gün`,
     nextAfter: (n, t, p) => `Sonra: ${n}, ${t}, ${p}`,
     noClassBecause: s => `Bugün ders yok: ${s}.`, outsideTerm: 'Ders dönemi dışında; yaz dönemi planı henüz yayınlanmadı.',
     zoomJoin: 'Zoom’a katıl', online: 'Çevrim içi (Zoom)', inClass: 'Yüz yüze',
@@ -808,7 +808,7 @@ const I18N = {
     datesAdded: 'eklenen', datesRemoved: 'çıkarılan',
     sourceTitle: 'Plan kaynağı', srcFile: 'Dosya', srcModified: 'Dosyanın son değişikliği', srcRead: 'Okunma',
     autoNote: 'Her açılışta plan bu dosyadan gelir. Dosya değiştiğinde neyin değiştiği burada ve Bugün sayfasında görünür.',
-    checkNow: 'Şimdi kontrol et', checking: 'Kontrol ediliyor…', checkFailed: 'Kontrol edilemedi; internet bağlantını kontrol et.', noChange: 'Plan güncel, değişiklik yok.', lastChecked: 'Son kontrol', statusError: 'Son kontrol başarısız oldu.', autoNoteNative: 'Uygulama dosyayı her açılışta ve saat başı kendisi kontrol eder; senin bir şey yapmana gerek yok. Dosya değişirse bildirim gelir, plan kendini günceller ve neyin değiştiği burada görünür.', remTitle: n => `10 dk sonra: ${n}`, remBody: (s, p) => `Saat ${s}, ${p}`, notifChanged: 'AI V.pdf değişti, plan güncellendi.', runTest: 'Değişiklik testini çalıştır (örnek)', resetPlan: 'Gerçek plana dön',
+    checkNow: 'Şimdi kontrol et', checking: 'Kontrol ediliyor…', checkFailed: 'Kontrol edilemedi; internet bağlantını kontrol et.', noChange: 'Plan güncel, değişiklik yok.', lastChecked: 'Son kontrol', statusError: 'Son kontrol başarısız oldu.', autoNoteNative: 'Okulun dosyası sunucuda 10 dakikada bir kontrol edilir; uygulama her açılışta ve açıkken 10 dakikada bir, kapalıyken yaklaşık 15 dakikada bir sunucuya bakar. Senin bir şey yapmana gerek yok. Dosya değişirse bildirim gelir, plan kendini günceller ve neyin değiştiği burada görünür.', remTitle: n => `10 dk sonra: ${n}`, remBody: (s, p) => `Saat ${s}, ${p}`, notifChanged: 'AI V.pdf değişti, plan güncellendi.', runTest: 'Değişiklik testini çalıştır (örnek)', resetPlan: 'Gerçek plana dön',
     updatedToast: n => `Ders planın güncellendi: ${n} değişiklik`, resetToast: 'Gerçek plana dönüldü',
     onlyMine: 'Yalnızca benim gruplarım', yourGroups: 'Grupların', thisWeek: 'Bu hafta',
     noClassesDay: 'Bu gün dersin yok.', nClasses: n => `${n} ders`, langNote: 'Dil dersi (English) bu dosyada yok; ayrı bir plandan gelecek.',
@@ -845,7 +845,7 @@ const I18N = {
     semester: 'Semester', fullCalendar: 'Academic calendar', assistant: 'Assistant',
     endsIn: 'until it ends', startsIn: 'until it starts', st_now: 'In class now', st_next: 'Next class', st_break: 'Break',
     st_done: 'You’re done for today', st_free: 'No classes today', st_nextDay: 'Next class day',
-    fmtDur: (h, m) => h ? `${h} h ${m} min` : `${m} min`, fmtDays: n => `${n} days`,
+    fmtDur: (h, m) => h ? `${h} h ${m} min` : `${m} min`, fmtMS: (m, s) => m ? `${m} min ${pad(s)} s` : `${s} s`, fmtDays: n => `${n} days`,
     nextAfter: (n, t, p) => `Then: ${n}, ${t}, ${p}`,
     noClassBecause: s => `No classes today: ${s}.`, outsideTerm: 'Outside the teaching period; the summer timetable isn’t published yet.',
     zoomJoin: 'Join Zoom', online: 'Online (Zoom)', inClass: 'In person',
@@ -865,7 +865,7 @@ const I18N = {
     datesAdded: 'added', datesRemoved: 'removed',
     sourceTitle: 'Timetable source', srcFile: 'File', srcModified: 'File last changed', srcRead: 'Read',
     autoNote: 'The timetable comes from this file. When the file changes, what changed shows up here and on Today.',
-    checkNow: 'Check now', checking: 'Checking…', checkFailed: 'Couldn’t check; check your internet connection.', noChange: 'Timetable is up to date.', lastChecked: 'Last checked', statusError: 'The last check failed.', autoNoteNative: 'The app checks the file by itself every time you open it and every hour; you don’t need to do anything. If it changes, you get a notification, the timetable updates itself and the changes show here.', remTitle: n => `In 10 min: ${n}`, remBody: (s, p) => `At ${s}, ${p}`, notifChanged: 'AI V.pdf changed, timetable updated.', runTest: 'Run a change test (sample)', resetPlan: 'Back to the real timetable',
+    checkNow: 'Check now', checking: 'Checking…', checkFailed: 'Couldn’t check; check your internet connection.', noChange: 'Timetable is up to date.', lastChecked: 'Last checked', statusError: 'The last check failed.', autoNoteNative: 'A server checks the university file every 10 minutes; the app looks at the server every time you open it, every 10 minutes while open and about every 15 minutes when closed. You don’t need to do anything. If it changes, you get a notification, the timetable updates itself and the changes show here.', remTitle: n => `In 10 min: ${n}`, remBody: (s, p) => `At ${s}, ${p}`, notifChanged: 'AI V.pdf changed, timetable updated.', runTest: 'Run a change test (sample)', resetPlan: 'Back to the real timetable',
     updatedToast: n => `Timetable updated: ${n} ${n === 1 ? 'change' : 'changes'}`, resetToast: 'Real timetable restored',
     onlyMine: 'Only my groups', yourGroups: 'Your groups', thisWeek: 'This week',
     noClassesDay: 'No classes for you on this day.', nClasses: n => `${n} ${n === 1 ? 'class' : 'classes'}`, langNote: 'The English class isn’t in this file; it will come from a separate timetable.',
@@ -908,7 +908,10 @@ const longDate = d => `${Dn(d.getDay())}, ${d.getDate()} ${MONTHS[lang][d.getMon
 const dayTitle = d => lang === 'tr' ? `${d.getDate()} ${MONTHS.tr[d.getMonth()]} ${Dn(d.getDay())}` : `${Dn(d.getDay())}, ${d.getDate()} ${MONTHS.en[d.getMonth()]}`;
 const shortDate = s => { const d = parseYmd(s); return `${d.getDate()} ${MONTHS_S[lang][d.getMonth()]}`; };
 const fmtNum = (x, dp) => { const s = x.toFixed(dp); return lang === 'tr' ? s.replace('.', ',') : s; };
-const fmtDur = mins => { mins = Math.max(0, Math.ceil(mins)); return t('fmtDur', Math.floor(mins / 60), mins % 60); };
+const fmtDur = mins => {
+  if (mins < 60) { const sec = Math.max(0, Math.ceil(mins * 60)); return t('fmtMS', Math.floor(sec / 60), sec % 60); }
+  mins = Math.ceil(mins); return t('fmtDur', Math.floor(mins / 60), mins % 60);
+};
 const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const validEvent = e => e && typeof e.id === 'string' && typeof e.title === 'string' && typeof e.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && !!KIND_CLS[e.kind];
 
@@ -1100,7 +1103,9 @@ function nextClassDay(from) {
   for (let i = 1; i <= 120; i++) { const d = addDays(from, i), l = classesOn(ymd(d)); if (l.length) return { d, first: l[0] }; }
   return null;
 }
+let nowLeft = Infinity;
 function renderNow() {
+  nowLeft = Infinity;
   const now = new Date(), ds = ymd(now), nm = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
   const list = classesOn(ds), box = $('#nowCard');
   box.replaceChildren();
@@ -1115,7 +1120,7 @@ function renderNow() {
     const state_ = cur ? t('st_now') : (prevEnd.length ? t('st_break') + ', ' + t('st_next').toLocaleLowerCase(lang) : t('st_next'));
     box.append(
       el('p', { class: 'now-state', text: state_ }),
-      el('div', { class: 'now-big' }, el('b', { text: fmtDur(cur ? toMin(c.end) - nm : toMin(c.start) - nm) }), el('span', { text: cur ? t('endsIn') : t('startsIn') })),
+      el('div', { class: 'now-big' }, el('b', { text: fmtDur(nowLeft = cur ? toMin(c.end) - nm : toMin(c.start) - nm) }), el('span', { text: cur ? t('endsIn') : t('startsIn') })),
       el('h3', { text: c.name }),
       el('p', { class: 'meta', text: `${t('ty_' + c.type)}, ${c.start}–${c.end}, ${c.teacher}` }));
     if (cur) { const p = (nm - toMin(c.start)) / (toMin(c.end) - toMin(c.start)); box.append(el('div', { class: 'bar' }, el('i', { style: `width:${Math.round(p * 100)}%` }))); }
@@ -1131,7 +1136,7 @@ function renderNow() {
       const c = nd.first, start = new Date(nd.d.getFullYear(), nd.d.getMonth(), nd.d.getDate(), ...c.start.split(':').map(Number));
       const mins = (start - now) / 60000;
       box.append(
-        el('div', { class: 'now-big' }, el('b', { text: mins < 24 * 60 ? fmtDur(mins) : t('fmtDays', daysBetween(now, nd.d)) }), el('span', { text: t('startsIn') })),
+        el('div', { class: 'now-big' }, el('b', { text: mins < 24 * 60 ? fmtDur(nowLeft = mins) : t('fmtDays', daysBetween(now, nd.d)) }), el('span', { text: t('startsIn') })),
         el('h3', { text: c.name }),
         el('p', { class: 'meta', text: `${t('st_nextDay')}: ${dayTitle(nd.d)}, ${c.start}` }),
         el('div', { class: 'place' }, place(c)));
@@ -1707,33 +1712,58 @@ async function httpReq(method, responseType) {
   }
   throw last || new Error('http');
 }
+const DATA_BASE = 'https://raw.githubusercontent.com/efeadil/ata-class-schedule/data/';
+const DATA_KEY = ENTRY.folder + '/' + ENTRY.tt;
+async function getJson(url) {
+  const r = await plug('CapacitorHttp').request({ method: 'GET', url: url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), responseType: 'json', headers: { 'Cache-Control': 'no-cache' }, connectTimeout: 12000, readTimeout: 20000 });
+  if (r.status < 200 || r.status >= 300) throw new Error('http ' + r.status);
+  return typeof r.data === 'string' ? JSON.parse(r.data) : r.data;
+}
+/* Yeni satırları uygular: plan, kayıt, hatırlatmalar ve bildirim */
+async function applyRows(rows, etag, modifiedIso, manual) {
+  if (!Array.isArray(rows) || rows.length < 3 || !rows.map(mkClass).some(isMine)) throw new Error('parse');
+  const ch = applySchedule(rows.map(mkClass));
+  NEEDS_DOWNLOAD = false;
+  SRC.etag = etag; if (modifiedIso) SRC.modified = modifiedIso; SRC.status = 'ok';
+  try { localStorage.setItem(LS_SCHED, JSON.stringify({ rows })); } catch (e) {}
+  saveMeta();
+  try { const BR = plug('BackgroundRunner'); if (BR && SRC.etag) await BR.dispatchEvent({ label: RUNNER_LABEL, event: 'setEtag', details: { etag: SRC.etag, key: DATA_KEY, path: PDF_PATH.map(encodeURIComponent).join('/') } }); } catch (e) {}
+  renderAll(); scheduleReminders();
+  if (ch.length) {
+    toast(t('updatedToast', ch.length));
+    notifyNow(t('changesTitle'), ch.slice(0, 4).map(c => `${(c.now || c.was).name}: ${t('ch_' + c.kind)}`).join('\n'));
+  } else if (manual) toast(t('noChange'));
+}
 async function checkSchedule(manual) {
   if (!plug('CapacitorHttp') || checking) return;
   checking = true; renderPlanStatus();
   try {
+    /* 1) Sunucu: GitHub her 10 dakikada okulun klasörünü kontrol edip hazır veri yayınlıyor */
+    let ent = null;
+    try { const idx = await getJson(DATA_BASE + 'index.json'); ent = idx && idx.files ? idx.files[DATA_KEY] : null; if (ent) SRC.server = idx.checkedAt || null; } catch (e) { ent = null; }
+    if (ent && ent.etag && ent.json) {
+      SRC.checkedAt = new Date().toISOString();
+      if (ent.etag === SRC.etag && !NEEDS_DOWNLOAD) { SRC.status = 'ok'; saveMeta(); if (manual) toast(t('noChange')); return; }
+      try {
+        const data = await getJson(DATA_BASE + ent.json);
+        await applyRows(data.rows, ent.etag, ent.modified, manual);
+        return;
+      } catch (e) { /* sunucu verisi kullanılamadı: doğrudan okula bak */ }
+    }
+    /* 2) Yedek: okulun dosyasına doğrudan bak, değiştiyse PDF'i telefonda oku */
     let etag = '';
     try { const h = await httpReq('HEAD', 'text'); etag = (hdr(h.headers, 'etag') || hdr(h.headers, 'last-modified')).replace(/"/g, ''); } catch (e) { etag = ''; }
     SRC.checkedAt = new Date().toISOString();
-    if (etag && etag === SRC.etag) { SRC.status = 'ok'; saveMeta(); if (manual) toast(t('noChange')); return; }
+    if (etag && etag === SRC.etag && !NEEDS_DOWNLOAD) { SRC.status = 'ok'; saveMeta(); if (manual) toast(t('noChange')); return; }
     const res = await httpReq('GET', 'arraybuffer');
     const tag2 = (hdr(res.headers, 'etag') || hdr(res.headers, 'last-modified')).replace(/"/g, '') || etag;
-    if (tag2 && tag2 === SRC.etag) { SRC.status = 'ok'; saveMeta(); if (manual) toast(t('noChange')); return; }
+    if (tag2 && tag2 === SRC.etag && !NEEDS_DOWNLOAD) { SRC.status = 'ok'; saveMeta(); if (manual) toast(t('noChange')); return; }
     const pdfjs = await import('./vendor/pdf.min.mjs');
     pdfjs.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
     const parser = await import('./parser.js');
     const rows = parser.parsePages(await parser.extractPages(pdfjs, toBytes(res.data)));
-    if (rows.length < 3 || !rows.map(mkClass).some(isMine)) throw new Error('parse');
-    const ch = applySchedule(rows.map(mkClass));
     const lm = hdr(res.headers, 'last-modified');
-    SRC.etag = tag2; SRC.modified = lm && !isNaN(new Date(lm)) ? new Date(lm).toISOString() : SRC.modified; SRC.status = 'ok';
-    try { localStorage.setItem(LS_SCHED, JSON.stringify({ rows })); } catch (e) {}
-    saveMeta();
-    try { const BR = plug('BackgroundRunner'); if (BR && SRC.etag) await BR.dispatchEvent({ label: RUNNER_LABEL, event: 'setEtag', details: { etag: SRC.etag, path: PDF_PATH.map(encodeURIComponent).join('/') } }); } catch (e) {}
-    renderAll(); scheduleReminders();
-    if (ch.length) {
-      toast(t('updatedToast', ch.length));
-      notifyNow(t('changesTitle'), ch.slice(0, 4).map(c => `${(c.now || c.was).name}: ${t('ch_' + c.kind)}`).join('\n'));
-    } else if (manual) toast(t('noChange'));
+    await applyRows(rows, tag2, lm && !isNaN(new Date(lm)) ? new Date(lm).toISOString() : null, manual);
   } catch (e) {
     SRC.status = 'error'; saveMeta();
     if (manual) toast(t('checkFailed'));
@@ -1778,7 +1808,8 @@ async function nativeInit() {
   scheduleReminders();
   checkSchedule(false);
   if (GR.semesters) fetchGrades(false);
-  setInterval(() => { checkSchedule(false); if (GR.semesters && GR.session === 'ok') fetchGrades(false); }, 60 * 60000);
+  setInterval(() => checkSchedule(false), 10 * 60000);
+  setInterval(() => { if (GR.semesters && GR.session === 'ok') fetchGrades(false); }, 60 * 60000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
     if (!SRC.checkedAt || Date.now() - new Date(SRC.checkedAt) > 60000) { checkSchedule(false); if (GR.semesters && GR.session === 'ok') fetchGrades(false); }
@@ -2070,17 +2101,19 @@ connectCloud(); initAi(); loadWeather(); nativeInit();
 let lastDay = ymd(start);
 /* Saat telefondan alınır; internet gerekmez. Android uygulama arka plandayken
    zamanlayıcıyı durdurduğu için uygulama öne gelir gelmez yeniden hesaplanır. */
+let lastFullMin = -1;
 function tick() {
-  const d = ymd(new Date());
-  if (d !== lastDay) { lastDay = d; $('#topDate').textContent = longDate(new Date()); renderAll(); }
-  else if (state.view === 'bugun') renderToday();
-  else if (state.view === 'plan' || state.view === 'takvim') renderAll();
+  const now = new Date(), d = ymd(now), minKey = now.getHours() * 60 + now.getMinutes();
+  if (d !== lastDay) { lastDay = d; $('#topDate').textContent = longDate(now); renderAll(); lastFullMin = minKey; return; }
+  if (state.view === 'bugun') { if (minKey !== lastFullMin) { renderToday(); lastFullMin = minKey; } else renderNow(); }
+  else if (minKey !== lastFullMin && (state.view === 'plan' || state.view === 'takvim')) { renderAll(); lastFullMin = minKey; }
 }
 let tickTimer = null;
 function scheduleTick() {
   clearTimeout(tickTimer);
   const now = new Date();
-  tickTimer = setTimeout(() => { tick(); scheduleTick(); }, (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50);
+  const step = nowLeft < 60 && state.view === 'bugun' ? 1000 : 10000;
+  tickTimer = setTimeout(() => { tick(); scheduleTick(); }, step - (now.getTime() % step) + 20);
 }
 const onWake = () => { if (document.visibilityState === 'visible') { tick(); scheduleTick(); } };
 document.addEventListener('visibilitychange', onWake);

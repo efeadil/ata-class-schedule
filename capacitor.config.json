@@ -21,7 +21,7 @@
       "src": "runners/check.js",
       "event": "checkSchedule",
       "repeat": true,
-      "interval": 60,
+      "interval": 15,
       "autoStart": true
     },
     "CapacitorCookies": {
