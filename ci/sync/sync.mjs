@@ -37,6 +37,8 @@ for (const block of xml.split(/<d:response>/i).slice(1)) {
 console.log('timetables on the share:', Object.keys(remote).length);
 
 const next = { term: TERM, checkedAt: new Date().toISOString(), files: {} };
+// Keep the architecture faculty entries (written by sync_xlsx.py)
+for (const [k, v] of Object.entries(prev.files || {})) if (k.startsWith('ARCH:')) next.files[k] = v;
 let changed = 0, failed = 0;
 for (const [rel, r] of Object.entries(remote)) {
   const old = prev.files[rel];
@@ -48,7 +50,8 @@ for (const [rel, r] of Object.entries(remote)) {
     if (rows.length < 3) throw new Error('only ' + rows.length + ' rows');
     const json = slug(rel);
     writeFileSync(`${OUT}/${json}`, JSON.stringify({ file: rel, etag: r.etag, modified: r.modified, rows }));
-    next.files[rel] = { etag: r.etag, modified: r.modified, changedAt: next.checkedAt, json, rows: rows.length };
+    const groups = [...new Set(rows.flatMap(x => String(x[3]).split(/[,+]/).map(g => g.trim()).filter(Boolean)))].sort();
+    next.files[rel] = { etag: r.etag, modified: r.modified, changedAt: next.checkedAt, json, rows: rows.length, faculty: 'Engineering and Management', program: rel.split('/')[0], code: rel.split('/').pop().replace(/\.pdf$/i, ''), groups };
     changed++;
     console.log('updated', rel, rows.length, 'rows');
   } catch (e) {

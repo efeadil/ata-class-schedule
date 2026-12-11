@@ -672,7 +672,7 @@ const CATALOG = [
   ['AC I', 'Mechanical Engineering', 'AC I.pdf', 'GROUP AC I.pdf'],
   ['AC V', 'Mechanical Engineering', 'AC V.pdf', 'GROUP AC V.pdf']
 ].map(([code, folder, tt, grp]) => ({ code, folder, tt, grp }));
-const normG = s => String(s || '').toUpperCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+const normG = s => String(s || '').toUpperCase().replace(/[\s.\-]+/g, '');
 const groupTokens = g => String(g || '').split(/[,+]/).map(normG).filter(Boolean);
 const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 };
 const LS_PROF = 'ata-profiles-v1';
@@ -687,14 +687,18 @@ const PROFILES = (() => {
 })();
 const saveProfiles = () => { try { localStorage.setItem(LS_PROF, JSON.stringify(PROFILES)); } catch (e) {} };
 const ME = PROFILES.list.find(p => p.sid === PROFILES.active) || PROFILES.list[0];
-const ENTRY = CATALOG.find(e => e.code === ME.code) || CATALOG.find(e => e.code === 'AI V');
+const ENTRY = ME.key
+  ? (ME.key.startsWith('ARCH:')
+    ? { code: ME.code, folder: 'Architecture', tt: ME.key.split('/').pop(), key: ME.key, arch: true }
+    : { code: ME.code, folder: ME.key.split('/')[0], tt: ME.key.split('/').pop(), key: ME.key })
+  : (CATALOG.find(e => e.code === ME.code) || CATALOG.find(e => e.code === 'AI V'));
 const MY_TOKENS = new Set(ME.tokens.map(normG));
-SOURCE.file = ENTRY.tt; SOURCE.folder = `${TERM_DIR} / ${ENTRY.folder}`;
-const IS_BUILTIN = ENTRY.tt === 'AI V.pdf';
+SOURCE.file = ENTRY.tt; SOURCE.folder = ENTRY.arch ? `Wydział Architektury / ${ME.program || ''}` : `${TERM_DIR} / ${ENTRY.folder}`;
+const IS_BUILTIN = !ENTRY.arch && ENTRY.tt === 'AI V.pdf';
 
 /* Android: en son okunan plan cihazda saklanır (her dosya için ayrı) */
-const LS_SCHED = IS_BUILTIN ? 'ata-sched-v1' : 'ata-sched-v1:' + ENTRY.tt;
-const LS_META = IS_BUILTIN ? 'ata-meta-v1' : 'ata-meta-v1:' + ENTRY.tt;
+const LS_SCHED = IS_BUILTIN ? 'ata-sched-v1' : 'ata-sched-v1:' + (ENTRY.key || ENTRY.tt);
+const LS_META = IS_BUILTIN ? 'ata-meta-v1' : 'ata-meta-v1:' + (ENTRY.key || ENTRY.tt);
 const STORED = (() => { try { const x = JSON.parse(localStorage.getItem(LS_SCHED) || 'null'); return x && Array.isArray(x.rows) && x.rows.length > 3 ? x : null; } catch (e) { return null; } })();
 const META = (() => { try { return JSON.parse(localStorage.getItem(LS_META) || 'null') || {}; } catch (e) { return {}; } })();
 const SRC = IS_BUILTIN
@@ -783,7 +787,7 @@ const I18N = {
     tab_bugun: 'Bugün', tab_plan: 'Plan', tab_takvim: 'Takvim', tab_notlar: 'Notlar', tab_posta: 'Posta',
     view_bugun: 'Bugün', view_plan: 'Ders planı', view_takvim: 'Takvim', view_notlar: 'Notlar', view_posta: 'Posta',
     profileAria: 'Profil ve bağlantılar', langAria: 'Dil',
-    demoNote: 'Ders planın (AI V.pdf) ve akademik takvim gerçek, okulun sitesinden alınıyor. Notlarını Notlar sekmesinden bağlayabilirsin; postalar şimdilik örnek.',
+    demoNote: 'Ders planın ve akademik takvim gerçek, okulun sitesinden alınıyor. Notlarını Notlar sekmesinden bağlayabilirsin; postalar şimdilik örnek.',
     gotIt: 'Tamam', todayClasses: 'Bugünkü dersler', weeklyPlan: 'Haftalık plan', upcoming: 'Yaklaşanlar', addEvent: 'Etkinlik ekle',
     semester: 'Dönem', fullCalendar: 'Akademik takvim', assistant: 'Asistan',
     endsIn: 'bitimine', startsIn: 'sonra başlıyor', st_now: 'Şu an derstesin', st_next: 'Sıradaki ders', st_break: 'Teneffüs',
@@ -840,7 +844,7 @@ const I18N = {
     tab_bugun: 'Today', tab_plan: 'Plan', tab_takvim: 'Calendar', tab_notlar: 'Grades', tab_posta: 'Mail',
     view_bugun: 'Today', view_plan: 'Timetable', view_takvim: 'Calendar', view_notlar: 'Grades', view_posta: 'Mail',
     profileAria: 'Profile and connections', langAria: 'Language',
-    demoNote: 'Your timetable (AI V.pdf) and the academic calendar are real, taken from the university’s site. Connect your grades in the Grades tab; mail is sample data for now.',
+    demoNote: 'Your timetable and the academic calendar are real, taken from the university’s site. Connect your grades in the Grades tab; mail is sample data for now.',
     gotIt: 'Got it', todayClasses: 'Today’s classes', weeklyPlan: 'Weekly plan', upcoming: 'Coming up', addEvent: 'Add event',
     semester: 'Semester', fullCalendar: 'Academic calendar', assistant: 'Assistant',
     endsIn: 'until it ends', startsIn: 'until it starts', st_now: 'In class now', st_next: 'Next class', st_break: 'Break',
@@ -927,6 +931,7 @@ function occurs(c, ds) {
   if (Array.isArray(c.spec)) return c.spec.includes(ds);
   if (parseYmd(ds).getDay() !== c.day || blockOn(ds)) return false;
   const h = HALF[c.day];
+  if (!h) return false;
   if (c.spec === 'W') return ds >= h[0] && ds <= h[3];
   if (c.spec === 'F') return ds >= h[0] && ds <= h[1];
   return ds >= h[2] && ds <= h[3];
@@ -1189,19 +1194,23 @@ function renderTerm() {
 /* =====================================================================
    PLAN: hafta hafta
    ===================================================================== */
+const hasWeekend = () => sched.classes.some(c => isMine(c) && (c.day === 6 || c.day === 0));
 function initWeek() {
   const now = new Date(); let mon = mondayOf(now);
-  if (now.getDay() === 6 || now.getDay() === 0) mon = addDays(mon, 7);
+  const wk = hasWeekend();
+  if (!wk && (now.getDay() === 6 || now.getDay() === 0)) mon = addDays(mon, 7);
   state.week = ymd(mon);
   const dow = now.getDay();
-  state.planDate = ymd(dow >= 1 && dow <= 5 ? now : mon);
+  state.planDate = ymd(wk || (dow >= 1 && dow <= 5) ? now : mon);
 }
 function renderPlan() {
   const mon = parseYmd(state.week), fri = addDays(mon, 4), td = ymd(new Date());
   const cw = ymd(mondayOf(new Date()));
-  $('#weekTitle').textContent = (state.week === cw ? t('thisWeek') + ', ' : '') + `${shortDate(state.week)} – ${shortDate(ymd(fri))}`;
+  const span = hasWeekend() ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4];
+  $('#weekTitle').textContent = (state.week === cw ? t('thisWeek') + ', ' : '') + `${shortDate(state.week)} – ${shortDate(ymd(addDays(mon, span.length - 1)))}`;
   $('#dayChips').setAttribute('aria-label', t('view_plan'));
-  $('#dayChips').replaceChildren(...[0, 1, 2, 3, 4].map(i => {
+  $('#dayChips').style.gridTemplateColumns = `repeat(${span.length},minmax(0,1fr))`;
+  $('#dayChips').replaceChildren(...span.map(i => {
     const d = addDays(mon, i), ds = ymd(d), n = classesOn(ds).length;
     return el('button', { class: 'chip' + (ds === td ? ' today' : ''), type: 'button', 'aria-pressed': String(state.planDate === ds), onclick: () => { state.planDate = ds; renderPlan(); } },
       el('b', { text: DAYS_S[lang][d.getDay()] }), el('i', { text: String(d.getDate()) }), el('span', { text: blockOn(ds) ? '—' : t('nClasses', n) }));
@@ -1311,7 +1320,7 @@ function renderMail() {
 function renderProfile() {
   const meta = $('#profMeta'); meta.replaceChildren();
   $('#profName').textContent = profLabel(ME);
-  [ME.nick ? pt('studentNo', ME.sid) : '', ME.field, ME.semester, ME.major].filter(Boolean).forEach((line, i) => { if (i) meta.append(el('br')); meta.append(line); });
+  [ME.nick && /^\d+$/.test(ME.sid) ? pt('studentNo', ME.sid) : '', ME.field, ME.semester, ME.major].filter(Boolean).forEach((line, i) => { if (i) meta.append(el('br')); meta.append(line); });
   renderGroups('#groupList2');
   renderStudents();
   $('#steps').replaceChildren(...t('steps').map(([a, b, c, done, url]) => el('li', { class: done ? 'done' : '' }, el('div', {}, el('p', { text: a }), el('p', { class: 's2', text: b })), url ? (IS_NATIVE && url.includes('wu.akademiata') ? el('button', { class: 'btn sm', type: 'button', onclick: () => { closeDlg($('#profileDlg')); location.hash = 'notlar'; if (!GR.semesters || GR.session !== 'ok') connectGrades(); } }, GR.semesters && GR.session === 'ok' ? (lang === 'tr' ? 'Bağlı' : 'Connected') : (lang === 'tr' ? 'Bağla' : 'Connect')) : el('a', { class: 'btn sm', href: url, target: '_blank', rel: 'noopener' }, c)) : el('em', { text: c }))));
@@ -1713,7 +1722,7 @@ async function httpReq(method, responseType) {
   throw last || new Error('http');
 }
 const DATA_BASE = 'https://raw.githubusercontent.com/efeadil/ata-class-schedule/data/';
-const DATA_KEY = ENTRY.folder + '/' + ENTRY.tt;
+const DATA_KEY = ENTRY.key || (ENTRY.folder + '/' + ENTRY.tt);
 async function getJson(url) {
   const r = await plug('CapacitorHttp').request({ method: 'GET', url: url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), responseType: 'json', headers: { 'Cache-Control': 'no-cache' }, connectTimeout: 12000, readTimeout: 20000 });
   if (r.status < 200 || r.status >= 300) throw new Error('http ' + r.status);
@@ -1722,12 +1731,14 @@ async function getJson(url) {
 /* Yeni satırları uygular: plan, kayıt, hatırlatmalar ve bildirim */
 async function applyRows(rows, etag, modifiedIso, manual) {
   if (!Array.isArray(rows) || rows.length < 3 || !rows.map(mkClass).some(isMine)) throw new Error('parse');
+  const first = NEEDS_DOWNLOAD;
   const ch = applySchedule(rows.map(mkClass));
   NEEDS_DOWNLOAD = false;
+  if (first) initWeek();
   SRC.etag = etag; if (modifiedIso) SRC.modified = modifiedIso; SRC.status = 'ok';
   try { localStorage.setItem(LS_SCHED, JSON.stringify({ rows })); } catch (e) {}
   saveMeta();
-  try { const BR = plug('BackgroundRunner'); if (BR && SRC.etag) await BR.dispatchEvent({ label: RUNNER_LABEL, event: 'setEtag', details: { etag: SRC.etag, key: DATA_KEY, path: PDF_PATH.map(encodeURIComponent).join('/') } }); } catch (e) {}
+  try { const BR = plug('BackgroundRunner'); if (BR && SRC.etag) await BR.dispatchEvent({ label: RUNNER_LABEL, event: 'setEtag', details: { etag: SRC.etag, key: DATA_KEY, path: ENTRY.arch ? 'ARCH' : PDF_PATH.map(encodeURIComponent).join('/') } }); } catch (e) {}
   renderAll(); scheduleReminders();
   if (ch.length) {
     toast(t('updatedToast', ch.length));
@@ -1750,7 +1761,8 @@ async function checkSchedule(manual) {
         return;
       } catch (e) { /* sunucu verisi kullanılamadı: doğrudan okula bak */ }
     }
-    /* 2) Yedek: okulun dosyasına doğrudan bak, değiştiyse PDF'i telefonda oku */
+    /* 2) Yedek: okulun dosyasına doğrudan bak, değiştiyse PDF'i telefonda oku (mimarlık Excel'leri yalnızca sunucudan gelir) */
+    if (ENTRY.arch) throw new Error('server');
     let etag = '';
     try { const h = await httpReq('HEAD', 'text'); etag = (hdr(h.headers, 'etag') || hdr(h.headers, 'last-modified')).replace(/"/g, ''); } catch (e) { etag = ''; }
     SRC.checkedAt = new Date().toISOString();
@@ -2006,7 +2018,8 @@ const P_T = {
     searching: (c, i, n) => `${c} grup listesi aranıyor (${i}/${n})…`, notFound: 'Bu numara bu dönemin grup listelerinde bulunamadı.', badSid: 'Geçerli bir öğrenci numarası yaz.',
     netFail: 'Grup listeleri indirilemedi; internet bağlantını kontrol et.', phoneOnly: 'Öğrenci ekleme yalnızca telefondaki uygulamada çalışır.',
     added: 'Öğrenci eklendi', switching: 'Profil değiştiriliyor…', studentNo: s => `Öğrenci no ${s}`, downloading: 'Ders planı indiriliyor…',
-    addHelp: 'Numara, okulun herkese açık klasöründeki grup listelerinde aranır; bulunan öğrencinin bölümü, dönemi ve grupları otomatik gelir.'
+    addHelp: 'Numara, okulun herkese açık klasöründeki grup listelerinde aranır; bulunan öğrencinin bölümü, dönemi ve grupları otomatik gelir. Mimarlık Fakültesi’nin grup listeleri yayınlanmadığı için onlar aşağıdan seçilir.',
+    pickTitle: 'Planını listeden seç', pickLoad: 'Planları yükle', pickLoading: 'Planlar yükleniyor…', pickPlan: 'Plan', pickGroups: 'Grupların', pickNone: 'Önce bir plan seç.', pickNoGroup: 'En az bir grup seç.', pickSave: 'Ekle ve geç', pickFail: 'Plan listesi yüklenemedi; internet bağlantını kontrol et.', weekendTag: 'hafta sonu', pickHelp: 'Bilgisayar Mühendisliği, Management, Mechanical Engineering ve Mimarlık Fakültesi’nin bütün planları. Alt grubunu (örneğin 01a) seçersen bağlı olduğu grup (01) da eklenir.'
   },
   en: {
     students: 'Students', active: 'Selected', choose: 'Select', remove: s => `Remove ${s}`, addTitle: 'Add a student',
@@ -2014,12 +2027,13 @@ const P_T = {
     searching: (c, i, n) => `Searching the ${c} group list (${i}/${n})…`, notFound: 'This number isn’t in this semester’s group lists.', badSid: 'Enter a valid student number.',
     netFail: 'Couldn’t download the group lists; check your internet connection.', phoneOnly: 'Adding students only works in the phone app.',
     added: 'Student added', switching: 'Switching profile…', studentNo: s => `Student no. ${s}`, downloading: 'Downloading the timetable…',
-    addHelp: 'The number is looked up in the group lists in the university’s public folder; the student’s field, semester and groups are filled in automatically.'
+    addHelp: 'The number is looked up in the group lists in the university’s public folder; the student’s field, semester and groups are filled in automatically. The Architecture faculty doesn’t publish group lists, so pick those below.',
+    pickTitle: 'Pick your timetable from the list', pickLoad: 'Load timetables', pickLoading: 'Loading timetables…', pickPlan: 'Timetable', pickGroups: 'Your groups', pickNone: 'Pick a timetable first.', pickNoGroup: 'Pick at least one group.', pickSave: 'Add and switch', pickFail: 'Couldn’t load the timetable list; check your internet connection.', weekendTag: 'weekend', pickHelp: 'Every timetable of Computer Engineering, Management, Mechanical Engineering and the Architecture faculty. Picking a subgroup (for example 01a) also adds its group (01).'
   }
 };
 const pt = (k, ...a) => { const v = P_T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
-const profLabel = p => p.nick || pt('studentNo', p.sid);
-const initials = p => p.nick ? p.nick.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toLocaleUpperCase(lang)).join('') : p.sid.slice(-2);
+const profLabel = p => p.nick || (/^\d+$/.test(p.sid) ? pt('studentNo', p.sid) : `${p.code} · ${(p.groups || []).map(g => g[1]).filter(v => v !== p.code).join(', ')}`);
+const initials = p => p.nick ? p.nick.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toLocaleUpperCase(lang)).join('') : /^\d+$/.test(p.sid) ? p.sid.slice(-2) : p.code.replace(/\s+/g, '').slice(0, 3);
 const shareUrl = (folder, file) => SHARE_DAV + [TERM_DIR, folder, file].map(encodeURIComponent).join('/');
 async function getShareBytes(folder, file) {
   const r = await plug('CapacitorHttp').request({ method: 'GET', url: shareUrl(folder, file), responseType: 'arraybuffer', connectTimeout: 15000, readTimeout: 45000 });
@@ -2086,7 +2100,62 @@ function renderStudents() {
         el('label', { class: 'field' }, el('span', { text: pt('nickLabel') }), nickIn)),
       el('button', { class: 'btn sm', type: 'submit' }, pt('find')),
       msg,
-      el('p', { class: 'small', style: 'margin:8px 0 0', text: pt('addHelp') })));
+      el('p', { class: 'small', style: 'margin:8px 0 0', text: pt('addHelp') })),
+    renderPicker());
+}
+let PICK_INDEX = null;
+function renderPicker() {
+  const box = el('div', { id: 'pickBox', style: 'margin-top:18px;padding-top:14px;border-top:1px solid var(--line)' });
+  const msg = el('p', { class: 'small', style: 'margin:6px 0 0', 'aria-live': 'polite' });
+  const draw = () => {
+    box.replaceChildren(el('p', { style: 'margin:0 0 8px;font-weight:600', text: pt('pickTitle') }));
+    if (!PICK_INDEX) {
+      box.append(el('button', { class: 'btn sm ghost', type: 'button', onclick: async () => {
+        if (!plug('CapacitorHttp')) { toast(pt('phoneOnly')); return; }
+        msg.textContent = pt('pickLoading');
+        try { const idx = await getJson(DATA_BASE + 'index.json'); PICK_INDEX = idx && idx.files ? idx.files : null; if (!PICK_INDEX) throw 0; draw(); }
+        catch (e) { msg.textContent = pt('pickFail'); }
+      } }, pt('pickLoad')), msg, el('p', { class: 'small', style: 'margin:8px 0 0', text: pt('pickHelp') }));
+      return;
+    }
+    const entries = Object.entries(PICK_INDEX).filter(([, v]) => v && v.code)
+      .sort((a, b) => (a[1].faculty + a[1].program + a[1].code).localeCompare(b[1].faculty + b[1].program + b[1].code, 'pl'));
+    const sel = el('select', { id: 'pickPlan' }, el('option', { value: '' }, '—'));
+    const byProg = {};
+    entries.forEach(([k, v]) => { const g = `${v.program || v.faculty}`; (byProg[g] = byProg[g] || []).push([k, v]); });
+    Object.entries(byProg).forEach(([g, list]) => sel.append(el('optgroup', { label: g }, list.map(([k, v]) => el('option', { value: k }, `${v.code}${v.weekend ? ' (' + pt('weekendTag') + ')' : ''}`)))));
+    const groupsBox = el('div', { style: 'display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 10px' });
+    const nickIn = el('input', { type: 'text', maxlength: '40', autocomplete: 'off', placeholder: pt('nickPh') });
+    sel.addEventListener('change', () => {
+      groupsBox.replaceChildren();
+      const v = PICK_INDEX[sel.value]; if (!v) return;
+      const base = normG(v.code);
+      (v.groups || []).filter(g => normG(g).startsWith(base)).forEach(g => {
+        const cb = el('input', { type: 'checkbox', value: g, style: 'width:18px;height:18px' });
+        if (normG(g) === base) cb.checked = true;
+        groupsBox.append(el('label', { style: 'display:inline-flex;align-items:center;gap:6px;font-size:.9375rem;min-height:36px' }, cb, g));
+      });
+    });
+    box.append(
+      el('label', { class: 'field' }, el('span', { text: pt('pickPlan') }), sel),
+      el('p', { class: 'small', style: 'margin:0', text: pt('pickGroups') }), groupsBox,
+      el('label', { class: 'field' }, el('span', { text: pt('nickLabel') }), nickIn),
+      el('button', { class: 'btn sm', type: 'button', onclick: () => {
+        const key = sel.value, v = PICK_INDEX[key];
+        if (!v) { msg.textContent = pt('pickNone'); return; }
+        const chosen = $$('input[type=checkbox]:checked', groupsBox).map(i => i.value);
+        if (!chosen.length) { msg.textContent = pt('pickNoGroup'); return; }
+        const tokens = new Set([v.code]);
+        chosen.forEach(g => { tokens.add(g); const m = normG(g).match(/^(.*\d)[A-Z]$/); if (m) tokens.add(m[1]); });
+        const prof = { sid: 'm' + Date.now().toString(36), nick: nickIn.value.trim().slice(0, 40), code: v.code, key, field: v.program || v.faculty, program: v.program || '',
+          semester: v.title || v.code, major: '', groups: chosen.map(g => ['group', g]), tokens: [...tokens] };
+        PROFILES.list.push(prof); PROFILES.active = prof.sid; saveProfiles();
+        msg.textContent = pt('switching'); setTimeout(() => location.reload(), 300);
+      } }, pt('pickSave')),
+      msg);
+  };
+  draw();
+  return box;
 }
 
 /* ---------- Başlat ---------- */

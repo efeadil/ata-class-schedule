@@ -27,6 +27,13 @@ jobs:
         working-directory: ci/sync
         run: npm install --no-audit --no-fund
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the spreadsheet reader
+        run: pip install --quiet openpyxl==3.1.5
+
       - name: Get the current data branch
         run: |
           if git ls-remote --exit-code --heads origin data >/dev/null; then
@@ -35,8 +42,12 @@ jobs:
             mkdir out && cd out && git init -q -b data && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           fi
 
-      - name: Check the university share and update changed timetables
+      - name: Engineering and Management (PDF timetables)
         run: node ci/sync/sync.mjs out
+
+      - name: Architecture (spreadsheet timetables)
+        working-directory: ci/sync
+        run: python sync_xlsx.py ../../out
 
       - name: Commit changes
         working-directory: out

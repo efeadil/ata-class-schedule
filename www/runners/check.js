@@ -48,7 +48,7 @@ async function stampFromShare() {
 
 addEventListener('checkSchedule', async (resolve, reject) => {
   try {
-    const stamp = (await stampFromServer()) || (await stampFromShare());
+    const stamp = (await stampFromServer()) || (kv('path', '') === 'ARCH' ? '' : await stampFromShare());
     if (stamp) {
       const last = kv('etag', '');
       if (last && last !== stamp) {
