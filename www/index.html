@@ -2068,11 +2068,26 @@ applyStatic(); renderGroups('#groupList'); renderAll(); renderGrades(); renderMa
 show(location.hash.slice(1));
 connectCloud(); initAi(); loadWeather(); nativeInit();
 let lastDay = ymd(start);
-setInterval(() => {
+/* Saat telefondan alınır; internet gerekmez. Android uygulama arka plandayken
+   zamanlayıcıyı durdurduğu için uygulama öne gelir gelmez yeniden hesaplanır. */
+function tick() {
   const d = ymd(new Date());
   if (d !== lastDay) { lastDay = d; $('#topDate').textContent = longDate(new Date()); renderAll(); }
   else if (state.view === 'bugun') renderToday();
-}, 20000);
+  else if (state.view === 'plan' || state.view === 'takvim') renderAll();
+}
+let tickTimer = null;
+function scheduleTick() {
+  clearTimeout(tickTimer);
+  const now = new Date();
+  tickTimer = setTimeout(() => { tick(); scheduleTick(); }, (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50);
+}
+const onWake = () => { if (document.visibilityState === 'visible') { tick(); scheduleTick(); } };
+document.addEventListener('visibilitychange', onWake);
+window.addEventListener('focus', onWake);
+window.addEventListener('pageshow', onWake);
+document.addEventListener('resume', onWake);
+scheduleTick();
 }
 </script>
 </body>
